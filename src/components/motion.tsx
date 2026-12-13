@@ -95,7 +95,7 @@ function IconTile({ kind }: { kind: (typeof ICON_KINDS)[number] }) {
   switch (kind) {
     case "star":
       return (
-        <span className={`${tile} bg-gold-bright text-ink-fixed`}>
+        <span className={`${tile} bg-ink-fixed text-cream-fixed`}>
           <StarMark className="h-[58%] w-[58%]" />
         </span>
       );
@@ -107,7 +107,7 @@ function IconTile({ kind }: { kind: (typeof ICON_KINDS)[number] }) {
       );
     case "trophy":
       return (
-        <span className={`${tile} bg-ink-fixed text-gold-bright`}>
+        <span className={`${tile} bg-ink-fixed text-cream-fixed`}>
           <Trophy aria-hidden="true" className="h-[55%] w-[55%]" />
         </span>
       );

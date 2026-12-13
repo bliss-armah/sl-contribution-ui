@@ -27,7 +27,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       </Link>
       <div className="flex flex-1 flex-col px-1 pb-1 pt-5">
         <h3 className="text-[20px] font-semibold leading-snug tracking-[-0.01em]">
-          <Link href={`/c/${campaign.slug}`} className="hover:text-gold-deep">
+          <Link href={`/c/${campaign.slug}`} className="hover:text-accent-deep">
             {campaign.title}
           </Link>
         </h3>
@@ -49,18 +49,18 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
         </p>
         <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-ink-soft">
           <span className="inline-flex items-center gap-1.5">
-            <Users aria-hidden="true" className="h-4 w-4 text-gold-deep" />
+            <Users aria-hidden="true" className="h-4 w-4 text-accent-deep" />
             {campaign.contributorCount}{" "}
             {campaign.contributorCount === 1 ? "contributor" : "contributors"}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <CalendarClock aria-hidden="true" className="h-4 w-4 text-gold-deep" />
+            <CalendarClock aria-hidden="true" className="h-4 w-4 text-accent-deep" />
             {daysLeftLabel(campaign.deadline)}
           </span>
         </div>
         <Link
           href={`/c/${campaign.slug}`}
-          className="mt-6 inline-flex h-11 items-center gap-2 self-start rounded-full bg-gold-bright px-6 text-sm font-semibold text-ink-fixed transition-colors hover:bg-[#d9a404]"
+          className="mt-6 inline-flex h-11 items-center gap-2 self-start rounded-full bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
         >
           Contribute
           <ArrowRight

@@ -50,7 +50,7 @@ export function ProgressBar({
         className="h-2.5 w-full overflow-hidden rounded-full bg-cream"
       >
         <div
-          className="progress-fill h-full rounded-full bg-gold-bright"
+          className="progress-fill h-full rounded-full bg-accent"
           style={{
             width: `${barWidth}%`,
             minWidth: barWidth > 0 ? "0.75rem" : undefined,
@@ -58,7 +58,7 @@ export function ProgressBar({
         />
       </div>
       {showLabel ? (
-        <p className="mt-2 text-sm font-medium text-gold-deep">
+        <p className="mt-2 text-sm font-medium text-accent-deep">
           {percent}% of target
         </p>
       ) : null}
@@ -72,7 +72,7 @@ const badgeBase =
 const STATUS_STYLES: Record<CampaignStatus, string> = {
   draft: "bg-sand text-ink-soft",
   active: "bg-green-bg text-green",
-  paused: "bg-gold-bg text-gold-deep",
+  paused: "bg-accent-bg text-accent-deep",
   closed: "bg-sand text-muted",
 };
 
@@ -87,8 +87,8 @@ export function StatusBadge({ status }: { status: CampaignStatus }) {
 
 const CONTRIBUTION_STATUS_STYLES: Record<string, string> = {
   success: "bg-green-bg text-green",
-  pending: "bg-gold-bg text-gold-deep",
-  initiated: "bg-gold-bg text-gold-deep",
+  pending: "bg-accent-bg text-accent-deep",
+  initiated: "bg-accent-bg text-accent-deep",
   failed: "bg-red-bg text-red",
   abandoned: "bg-sand text-muted",
   refunded: "bg-sand text-ink-soft",
@@ -101,12 +101,12 @@ export function ContributionStatusBadge({ status }: { status: string }) {
 }
 
 export const inputClassName =
-  "min-h-12 w-full rounded-2xl border border-line-strong bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold-bg";
+  "min-h-12 w-full rounded-2xl border border-line-strong bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-faint focus:border-accent focus:ring-4 focus:ring-accent-bg";
 
 export const labelClassName = "block text-sm font-semibold text-ink";
 
 export const primaryButtonClassName =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold-bright px-8 text-[15px] font-semibold tracking-[-0.01em] text-ink-fixed transition-colors hover:bg-[#d9a404] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-[15px] font-semibold tracking-[-0.01em] text-on-accent transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50";
 
 export const inkButtonClassName =
   "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-8 text-[15px] font-semibold tracking-[-0.01em] text-cream transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
@@ -118,9 +118,9 @@ export function PausedBanner() {
   return (
     <div
       role="alert"
-      className="flex items-start gap-3 rounded-2xl border border-gold-line bg-gold-bg px-5 py-4 text-sm leading-6 text-ink"
+      className="flex items-start gap-3 rounded-2xl border border-accent-line bg-accent-bg px-5 py-4 text-sm leading-6 text-ink"
     >
-      <PauseCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
+      <PauseCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent-deep" />
       <p>
         <span className="font-semibold">Contributions are temporarily paused.</span>{" "}
         New contributions cannot be made right now. Please check back soon.
@@ -130,8 +130,8 @@ export function PausedBanner() {
 }
 
 const REFUND_STATUS_STYLES: Record<string, string> = {
-  pending: "bg-gold-bg text-gold-deep",
-  processing: "bg-gold-bg text-gold-deep",
+  pending: "bg-accent-bg text-accent-deep",
+  processing: "bg-accent-bg text-accent-deep",
   processed: "bg-green-bg text-green",
   rejected: "bg-red-bg text-red",
   failed: "bg-red-bg text-red",

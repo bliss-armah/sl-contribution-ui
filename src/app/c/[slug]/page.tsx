@@ -97,7 +97,7 @@ export default async function CampaignPage({
     <SiteShell>
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center gap-2 self-start rounded-full px-2 text-sm font-semibold text-ink-soft hover:text-gold-deep"
+        className="inline-flex min-h-11 items-center gap-2 self-start rounded-full px-2 text-sm font-semibold text-ink-soft hover:text-accent-deep"
       >
         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
         All contributions
@@ -175,7 +175,7 @@ export default async function CampaignPage({
                       <p className="font-semibold text-ink">
                         {contributor.name}
                       </p>
-                      <p className="shrink-0 text-lg font-semibold tracking-[-0.02em] text-gold-deep">
+                      <p className="shrink-0 text-lg font-semibold tracking-[-0.02em] text-accent-deep">
                         {formatGhs(contributor.amountPesewas)}
                       </p>
                     </div>
@@ -248,7 +248,7 @@ export default async function CampaignPage({
           <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-line py-4 text-sm">
             <div>
               <dt className="flex items-center gap-1 font-medium text-muted">
-                <Users aria-hidden="true" className="h-4 w-4 text-gold-deep" />
+                <Users aria-hidden="true" className="h-4 w-4 text-accent-deep" />
                 Givers
               </dt>
               <dd className="mt-1 text-xl font-semibold tracking-[-0.02em] text-ink">
@@ -259,7 +259,7 @@ export default async function CampaignPage({
               <dt className="flex items-center gap-1 font-medium text-muted">
                 <CalendarClock
                   aria-hidden="true"
-                  className="h-4 w-4 text-gold-deep"
+                  className="h-4 w-4 text-accent-deep"
                 />
                 Time left
               </dt>

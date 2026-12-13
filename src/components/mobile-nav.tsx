@@ -3,7 +3,7 @@
 /**
  * Mobile menu, adapted from the sprintelex.com redesign: grey round
  * button opening a full-screen sheet with large semibold links and
- * a gold pill at the bottom. Auth links stay reachable here.
+ * an ink pill at the bottom. Auth links stay reachable here.
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -88,7 +88,7 @@ export function MobileNav() {
               <Link
                 href="/register"
                 onClick={() => setOpen(false)}
-                className="flex h-14 items-center justify-center rounded-full bg-gold-bright text-[16px] font-semibold text-ink-fixed transition-colors hover:bg-[#d9a404]"
+                className="flex h-14 items-center justify-center rounded-full bg-accent text-[16px] font-semibold text-on-accent transition-colors hover:bg-accent-hover"
               >
                 Create your account
               </Link>

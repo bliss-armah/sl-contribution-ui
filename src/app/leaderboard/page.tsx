@@ -30,8 +30,8 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
   const [first, second, third] = entries;
   const places = [
     { entry: second, label: "2nd", height: "order-2 sm:order-none sm:mt-10", ring: "ring-line" },
-    { entry: first, label: "1st", height: "order-1 sm:order-none", ring: "ring-gold-bright" },
-    { entry: third, label: "3rd", height: "order-3 sm:order-none sm:mt-14", ring: "ring-gold-line" },
+    { entry: first, label: "1st", height: "order-1 sm:order-none", ring: "ring-cream-fixed/70" },
+    { entry: third, label: "3rd", height: "order-3 sm:order-none sm:mt-14", ring: "ring-line-strong" },
   ].filter((place) => place.entry);
 
   return (
@@ -56,13 +56,13 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
             {entry.rank === 1 ? (
               <Crown
                 aria-hidden="true"
-                className="absolute -top-4 left-1/2 h-6 w-6 -translate-x-1/2 text-gold-bright"
+                className="absolute -top-4 left-1/2 h-6 w-6 -translate-x-1/2 text-cream-fixed"
               />
             ) : null}
           </span>
           <p
             className={`mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] ${
-              entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
+              entry.rank === 1 ? "text-cream-fixed" : "text-accent-deep"
             }`}
           >
             {label} place
@@ -81,7 +81,7 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           )}
           <p
             className={`mt-1 text-xl font-semibold tracking-[-0.02em] ${
-              entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
+              entry.rank === 1 ? "text-cream-fixed" : "text-accent-deep"
             }`}
           >
             {formatGhs(entry.totalGivenPesewas)}

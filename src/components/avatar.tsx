@@ -30,14 +30,14 @@ export function Avatar({
       <img
         src={src}
         alt=""
-        className={`${SIZES[size]} shrink-0 rounded-full object-cover ring-2 ring-gold-line`}
+        className={`${SIZES[size]} shrink-0 rounded-full object-cover ring-2 ring-accent-line`}
       />
     );
   }
   return (
     <span
       aria-hidden="true"
-      className={`${SIZES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-ink-fixed font-semibold text-gold-bright ring-2 ring-gold-line`}
+      className={`${SIZES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-ink-fixed font-semibold text-cream-fixed ring-2 ring-accent-line`}
     >
       {initials(displayName)}
     </span>

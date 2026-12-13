@@ -171,14 +171,14 @@ function StatCard({
 }) {
   const inner = (
     <>
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
       <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{value}</dd>
     </>
   );
   const className =
     "block rounded-[2rem] bg-paper p-6 shadow-card";
   return href ? (
-    <Link href={href} className={`${className} hover:border-gold`}>
+    <Link href={href} className={`${className} hover:border-accent`}>
       {inner}
     </Link>
   ) : (

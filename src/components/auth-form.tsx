@@ -97,7 +97,7 @@ export function AuthForm({
 
   return (
     <div className="mx-auto w-full max-w-md rounded-[2rem] bg-paper p-7 shadow-lift sm:p-9">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
         <StarMark className="h-6 w-6" />
       </span>
       <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">
@@ -186,7 +186,7 @@ export function AuthForm({
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-gold-deep underline underline-offset-4">
+            <Link href="/login" className="font-semibold text-accent-deep underline underline-offset-4">
               Log in
             </Link>
           </>
@@ -195,7 +195,7 @@ export function AuthForm({
             New to Star Legends?{" "}
             <Link
               href="/register"
-              className="font-semibold text-gold-deep underline underline-offset-4"
+              className="font-semibold text-accent-deep underline underline-offset-4"
             >
               Create an account
             </Link>

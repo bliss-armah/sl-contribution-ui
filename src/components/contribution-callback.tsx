@@ -250,7 +250,7 @@ function Spinner() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
-      className="h-10 w-10 animate-spin text-gold"
+      className="h-10 w-10 animate-spin text-accent-deep"
     >
       <circle
         cx="12"

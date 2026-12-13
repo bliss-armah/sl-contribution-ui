@@ -25,7 +25,7 @@ export function AdminNav({ current }: { current: AdminSection }) {
                 className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   active
                     ? "border-ink bg-ink text-cream"
-                    : "border-line bg-paper text-ink-soft hover:border-gold hover:text-ink"
+                    : "border-line bg-paper text-ink-soft hover:border-accent hover:text-ink"
                 }`}
               >
                 {link.label}

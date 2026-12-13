@@ -110,7 +110,7 @@ export default async function PublicProfilePage({
       <section aria-labelledby="profile-badges" className="mt-10">
         <h2
           id="profile-badges"
-          className="text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep"
+          className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep"
         >
           Badges
         </h2>
@@ -119,9 +119,9 @@ export default async function PublicProfilePage({
             {earnedBadges.map((badge) => (
               <li
                 key={badge.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-semibold text-gold-deep"
+                className="inline-flex items-center gap-1.5 rounded-full border border-accent-line bg-accent-bg px-3.5 py-1.5 text-sm font-semibold text-accent-deep"
               >
-                <StarMark className="h-3.5 w-3.5 text-gold" />
+                <StarMark className="h-3.5 w-3.5 text-accent-deep" />
                 {badge.label}
               </li>
             ))}

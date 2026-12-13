@@ -49,19 +49,19 @@ export function PolicyPage({
           <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
             <Link
               href="/terms"
-              className="inline-block py-1 text-gold-deep underline underline-offset-4"
+              className="inline-block py-1 text-accent-deep underline underline-offset-4"
             >
               Terms
             </Link>
             <Link
               href="/privacy"
-              className="inline-block py-1 text-gold-deep underline underline-offset-4"
+              className="inline-block py-1 text-accent-deep underline underline-offset-4"
             >
               Privacy
             </Link>
             <Link
               href="/refund-policy"
-              className="inline-block py-1 text-gold-deep underline underline-offset-4"
+              className="inline-block py-1 text-accent-deep underline underline-offset-4"
             >
               Refund Policy
             </Link>

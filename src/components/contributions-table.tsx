@@ -241,7 +241,7 @@ function ContributionRow({
       <td className="px-4 py-3 text-right">
         {fee !== null ? formatGhs(fee) : "—"}
         {contribution.feeDrift ? (
-          <span className="mt-1 block rounded-full bg-gold-bg px-2 py-0.5 text-center text-xs font-medium text-gold-deep">
+          <span className="mt-1 block rounded-full bg-accent-bg px-2 py-0.5 text-center text-xs font-medium text-accent-deep">
             Fee drift
           </span>
         ) : null}

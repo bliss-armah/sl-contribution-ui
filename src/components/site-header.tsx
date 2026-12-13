@@ -25,7 +25,7 @@ async function AuthNav() {
         </Link>
         <Link
           href="/register"
-          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-gold-bright px-5 text-sm font-semibold text-ink-fixed transition-colors hover:bg-[#d9a404] sm:px-6"
+          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
         >
           Register
         </Link>

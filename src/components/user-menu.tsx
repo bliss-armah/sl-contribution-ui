@@ -69,7 +69,7 @@ export function UserMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 items-center gap-2 rounded-full bg-paper py-1 pl-1 pr-3 transition hover:border-gold-line hover:bg-sand"
+        className="flex min-h-11 items-center gap-2 rounded-full bg-paper py-1 pl-1 pr-3 transition hover:border-accent-line hover:bg-sand"
       >
         <Avatar displayName={displayName} avatarUrl={avatarUrl} size="sm" />
         <span className="hidden max-w-28 truncate text-sm font-semibold min-[480px]:block sm:max-w-40">

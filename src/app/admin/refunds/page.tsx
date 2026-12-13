@@ -140,7 +140,7 @@ function FilterLink({
         className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition ${
           active
             ? "border-ink bg-ink text-cream"
-            : "border-line bg-paper text-ink-soft hover:border-gold hover:text-ink"
+            : "border-line bg-paper text-ink-soft hover:border-accent hover:text-ink"
         }`}
       >
         {label}
@@ -161,7 +161,7 @@ function RefundCard({
     <li
       className={`rounded-[2rem] border p-6 shadow-card ${
         pending
-          ? "border-gold-line bg-gold-bg/70"
+          ? "border-accent-line bg-accent-bg/70"
           : "border-line bg-paper"
       }`}
     >
@@ -233,7 +233,7 @@ function RefundCard({
       {refund.status === "processing" ? (
         <p
           role="status"
-          className="mt-3 rounded-2xl border border-gold-line bg-gold-bg px-4 py-3 text-sm leading-6 text-ink"
+          className="mt-3 rounded-2xl border border-accent-line bg-accent-bg px-4 py-3 text-sm leading-6 text-ink"
         >
           Processing at Paystack
           {refund.providerStatus

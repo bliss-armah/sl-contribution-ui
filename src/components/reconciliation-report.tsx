@@ -111,7 +111,7 @@ export function ReconciliationView({
           {report.truncated ? (
             <div
               role="alert"
-              className="mt-4 rounded-xl bg-gold-bg px-3 py-2.5 text-sm leading-6 text-gold-deep"
+              className="mt-4 rounded-xl bg-accent-bg px-3 py-2.5 text-sm leading-6 text-accent-deep"
             >
               This report was truncated: there are more transactions or
               refunds than one report covers, so totals and mismatches

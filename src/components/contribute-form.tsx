@@ -260,7 +260,7 @@ export function ContributeForm({
   if (unlinked) {
     return (
       <div className="mt-6" role="alert">
-        <div className="rounded-2xl border border-gold-line bg-gold-bg px-5 py-4 text-sm leading-6 text-ink">
+        <div className="rounded-2xl border border-accent-line bg-accent-bg px-5 py-4 text-sm leading-6 text-ink">
           <p className="font-semibold">
             This contribution could not be linked to your account.
           </p>
@@ -332,8 +332,8 @@ export function ContributeForm({
                 onClick={() => pickPreset(pesewas)}
                 className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-semibold transition sm:flex-none ${
                   selected
-                    ? "border-ink-fixed bg-ink-fixed text-gold-bright shadow-card"
-                    : "border-line-strong bg-paper text-ink hover:border-gold hover:bg-gold-bg"
+                    ? "border-accent bg-accent text-on-accent shadow-card"
+                    : "border-line-strong bg-paper text-ink hover:border-accent hover:bg-accent-bg"
                 }`}
               >
                 {formatGhs(pesewas).replace(/\.00$/, "")}
@@ -359,7 +359,7 @@ export function ContributeForm({
       </fieldset>
 
       {amountInRange && amountPesewas !== null ? (
-        <dl className="mt-5 rounded-2xl border border-gold-line bg-gold-bg/70 px-5 py-4 text-sm">
+        <dl className="mt-5 rounded-2xl border border-accent-line bg-accent-bg/70 px-5 py-4 text-sm">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-ink-soft">
               Your contribution
@@ -374,7 +374,7 @@ export function ContributeForm({
               {formatGhs(processingPesewas(amountPesewas))}
             </dd>
           </div>
-          <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-gold-line pt-2.5">
+          <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-accent-line pt-2.5">
             <dt className="font-medium">Total to pay</dt>
             <dd className="text-xl font-semibold tracking-[-0.02em]">
               {formatGhs(chargedPesewas(amountPesewas))}
@@ -470,7 +470,7 @@ export function ContributeForm({
               type="checkbox"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-gold"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
             />
             <span className="text-sm leading-6">
               <span className="font-medium">Contribute anonymously</span>
@@ -487,7 +487,7 @@ export function ContributeForm({
       {notOpenYet ? (
         <div
           role="alert"
-          className="mt-5 rounded-2xl border border-gold-line bg-gold-bg px-4 py-3 text-sm leading-6 text-ink"
+          className="mt-5 rounded-2xl border border-accent-line bg-accent-bg px-4 py-3 text-sm leading-6 text-ink"
         >
           Contributions are not open yet. Payments are still being set up
           for this page, so no money has been taken. Please check back

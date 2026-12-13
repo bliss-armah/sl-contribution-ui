@@ -4,9 +4,9 @@ import type { LeaderboardEntry } from "@/lib/types";
 import { Avatar } from "./avatar";
 
 const MEDAL_STYLES: Record<number, string> = {
-  1: "bg-gold-bright text-ink ring-2 ring-gold-line",
+  1: "bg-accent text-on-accent ring-2 ring-accent-line",
   2: "bg-sand text-ink-soft ring-2 ring-line",
-  3: "bg-gold-bg text-gold-deep ring-2 ring-gold-line",
+  3: "bg-accent-bg text-accent-deep ring-2 ring-accent-line",
 };
 
 /** Ranked contributor list, shared by the global and campaign boards. */
@@ -22,7 +22,7 @@ export function LeaderboardList({
           key={`${entry.rank}-${entry.username ?? entry.displayName}`}
           className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 sm:gap-4 sm:px-4 ${
             entry.rank === 1
-              ? "border-gold-line bg-gold-bg/60"
+              ? "border-accent-line bg-accent-bg/60"
               : "border-line bg-paper"
           }`}
         >
@@ -43,7 +43,7 @@ export function LeaderboardList({
             {entry.username ? (
               <Link
                 href={`/u/${encodeURIComponent(entry.username)}`}
-                className="block text-[15px] leading-snug font-semibold text-ink hover:text-gold-deep hover:underline sm:text-base"
+                className="block text-[15px] leading-snug font-semibold text-ink hover:text-accent-deep hover:underline sm:text-base"
               >
                 {entry.displayName}
               </Link>

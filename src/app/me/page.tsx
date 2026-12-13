@@ -23,7 +23,7 @@ const PAGE_LIMIT = 20;
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[2rem] bg-paper p-5 shadow-card sm:p-6">
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
       <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">
         {value}
       </dd>
@@ -76,7 +76,7 @@ async function MySpace({
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
             <Link
               href="/me/profile"
-              className="inline-flex min-h-11 items-center rounded-full bg-gold-bright px-5 py-2 text-sm font-semibold text-ink-fixed no-underline"
+              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent no-underline"
             >
               Edit profile
             </Link>
@@ -118,7 +118,7 @@ async function MySpace({
                 }
               />
             </dl>
-            <h3 className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+            <h3 className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
               Badges
             </h3>
             {earnedBadges.length > 0 ? (
@@ -126,9 +126,9 @@ async function MySpace({
                 {earnedBadges.map((badge) => (
                   <li
                     key={badge.id}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-semibold text-gold-deep"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent-line bg-accent-bg px-3.5 py-1.5 text-sm font-semibold text-accent-deep"
                   >
-                    <StarMark className="h-3.5 w-3.5 text-gold" />
+                    <StarMark className="h-3.5 w-3.5 text-accent-deep" />
                     {badge.label}
                   </li>
                 ))}

@@ -61,7 +61,7 @@ const STEPS = [
   {
     icon: Share2,
     title: "Share the link",
-    body: "Send the cause to your people on WhatsApp and watch the gold bar move together.",
+    body: "Send the cause to your people on WhatsApp and watch the progress bar move together.",
   },
 ] as const;
 
@@ -150,7 +150,7 @@ async function LeaderboardTeaser() {
         <div className="rounded-[2rem] bg-paper px-5 py-10 shadow-card sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+              <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
                 <Trophy aria-hidden="true" className="h-4 w-4" />
                 Leaderboard
               </p>
@@ -222,7 +222,7 @@ export default function Home() {
                 href="/leaderboard"
                 className={`${secondaryButtonClassName} w-full sm:w-auto`}
               >
-                <Trophy aria-hidden="true" className="h-4 w-4 text-gold-deep" />
+                <Trophy aria-hidden="true" className="h-4 w-4 text-accent-deep" />
                 Leaderboard
               </Link>
             </div>
@@ -301,7 +301,7 @@ export default function Home() {
                 >
                   {index + 1}
                 </span>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
                   <step.icon aria-hidden="true" className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.01em]">
@@ -315,7 +315,7 @@ export default function Home() {
           ))}
         </ol>
         <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm font-medium text-ink-soft">
-          <CreditCard aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-deep" />
+          <CreditCard aria-hidden="true" className="h-4 w-4 shrink-0 text-accent-deep" />
           Payments are processed securely by Paystack. Star Legends never
           sees your card or MoMo PIN.
         </p>
@@ -330,7 +330,7 @@ export default function Home() {
           <ul className="grid gap-x-8 gap-y-8 rounded-[2rem] bg-paper p-8 shadow-card sm:grid-cols-2 sm:p-10 lg:grid-cols-4">
             {TRUST_POINTS.map((point) => (
               <li key={point.title}>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream text-gold-deep">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream text-accent-deep">
                   <point.icon aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <span className="mt-4 block text-[15px] font-semibold text-ink">

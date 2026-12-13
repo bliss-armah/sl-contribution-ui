@@ -6,17 +6,18 @@
  * the mobbin system): clean white / #070B12 dark, Inter semibold
  * headlines, grey #F4F4F4 cards, pill buttons, glass header, blur
  * reveals. No mesh, no grain, no gradients. Star Legends keeps its
- * identity: solid gold primary (ink text on gold), star motif,
- * gold progress.
+ * identity: ink black primary (Mobbin style, white text on ink
+ * in light, ink text on near-white in dark), star motif,
+ * ink progress.
  *
  * Token names are semantic slots: cream = page bg, paper = card,
  * sand = soft bg / chip, ink = primary text, ink-soft = secondary,
  * muted = secondary, faint = tertiary. The *-fixed tokens never
  * flip; they are for always-dark surfaces (covers, banners, podium).
  * Contrast, light (on #FFFFFF): ink 18.4:1, ink-soft/muted 5.0:1,
- * gold-deep 6.5:1, green 7.9:1, red 8.0:1, ink-on-gold 9.3:1.
+ * accent-deep 18.4:1, green 7.9:1, red 8.0:1, white-on-accent 18.4:1.
  * Contrast, dark (on #070B12): ink 17.3:1, ink-soft 10.2:1,
- * faint 5.2:1, gold-deep 11.4:1, green 9.4:1, red 8.9:1.
+ * faint 5.2:1, accent-deep 17.3:1, green 9.4:1, red 8.9:1.
  * Faint (#878787 light) is tertiary/placeholder only.
  */
 
@@ -31,9 +32,12 @@
   --line: rgba(0, 0, 0, 0.07);
   --line-strong: rgba(0, 0, 0, 0.16);
   --glass: rgba(255, 255, 255, 0.9);
-  --gold-deep: #7a5800;
-  --gold-bg: #faf3dc;
-  --gold-line: #ecd9a0;
+  --accent: #141414;
+  --accent-hover: #2a2a2a;
+  --on-accent: #ffffff;
+  --accent-deep: #141414;
+  --accent-bg: #ededed;
+  --accent-line: rgba(0, 0, 0, 0.18);
   --green: #1c5b3e;
   --green-bg: #e4f0e7;
   --red: #9c2b1b;
@@ -54,9 +58,12 @@
     --line: rgba(255, 255, 255, 0.08);
     --line-strong: rgba(255, 255, 255, 0.18);
     --glass: rgba(7, 11, 18, 0.9);
-    --gold-deep: #e9c766;
-    --gold-bg: rgba(227, 181, 5, 0.14);
-    --gold-line: rgba(227, 181, 5, 0.38);
+    --accent: #f2f6fa;
+    --accent-hover: #ffffff;
+    --on-accent: #141414;
+    --accent-deep: #f2f6fa;
+    --accent-bg: rgba(242, 246, 250, 0.12);
+    --accent-line: rgba(255, 255, 255, 0.28);
     --green: #5fd39a;
     --green-bg: rgba(28, 91, 62, 0.38);
     --red: #ff9d8a;
@@ -67,8 +74,6 @@
 }
 
 @theme {
-  --color-gold: #c99700;
-  --color-gold-bright: #e3b505;
   --color-ink-fixed: #141414;
   --color-ink-deep-fixed: #070b12;
   --color-cream-fixed: #ffffff;
@@ -86,9 +91,12 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
-  --color-gold-deep: var(--gold-deep);
-  --color-gold-bg: var(--gold-bg);
-  --color-gold-line: var(--gold-line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-line: var(--accent-line);
   --color-green: var(--green);
   --color-green-bg: var(--green-bg);
   --color-red: var(--red);
@@ -125,12 +133,12 @@
   }
 
   ::selection {
-    background: var(--gold-bg);
+    background: var(--accent-bg);
     color: var(--ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -158,7 +166,7 @@
 @layer utilities {
   /* Subtle scattered stars, campaign covers only. */
   .star-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23E3B505'%3E%3Cpath d='M18 10l2.2 5.4L26 17l-4.4 3.7 1.4 5.7L18 23l-5 3.4 1.4-5.7L10 17l5.8-1.6z' opacity='.55'/%3E%3Cpath d='M84 44l1.7 4.1 4.4 1.2-3.4 2.8 1.1 4.4L84 54l-3.8 2.5 1.1-4.4-3.4-2.8 4.4-1.2z' opacity='.4'/%3E%3Cpath d='M46 88l1.4 3.4 3.6 1-2.8 2.3.9 3.6L46 96.2l-3.1 2.1.9-3.6-2.8-2.3 3.6-1z' opacity='.35'/%3E%3Ccircle cx='104' cy='96' r='1.6' opacity='.45'/%3E%3Ccircle cx='60' cy='26' r='1.3' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M18 10l2.2 5.4L26 17l-4.4 3.7 1.4 5.7L18 23l-5 3.4 1.4-5.7L10 17l5.8-1.6z' opacity='.55'/%3E%3Cpath d='M84 44l1.7 4.1 4.4 1.2-3.4 2.8 1.1 4.4L84 54l-3.8 2.5 1.1-4.4-3.4-2.8 4.4-1.2z' opacity='.4'/%3E%3Cpath d='M46 88l1.4 3.4 3.6 1-2.8 2.3.9 3.6L46 96.2l-3.1 2.1.9-3.6-2.8-2.3 3.6-1z' opacity='.35'/%3E%3Ccircle cx='104' cy='96' r='1.6' opacity='.45'/%3E%3Ccircle cx='60' cy='26' r='1.3' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 150px 150px;
   }
 

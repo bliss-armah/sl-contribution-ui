@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** The Star Legends mark: a single gold star, drawn once, used everywhere. */
+/** The Star Legends mark: a single ink star, drawn once, used everywhere. */
 export function StarMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg
@@ -14,7 +14,7 @@ export function StarMark({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-/** Logo lockup: gold star in an ink roundel beside the wordmark. */
+/** Logo lockup: ink star in an ink roundel beside the wordmark. */
 export function Logo({
   tone = "ink",
   compact = false,
@@ -25,8 +25,8 @@ export function Logo({
   return (
     <span className="inline-flex items-center gap-2.5">
       <span
-        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[30%] ${
-          tone === "ink" ? "bg-ink-fixed text-gold-bright" : "bg-gold-bright text-ink-fixed"
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[30%] ring-1 ring-line-strong ${
+          tone === "ink" ? "bg-ink-fixed text-cream-fixed" : "bg-cream-fixed text-ink-fixed"
         }`}
       >
         <StarMark className="h-[18px] w-[18px]" />
@@ -40,7 +40,7 @@ export function Logo({
           Star Legends
           <span
             className={`mt-1 hidden font-sans text-[0.6rem] font-semibold uppercase tracking-[0.14em] min-[420px]:block ${
-              tone === "ink" ? "text-gold-deep" : "text-gold-bright"
+              tone === "ink" ? "text-ink-soft" : "text-cream-fixed/70"
             }`}
           >
             Contributions
@@ -53,7 +53,7 @@ export function Logo({
 
 /**
  * Campaign cover: the admin photo when there is one, otherwise a
- * designed ink cover with the star pattern and a large gold star.
+ * designed ink cover with the star pattern and a large ink star.
  * Never a blank grey box.
  */
 export function CampaignCover({
@@ -82,12 +82,12 @@ export function CampaignCover({
       aria-hidden="true"
       className={`${className} star-pattern relative flex w-full items-center justify-center overflow-hidden bg-ink-fixed`}
     >
-      <StarMark className={`${starClassName} text-gold-bright`} />
+      <StarMark className={`${starClassName} text-cream-fixed`} />
     </div>
   );
 }
 
-/** Designed empty state: grey panel, gold star, optional action. */
+/** Designed empty state: grey panel, ink star, optional action. */
 export function EmptyState({
   title,
   children,
@@ -99,7 +99,7 @@ export function EmptyState({
 }) {
   return (
     <div className="rounded-[2rem] bg-paper px-6 py-12 text-center shadow-card">
-      <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-bg text-gold-deep">
+      <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent-bg text-accent-deep">
         <StarMark className="h-7 w-7" />
       </span>
       <p className="mt-5 text-[24px] font-semibold tracking-[-0.02em] text-ink">
@@ -115,7 +115,7 @@ export function EmptyState({
   );
 }
 
-/** Small gold eyebrow label above section headlines. */
+/** Small ink eyebrow label above section headlines. */
 export function Eyebrow({
   children,
   tone = "light",
@@ -126,11 +126,11 @@ export function Eyebrow({
   return (
     <p
       className={`flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] ${
-        tone === "dark" ? "text-gold-bright" : "text-gold-deep"
+        tone === "dark" ? "text-cream-fixed" : "text-accent-deep"
       }`}
     >
       <StarMark
-        className={`h-3.5 w-3.5 ${tone === "dark" ? "text-gold-bright" : "text-gold"}`}
+        className={`h-3.5 w-3.5 ${tone === "dark" ? "text-cream-fixed" : "text-accent-deep"}`}
       />
       {children}
     </p>

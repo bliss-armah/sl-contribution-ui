@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
   return (
     <SiteShell>
       <div className="mx-auto w-full max-w-md rounded-[2rem] bg-paper p-7 shadow-lift sm:p-9">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
           <StarMark className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">Admin login</h1>
