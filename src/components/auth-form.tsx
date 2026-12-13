@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import type { ApiFieldError } from "@/lib/types";
+import { StarMark } from "./brand";
 import { inputClassName, labelClassName, primaryButtonClassName } from "./ui";
 
 /**
@@ -82,7 +83,7 @@ export function AuthForm({
     const errors = fieldErrors.filter((e) => e.field === field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+      <ul className="mt-1.5 text-sm text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -95,11 +96,14 @@ export function AuthForm({
   );
 
   return (
-    <div className="mx-auto w-full max-w-sm">
-      <h1 className="text-2xl font-semibold tracking-tight">
+    <div className="star-pattern mx-auto w-full max-w-md rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-9">
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-gold-bright">
+        <StarMark className="h-6 w-6" />
+      </span>
+      <h1 className="mt-5 text-4xl font-semibold tracking-tight">
         {isRegister ? "Create your account" : "Log in"}
       </h1>
-      <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-base leading-7 text-ink-soft">
         {isRegister
           ? "Track your contributions, collect badges and appear on the leaderboard. Contributing never needs an account."
           : "Welcome back. Log in to see your contributions and badges."}
@@ -120,7 +124,7 @@ export function AuthForm({
               onChange={(e) => setDisplayName(e.target.value)}
               className={`${inputClassName} mt-1.5`}
             />
-            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1.5 text-sm text-muted">
               This is the name shown on leaderboards. You can hide yourself
               from leaderboards later in your profile.
             </p>
@@ -160,7 +164,7 @@ export function AuthForm({
         {error || otherErrors.length > 0 ? (
           <div
             role="alert"
-            className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+            className="rounded-2xl border border-red/20 bg-red-bg px-4 py-3 text-sm font-medium text-red"
           >
             {error ? <p>{error}</p> : null}
             {otherErrors.map((e, i) => (
@@ -168,7 +172,7 @@ export function AuthForm({
             ))}
           </div>
         ) : null}
-        <button type="submit" disabled={busy} className={primaryButtonClassName}>
+        <button type="submit" disabled={busy} className={`${primaryButtonClassName} w-full`}>
           {busy
             ? isRegister
               ? "Creating account…"
@@ -178,11 +182,11 @@ export function AuthForm({
               : "Log in"}
         </button>
       </form>
-      <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="mt-6 text-sm text-ink-soft">
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-medium underline underline-offset-4">
+            <Link href="/login" className="font-bold text-gold-deep underline underline-offset-4">
               Log in
             </Link>
           </>
@@ -191,7 +195,7 @@ export function AuthForm({
             New to Star Legends?{" "}
             <Link
               href="/register"
-              className="font-medium underline underline-offset-4"
+              className="font-bold text-gold-deep underline underline-offset-4"
             >
               Create an account
             </Link>

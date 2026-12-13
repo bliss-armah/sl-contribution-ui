@@ -24,12 +24,12 @@ export function Pagination({
     return query ? `${basePath}?${query}` : basePath;
   };
   const linkClass =
-    "inline-block rounded-lg border border-zinc-300 px-3.5 py-2 text-sm font-medium dark:border-zinc-700";
+    "inline-block rounded-xl border border-line-strong px-3.5 py-2 text-sm font-medium";
   const disabledClass =
-    "inline-block rounded-lg border border-zinc-200 px-3.5 py-2 text-sm font-medium text-zinc-400 dark:border-zinc-800 dark:text-zinc-600";
+    "inline-block rounded-xl border border-line px-3.5 py-2 text-sm font-medium text-faint";
   return (
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         Showing {from}–{to} of {total}
       </p>
       <div className="flex gap-2">

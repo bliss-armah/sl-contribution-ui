@@ -15,7 +15,7 @@ export default function ContributeCallbackPage() {
           same honest "checking" state the client starts in. */}
       <Suspense
         fallback={
-          <p className="text-base text-zinc-600 dark:text-zinc-400">
+          <p className="text-base text-ink-soft">
             Confirming your payment…
           </p>
         }

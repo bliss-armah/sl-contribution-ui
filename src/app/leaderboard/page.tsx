@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Crown } from "lucide-react";
+import { Avatar } from "@/components/avatar";
+import { EmptyState, Eyebrow } from "@/components/brand";
 import { LeaderboardList } from "@/components/leaderboard-list";
-import { SiteShell } from "@/components/ui";
+import { SiteShell, primaryButtonClassName } from "@/components/ui";
+import { formatGhs } from "@/lib/format";
+import type { LeaderboardEntry } from "@/lib/types";
 import {
   fetchGlobalLeaderboard,
   type LeaderboardPeriod,
@@ -20,6 +25,81 @@ const TABS: Array<{ period: LeaderboardPeriod; label: string; href: string }> =
     { period: "month", label: "This month", href: "/leaderboard?period=month" },
   ];
 
+/** Top-three podium: second, first, third, first raised with a crown. */
+function Podium({ entries }: { entries: LeaderboardEntry[] }) {
+  const [first, second, third] = entries;
+  const places = [
+    { entry: second, label: "2nd", height: "order-2 sm:order-none sm:mt-10", ring: "ring-line" },
+    { entry: first, label: "1st", height: "order-1 sm:order-none", ring: "ring-gold-bright" },
+    { entry: third, label: "3rd", height: "order-3 sm:order-none sm:mt-14", ring: "ring-gold-line" },
+  ].filter((place) => place.entry);
+
+  return (
+    <ol className="grid items-start gap-4 sm:grid-cols-3">
+      {places.map(({ entry, label, height, ring }) => (
+        <li
+          key={`${entry.rank}-${entry.username ?? entry.displayName}`}
+          className={`${height} rounded-3xl border px-5 py-7 text-center shadow-card ${
+            entry.rank === 1
+              ? "star-pattern border-ink bg-ink text-cream"
+              : "border-line bg-paper text-ink"
+          }`}
+        >
+          <span className="relative inline-block">
+            <span className={`inline-block rounded-full ring-4 ${ring}`}>
+              <Avatar
+                displayName={entry.displayName}
+                avatarUrl={entry.avatarUrl}
+                size="lg"
+              />
+            </span>
+            {entry.rank === 1 ? (
+              <Crown
+                aria-hidden="true"
+                className="absolute -top-4 left-1/2 h-6 w-6 -translate-x-1/2 text-gold-bright"
+              />
+            ) : null}
+          </span>
+          <p
+            className={`mt-4 text-xs font-bold uppercase tracking-[0.18em] ${
+              entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
+            }`}
+          >
+            {label} place
+          </p>
+          {entry.username ? (
+            <Link
+              href={`/u/${encodeURIComponent(entry.username)}`}
+              className="mt-1.5 block truncate font-display text-2xl font-semibold tracking-tight hover:underline"
+            >
+              {entry.displayName}
+            </Link>
+          ) : (
+            <p className="mt-1.5 truncate font-display text-2xl font-semibold tracking-tight">
+              {entry.displayName}
+            </p>
+          )}
+          <p
+            className={`mt-1 font-display text-xl font-semibold ${
+              entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
+            }`}
+          >
+            {formatGhs(entry.totalGivenPesewas)}
+          </p>
+          <p
+            className={`mt-1 text-sm ${
+              entry.rank === 1 ? "text-cream/75" : "text-muted"
+            }`}
+          >
+            {entry.contributionCount}{" "}
+            {entry.contributionCount === 1 ? "contribution" : "contributions"}
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 async function Board({
   searchParams,
 }: {
@@ -31,7 +111,11 @@ async function Board({
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Leaderboard period">
+      <div
+        className="mt-8 inline-flex flex-wrap gap-1 self-start rounded-full border border-line bg-paper p-1.5 shadow-card"
+        role="tablist"
+        aria-label="Leaderboard period"
+      >
         {TABS.map((tab) => {
           const active = tab.period === period;
           return (
@@ -41,10 +125,10 @@ async function Board({
               role="tab"
               aria-selected={active}
               aria-current={active ? "page" : undefined}
-              className={`inline-block rounded-lg border px-3.5 py-2 text-sm font-medium ${
+              className={`inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-bold transition ${
                 active
-                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900"
-                  : "border-zinc-300 text-zinc-900 dark:border-zinc-700 dark:text-zinc-50"
+                  ? "bg-ink text-cream"
+                  : "text-ink-soft hover:bg-sand hover:text-ink"
               }`}
             >
               {tab.label}
@@ -53,32 +137,43 @@ async function Board({
         })}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-10">
         {entries === null ? (
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
-            The leaderboard could not be loaded right now. Please try again
-            shortly.
-          </p>
+          <EmptyState title="The leaderboard could not be loaded">
+            <p>Please try again shortly.</p>
+          </EmptyState>
         ) : entries.length === 0 ? (
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
-            {period === "month"
-              ? "No contributions counted this month yet. Be the first on the board."
-              : "No contributions counted yet. Be the first on the board."}{" "}
-            <Link href="/" className="font-medium underline underline-offset-4">
-              Find a cause to support
-            </Link>
-            .
-          </p>
+          <EmptyState
+            title={
+              period === "month"
+                ? "No contributions counted this month yet"
+                : "No contributions counted yet"
+            }
+            action={
+              <Link href="/" className={primaryButtonClassName}>
+                Find a cause to support
+              </Link>
+            }
+          >
+            <p>Be the first name on the board.</p>
+          </EmptyState>
         ) : (
-          <LeaderboardList entries={entries} />
+          <>
+            <Podium entries={entries.slice(0, 3)} />
+            {entries.length > 3 ? (
+              <div className="mt-8">
+                <LeaderboardList entries={entries.slice(3)} />
+              </div>
+            ) : null}
+          </>
         )}
       </div>
 
-      <p className="mt-6 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+      <p className="mt-10 max-w-2xl text-sm leading-6 text-muted">
         Only signed-in contributors who have not hidden themselves appear
         here, and anonymous contributions never count toward the board. You
         can change this any time in{" "}
-        <Link href="/me/profile" className="underline underline-offset-4">
+        <Link href="/me/profile" className="font-semibold text-ink underline underline-offset-4">
           your profile
         </Link>
         .
@@ -94,15 +189,17 @@ export default function LeaderboardPage({
 }) {
   return (
     <SiteShell>
-      <h1 className="text-3xl font-semibold leading-tight tracking-tight">
+      <Eyebrow>Star Legends</Eyebrow>
+      <h1 className="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">
         Leaderboard
       </h1>
-      <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
-        The people giving the most across Star Legends causes.
+      <p className="mt-4 max-w-xl text-lg leading-8 text-ink-soft">
+        The people giving the most across Star Legends causes. Every cedi
+        counts, and every name here earned its place.
       </p>
       <Suspense
         fallback={
-          <p className="mt-6 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-8 text-base leading-7 text-ink-soft">
             Loading the leaderboard…
           </p>
         }

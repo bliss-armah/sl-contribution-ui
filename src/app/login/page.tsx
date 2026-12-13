@@ -29,7 +29,7 @@ export default function LoginPage({
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base leading-7 text-ink-soft">
             Loading…
           </p>
         }

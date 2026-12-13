@@ -13,10 +13,10 @@ async function Reconciliation() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-4xl font-semibold tracking-tight">
             Reconciliation
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             Local contribution records compared with Paystack transactions.
           </p>
         </div>
@@ -30,7 +30,7 @@ async function Reconciliation() {
     return (
       <>
         {header}
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -51,7 +51,7 @@ export default function AdminReconciliationPage() {
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base text-zinc-600 dark:text-zinc-400">Loading…</p>
+          <p className="text-base text-ink-soft">Loading…</p>
         }
       >
         <Reconciliation />

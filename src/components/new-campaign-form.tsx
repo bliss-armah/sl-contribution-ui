@@ -120,7 +120,7 @@ export function NewCampaignForm() {
     const errors = errorsFor(field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+      <ul className="mt-1.5 text-sm text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -162,7 +162,7 @@ export function NewCampaignForm() {
           onChange={(e) => setStory(e.target.value)}
           className={`${inputClassName} mt-1.5`}
         />
-        <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 text-sm text-muted">
           Tell people what the money is for. At least 20 characters.
         </p>
         {fieldErrorList("story")}
@@ -204,7 +204,7 @@ export function NewCampaignForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="category" className={labelClassName}>
-            Category <span className="font-normal text-zinc-500">(optional)</span>
+            Category <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="category"
@@ -234,7 +234,7 @@ export function NewCampaignForm() {
 
       <div>
         <label htmlFor="photoUrl" className={labelClassName}>
-          Photo URL <span className="font-normal text-zinc-500">(optional)</span>
+          Photo URL <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
           id="photoUrl"
@@ -250,7 +250,7 @@ export function NewCampaignForm() {
       {error || otherErrors.length > 0 ? (
         <div
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+          className="rounded-xl bg-red-bg px-3 py-2.5 text-sm text-red"
         >
           {error ? <p>{error}</p> : null}
           {otherErrors.map((e, i) => (

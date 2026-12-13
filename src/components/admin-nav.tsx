@@ -22,10 +22,10 @@ export function AdminNav({ current }: { current: AdminSection }) {
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-block rounded-lg border px-3.5 py-2 text-sm font-medium ${
+                className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition ${
                   active
-                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900"
-                    : "border-zinc-300 text-zinc-900 dark:border-zinc-700 dark:text-zinc-50"
+                    ? "border-ink bg-ink text-cream"
+                    : "border-line bg-paper text-ink-soft hover:border-gold hover:text-ink"
                 }`}
               >
                 {link.label}

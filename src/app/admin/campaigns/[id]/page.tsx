@@ -27,7 +27,7 @@ async function CampaignContributions({
     return (
       <>
         <Header title="Contributions" />
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -45,7 +45,7 @@ async function CampaignContributions({
     return (
       <>
         <Header title={title} />
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           This contribution drive could not be found.
         </p>
       </>
@@ -56,7 +56,7 @@ async function CampaignContributions({
     return (
       <>
         <Header title={title} />
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           Could not load contributions right now. Please try again shortly.
         </p>
       </>
@@ -73,7 +73,7 @@ async function CampaignContributions({
       <Header title={title} />
       <AdminNav current="/admin" />
       {campaign ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
           <StatusBadge status={campaign.status} />
           <span>
             {formatGhs(campaign.raisedAmountPesewas)} raised of{" "}
@@ -82,7 +82,7 @@ async function CampaignContributions({
           {campaign.status === "active" ? (
             <Link
               href={`/c/${campaign.slug}`}
-              className="font-medium text-zinc-900 underline underline-offset-4 dark:text-zinc-50"
+              className="font-medium text-ink underline underline-offset-4"
             >
               View public page
             </Link>
@@ -91,12 +91,12 @@ async function CampaignContributions({
       ) : null}
 
       {total === 0 ? (
-        <p className="mt-8 border-t border-zinc-200 pt-8 text-base leading-7 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+        <p className="mt-8 border-t border-line pt-8 text-base leading-7 text-ink-soft">
           No contributions yet for this drive.
         </p>
       ) : (
         <>
-          <p className="mt-6 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-6 text-sm leading-6 text-muted">
             {total} {total === 1 ? "contribution attempt" : "contribution attempts"} in
             total, {successfulOnPage} successful on this page. Phone and
             email are masked; revealing them is recorded in the audit log.
@@ -124,7 +124,7 @@ function Header({ title }: { title: string }) {
         >
           Back to contributions
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{title}</h1>
       </div>
       <LogoutButton />
     </div>
@@ -142,7 +142,7 @@ export default function AdminCampaignPage({
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base text-zinc-600 dark:text-zinc-400">Loading…</p>
+          <p className="text-base text-ink-soft">Loading…</p>
         }
       >
         <CampaignContributions params={params} searchParams={searchParams} />

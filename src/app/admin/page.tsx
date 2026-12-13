@@ -20,10 +20,10 @@ async function Dashboard() {
     return (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Contributions</h1>
+          <h1 className="text-4xl font-semibold tracking-tight">Contributions</h1>
           <LogoutButton />
         </div>
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -39,8 +39,8 @@ async function Dashboard() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Contributions</h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 className="text-4xl font-semibold tracking-tight">Contributions</h1>
+          <p className="mt-1 text-sm text-muted">
             Logged in as {session.admin.displayName} ({session.admin.email})
           </p>
         </div>
@@ -80,19 +80,19 @@ async function Dashboard() {
           </div>
         </>
       ) : (
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           Dashboard totals could not be loaded right now.
         </p>
       )}
 
-      <h2 className="mt-10 text-lg font-semibold tracking-tight">Campaigns</h2>
+      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Campaigns</h2>
       {campaigns === null ? (
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           Could not load contributions right now. Please try again shortly.
         </p>
       ) : campaigns.length === 0 ? (
-        <div className="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <div className="mt-10 border-t border-line pt-8">
+          <p className="text-base leading-7 text-ink-soft">
             No contributions yet. Create the first one to get a shareable page.
           </p>
           <Link href="/admin/new" className={`${primaryButtonClassName} mt-5`}>
@@ -100,9 +100,9 @@ async function Dashboard() {
           </Link>
         </div>
       ) : (
-        <ul className="mt-8 flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+        <ul className="mt-6 flex flex-col gap-4">
           {campaigns.map((campaign) => (
-            <li key={campaign.id} className="py-5">
+            <li key={campaign.id} className="rounded-3xl border border-line bg-paper px-6 py-5 shadow-card">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-base font-semibold">
                   <Link
@@ -130,23 +130,23 @@ async function Dashboard() {
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
                 <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Target</dt>
+                  <dt className="text-muted">Target</dt>
                   <dd className="mt-0.5 font-medium">
                     {formatGhs(campaign.targetAmountPesewas)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Raised</dt>
+                  <dt className="text-muted">Raised</dt>
                   <dd className="mt-0.5 font-medium">
                     {formatGhs(campaign.raisedAmountPesewas)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Contributors</dt>
+                  <dt className="text-muted">Contributors</dt>
                   <dd className="mt-0.5 font-medium">{campaign.contributorCount}</dd>
                 </div>
                 <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Deadline</dt>
+                  <dt className="text-muted">Deadline</dt>
                   <dd className="mt-0.5 font-medium">
                     {formatDate(campaign.deadline)}
                   </dd>
@@ -171,14 +171,14 @@ function StatCard({
 }) {
   const inner = (
     <>
-      <dt className="text-sm text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="mt-1 text-xl font-semibold tracking-tight">{value}</dd>
+      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dd className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">{value}</dd>
     </>
   );
   const className =
-    "block rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800";
+    "block rounded-3xl border border-line bg-paper p-6 shadow-card";
   return href ? (
-    <Link href={href} className={`${className} hover:border-zinc-400 dark:hover:border-zinc-600`}>
+    <Link href={href} className={`${className} hover:border-gold`}>
       {inner}
     </Link>
   ) : (
@@ -191,7 +191,7 @@ export default function AdminPage() {
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base text-zinc-600 dark:text-zinc-400">Loading…</p>
+          <p className="text-base text-ink-soft">Loading…</p>
         }
       >
         <Dashboard />

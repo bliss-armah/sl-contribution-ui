@@ -71,7 +71,7 @@ export function ReconciliationView({
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {report
             ? `Generated ${formatDateTime(report.generatedAt)}`
             : "Not loaded yet"}
@@ -89,19 +89,19 @@ export function ReconciliationView({
       {error ? (
         <div
           role="alert"
-          className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+          className="mt-4 rounded-xl bg-red-bg px-3 py-2.5 text-sm text-red"
         >
           {error}
         </div>
       ) : null}
 
       {report === null ? (
-        <p className="mt-6 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-6 text-base leading-7 text-ink-soft">
           Could not load reconciliation right now. Use Refresh to try
           again.
         </p>
       ) : !report.configured || report.summary === null ? (
-        <p className="mt-6 rounded-2xl border border-zinc-200 p-5 text-base leading-7 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+        <p className="mt-6 rounded-2xl border border-line p-5 text-base leading-7 text-ink-soft">
           Payments are not configured yet, so there is nothing to reconcile
           against Paystack. Once Paystack keys are set, this page compares
           local records with Paystack transactions.
@@ -111,7 +111,7 @@ export function ReconciliationView({
           {report.truncated ? (
             <div
               role="alert"
-              className="mt-4 rounded-lg bg-amber-50 px-3 py-2.5 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+              className="mt-4 rounded-xl bg-gold-bg px-3 py-2.5 text-sm leading-6 text-gold-deep"
             >
               This report was truncated: there are more transactions or
               refunds than one report covers, so totals and mismatches
@@ -119,10 +119,10 @@ export function ReconciliationView({
             </div>
           ) : null}
 
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+          <div className="mt-6 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
             <table className="w-full min-w-[28rem] text-left text-sm">
               <thead>
-                <tr className="border-b border-zinc-200 bg-zinc-50 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                <tr className="border-b border-line bg-sand text-muted">
                   <th scope="col" className="px-4 py-3 font-medium" />
                   <th scope="col" className="px-4 py-3 text-right font-medium">
                     Local
@@ -132,7 +132,7 @@ export function ReconciliationView({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              <tbody className="divide-y divide-line">
                 <SummaryRow
                   label="Transactions"
                   local={String(report.summary.local.count)}
@@ -171,14 +171,14 @@ export function ReconciliationView({
             Mismatches ({report.summary.mismatchCount})
           </h2>
           {report.mismatches.length === 0 ? (
-            <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
+            <p className="mt-4 rounded-xl bg-green-bg px-4 py-3 text-sm leading-6 text-green">
               No mismatches. Local records and Paystack agree.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+            <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
               <table className="w-full min-w-[44rem] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-zinc-50 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                  <tr className="border-b border-line bg-sand text-muted">
                     <th scope="col" className="px-4 py-3 font-medium">Type</th>
                     <th scope="col" className="px-4 py-3 font-medium">
                       Reference
@@ -192,7 +192,7 @@ export function ReconciliationView({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                <tbody className="divide-y divide-line">
                   {report.mismatches.map((mismatch, index) => (
                     <tr
                       key={`${mismatch.reference}-${mismatch.type}-${index}`}
@@ -202,7 +202,7 @@ export function ReconciliationView({
                         {humanizeType(mismatch.type)}
                       </td>
                       <td className="px-4 py-3">
-                        <code className="break-all font-mono text-[13px] text-zinc-600 dark:text-zinc-400">
+                        <code className="break-all font-mono text-[13px] text-ink-soft">
                           {mismatch.reference}
                         </code>
                       </td>

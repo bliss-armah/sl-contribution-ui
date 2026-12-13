@@ -243,7 +243,7 @@ export function ContributeForm({
     const errors = fieldErrors.filter((e) => e.field === field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+      <ul className="mt-1.5 text-sm font-medium text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -260,7 +260,7 @@ export function ContributeForm({
   if (unlinked) {
     return (
       <div className="mt-6" role="alert">
-        <div className="rounded-lg bg-amber-50 px-4 py-4 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+        <div className="rounded-2xl border border-gold-line bg-gold-bg px-5 py-4 text-sm leading-6 text-ink">
           <p className="font-semibold">
             This contribution could not be linked to your account.
           </p>
@@ -293,7 +293,7 @@ export function ContributeForm({
         >
           {redirecting ? "Taking you to payment…" : "Continue to payment"}
         </button>
-        <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-sm leading-6 text-muted">
           Or go back and try again later if you would rather it counted
           toward your account straight away.
         </p>
@@ -309,9 +309,9 @@ export function ContributeForm({
         </div>
       ) : null}
       {contributor ? (
-        <p className="mb-5 rounded-lg bg-zinc-50 px-4 py-3 text-sm leading-6 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+        <p className="mb-5 rounded-2xl border border-line bg-sand/70 px-4 py-3 text-sm leading-6 text-ink-soft">
           Contributing as{" "}
-          <span className="font-semibold text-zinc-900 dark:text-zinc-50">
+          <span className="font-semibold text-ink">
             {contributor.displayName}
           </span>
           . This contribution will count toward your totals and badges.
@@ -330,10 +330,10 @@ export function ContributeForm({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => pickPreset(pesewas)}
-                className={`rounded-lg border px-4 py-2.5 text-base font-medium ${
+                className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-bold transition sm:flex-none ${
                   selected
-                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900"
-                    : "border-zinc-300 text-zinc-900 dark:border-zinc-700 dark:text-zinc-50"
+                    ? "border-ink bg-ink text-gold-bright shadow-card"
+                    : "border-line-strong bg-paper text-ink hover:border-gold hover:bg-gold-bg"
                 }`}
               >
                 {formatGhs(pesewas).replace(/\.00$/, "")}
@@ -359,28 +359,28 @@ export function ContributeForm({
       </fieldset>
 
       {amountInRange && amountPesewas !== null ? (
-        <dl className="mt-5 rounded-lg bg-zinc-50 px-4 py-3 text-sm dark:bg-zinc-900">
+        <dl className="mt-5 rounded-2xl border border-gold-line bg-gold-bg/70 px-5 py-4 text-sm">
           <div className="flex items-baseline justify-between gap-4">
-            <dt className="text-zinc-600 dark:text-zinc-400">
+            <dt className="text-ink-soft">
               Your contribution
             </dt>
             <dd className="font-medium">{formatGhs(amountPesewas)}</dd>
           </div>
           <div className="mt-1.5 flex items-baseline justify-between gap-4">
-            <dt className="text-zinc-600 dark:text-zinc-400">
+            <dt className="text-ink-soft">
               Processing (1.95%)
             </dt>
             <dd className="font-medium">
               {formatGhs(processingPesewas(amountPesewas))}
             </dd>
           </div>
-          <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-zinc-200 pt-2 dark:border-zinc-800">
+          <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-gold-line pt-2.5">
             <dt className="font-medium">Total to pay</dt>
-            <dd className="text-base font-semibold">
+            <dd className="font-display text-xl font-semibold">
               {formatGhs(chargedPesewas(amountPesewas))}
             </dd>
           </div>
-          <p className="mt-2 leading-6 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 leading-6 text-muted">
             The full {formatGhs(amountPesewas)} goes to this cause.
             Processing is added on top so fees do not reduce your
             contribution.
@@ -437,7 +437,7 @@ export function ContributeForm({
               onChange={(e) => setEmail(e.target.value)}
               className={`${inputClassName} mt-1.5`}
             />
-            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1.5 text-sm text-muted">
               Your payment receipt goes here.
             </p>
             {fieldErrorList("email")}
@@ -450,7 +450,7 @@ export function ContributeForm({
             className={labelClassName}
           >
             Message{" "}
-            <span className="font-normal text-zinc-500">(optional)</span>
+            <span className="font-normal text-muted">(optional)</span>
           </label>
           <textarea
             id="contributor-message"
@@ -470,11 +470,11 @@ export function ContributeForm({
               type="checkbox"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-50"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-gold"
             />
             <span className="text-sm leading-6">
               <span className="font-medium">Contribute anonymously</span>
-              <span className="block text-zinc-500 dark:text-zinc-400">
+              <span className="block text-muted">
                 Your name will not be shown on this page. Star
                 Legends admins can still see them for records.
               </span>
@@ -487,7 +487,7 @@ export function ContributeForm({
       {notOpenYet ? (
         <div
           role="alert"
-          className="mt-5 rounded-lg bg-amber-50 px-3 py-2.5 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+          className="mt-5 rounded-2xl border border-gold-line bg-gold-bg px-4 py-3 text-sm leading-6 text-ink"
         >
           Contributions are not open yet. Payments are still being set up
           for this page, so no money has been taken. Please check back
@@ -498,7 +498,7 @@ export function ContributeForm({
       {error || otherErrors.length > 0 ? (
         <div
           role="alert"
-          className="mt-5 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+          className="mt-5 rounded-2xl border border-red/20 bg-red-bg px-4 py-3 text-sm font-medium text-red"
         >
           {error ? <p>{error}</p> : null}
           {otherErrors.map((e, i) => (
@@ -509,7 +509,7 @@ export function ContributeForm({
         </div>
       ) : null}
 
-      <p className="mt-5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+      <p className="mt-5 text-sm leading-6 text-muted">
         By contributing you agree to the{" "}
         <Link href="/terms" className="underline underline-offset-4">
           Terms
@@ -523,7 +523,7 @@ export function ContributeForm({
       <button
         type="submit"
         disabled={busy || isPaused}
-        className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
+        className={`${primaryButtonClassName} mt-6 w-full`}
       >
         {isPaused
           ? "Contributions paused"
@@ -535,7 +535,7 @@ export function ContributeForm({
               ? `Contribute ${formatGhs(amountPesewas)}`
               : "Contribute"}
       </button>
-      <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+      <p className="mt-3 text-sm leading-6 text-muted">
         You will pay securely by mobile money or card on the next step.
       </p>
       </fieldset>

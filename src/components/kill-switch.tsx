@@ -48,11 +48,11 @@ export function KillSwitch({ enabled }: { enabled: boolean }) {
   }
 
   return (
-    <div className="rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800">
+    <div className="rounded-3xl border border-line bg-paper p-6 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold">Contributions</h2>
-          <p className="mt-1 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm leading-6 text-muted">
             {enabled
               ? "Open. People can contribute to active campaigns."
               : "Paused. No new contributions can be started; payments already at checkout may still complete."}
@@ -69,12 +69,12 @@ export function KillSwitch({ enabled }: { enabled: boolean }) {
           }}
           className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${
             enabled
-              ? "bg-emerald-600 dark:bg-emerald-500"
-              : "bg-zinc-300 dark:bg-zinc-700"
+              ? "bg-green"
+              : "bg-line-strong"
           }`}
         >
           <span
-            className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${
+            className={`absolute top-1 h-6 w-6 rounded-full bg-paper shadow transition-all ${
               enabled ? "left-7" : "left-1"
             }`}
           />
@@ -83,7 +83,7 @@ export function KillSwitch({ enabled }: { enabled: boolean }) {
       {notice ? (
         <p
           role="status"
-          className="mt-3 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+          className="mt-3 rounded-xl bg-green-bg px-3 py-2.5 text-sm text-green"
         >
           {notice}
         </p>

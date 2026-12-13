@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { StarMark } from "@/components/brand";
 import {
   SiteShell,
   inputClassName,
@@ -44,8 +45,12 @@ export default function AdminLoginPage() {
 
   return (
     <SiteShell>
-      <div className="mx-auto w-full max-w-sm">
-        <h1 className="text-2xl font-semibold tracking-tight">Admin login</h1>
+      <div className="star-pattern mx-auto w-full max-w-md rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-9">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-gold-bright">
+          <StarMark className="h-6 w-6" />
+        </span>
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight">Admin login</h1>
+        <p className="mt-3 text-base leading-7 text-ink-soft">For the Star Legends team only.</p>
         <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
           <div>
             <label htmlFor="email" className={labelClassName}>
@@ -78,12 +83,12 @@ export default function AdminLoginPage() {
           {error ? (
             <p
               role="alert"
-              className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+              className="rounded-2xl border border-red/20 bg-red-bg px-4 py-3 text-sm font-medium text-red"
             >
               {error}
             </p>
           ) : null}
-          <button type="submit" disabled={busy} className={primaryButtonClassName}>
+          <button type="submit" disabled={busy} className={`${primaryButtonClassName} w-full`}>
             {busy ? "Logging in…" : "Log in"}
           </button>
         </form>

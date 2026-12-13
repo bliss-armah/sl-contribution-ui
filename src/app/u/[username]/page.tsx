@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Avatar } from "@/components/avatar";
+import { Eyebrow, StarMark } from "@/components/brand";
 import { SiteShell } from "@/components/ui";
 import { formatDate, formatGhs } from "@/lib/format";
 import { fetchPublicProfile } from "@/lib/users";
@@ -44,7 +45,7 @@ export default async function PublicProfilePage({
         <h1 className="text-2xl font-semibold tracking-tight">
           This profile could not be loaded
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
         <Link
@@ -68,17 +69,18 @@ export default async function PublicProfilePage({
         </Link>
       </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4">
+      <div className="star-pattern mt-8 flex flex-wrap items-center gap-5 rounded-3xl bg-ink px-6 py-8 text-cream shadow-lift sm:px-8">
         <Avatar
           displayName={profile.displayName}
           avatarUrl={profile.avatarUrl}
-          size="lg"
+          size="xl"
         />
         <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold tracking-tight sm:text-3xl">
+          <Eyebrow tone="dark">Contributor</Eyebrow>
+          <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
             {profile.displayName}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm font-medium text-cream/75">
             @{profile.username}
             {profile.memberSince
               ? ` · Member since ${formatDate(profile.memberSince)}`
@@ -92,14 +94,14 @@ export default async function PublicProfilePage({
           Total given
         </h2>
         {profile.totalGivenPesewas !== null ? (
-          <p className="text-base text-zinc-600 dark:text-zinc-400">
-            <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+          <p className="rounded-3xl border border-line bg-paper px-6 py-6 text-base text-ink-soft shadow-card">
+            <span className="font-display text-4xl font-semibold tracking-tight text-ink">
               {formatGhs(profile.totalGivenPesewas)}
             </span>{" "}
             given across Star Legends causes
           </p>
         ) : (
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base leading-7 text-ink-soft">
             {profile.displayName} keeps their total private.
           </p>
         )}
@@ -108,7 +110,7 @@ export default async function PublicProfilePage({
       <section aria-labelledby="profile-badges" className="mt-10">
         <h2
           id="profile-badges"
-          className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+          className="text-xs font-bold uppercase tracking-[0.18em] text-gold-deep"
         >
           Badges
         </h2>
@@ -117,14 +119,15 @@ export default async function PublicProfilePage({
             {earnedBadges.map((badge) => (
               <li
                 key={badge.id}
-                className="rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-bold text-gold-deep"
               >
+                <StarMark className="h-3.5 w-3.5 text-gold" />
                 {badge.label}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 text-base leading-7 text-ink-soft">
             No badges yet.
           </p>
         )}

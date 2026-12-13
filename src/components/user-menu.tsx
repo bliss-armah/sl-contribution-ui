@@ -60,7 +60,7 @@ export function UserMenu({
   }
 
   const itemClassName =
-    "block w-full px-4 py-2.5 text-left text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800";
+    "flex min-h-11 w-full items-center px-4 py-2.5 text-left text-sm font-semibold text-ink hover:bg-sand";
 
   return (
     <div ref={rootRef} className="relative">
@@ -69,17 +69,17 @@ export function UserMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper py-1 pl-1 pr-3 transition hover:border-gold-line hover:bg-sand"
       >
         <Avatar displayName={displayName} avatarUrl={avatarUrl} size="sm" />
-        <span className="max-w-28 truncate text-sm font-medium sm:max-w-40">
+        <span className="hidden max-w-28 truncate text-sm font-semibold min-[480px]:block sm:max-w-40">
           {displayName}
         </span>
       </button>
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-full z-20 mt-2 w-48 overflow-hidden rounded-xl border border-zinc-200 bg-white py-1 shadow-lg dark:border-zinc-800 dark:bg-zinc-950"
+          className="absolute right-0 top-full z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-line bg-paper py-1.5 shadow-lift"
         >
           <Link href="/me" role="menuitem" className={itemClassName}>
             My space

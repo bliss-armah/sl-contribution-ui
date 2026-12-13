@@ -82,7 +82,7 @@ export function ClaimForm() {
     const errors = fieldErrors.filter((e) => e.field === field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+      <ul className="mt-1.5 text-sm text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -129,7 +129,7 @@ export function ClaimForm() {
       {success ? (
         <p
           role="status"
-          className="mt-5 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+          className="mt-5 rounded-xl bg-green-bg px-3 py-2.5 text-sm text-green"
         >
           Contribution claimed. It now counts toward your totals and badges.
         </p>
@@ -137,7 +137,7 @@ export function ClaimForm() {
       {error ? (
         <p
           role="alert"
-          className="mt-5 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+          className="mt-5 rounded-xl bg-red-bg px-3 py-2.5 text-sm text-red"
         >
           {error}
         </p>

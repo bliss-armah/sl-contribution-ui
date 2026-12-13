@@ -34,10 +34,10 @@ export function ContributionsTable({
   };
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-800">
+    <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
       <table className="w-full min-w-[64rem] text-left text-sm">
         <thead>
-          <tr className="border-b border-zinc-200 bg-zinc-50 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          <tr className="border-b border-line bg-sand text-muted">
             <Th>Contributor</Th>
             <Th>Contact</Th>
             <Th numeric>Intended</Th>
@@ -49,7 +49,7 @@ export function ContributionsTable({
             <Th>Actions</Th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+        <tbody className="divide-y divide-line">
           {contributions.map((contribution) => (
             <ContributionRow
               key={contribution.id ?? contribution.reference}
@@ -58,7 +58,7 @@ export function ContributionsTable({
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t border-zinc-200 bg-zinc-50 font-medium dark:border-zinc-800 dark:bg-zinc-900">
+          <tr className="border-t border-line bg-sand font-medium">
             <td className="px-4 py-3" colSpan={2}>
               Successful total on this page ({successful.length})
             </td>
@@ -185,19 +185,19 @@ function ContributionRow({
   }
 
   const actionButtonClass =
-    "inline-block rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700";
+    "inline-block rounded-xl border border-line-strong px-3 py-1.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <tr className="align-top">
       <td className="px-4 py-3">
         <span className="font-medium">{contribution.name}</span>
         {contribution.anonymous ? (
-          <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+          <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-xs text-ink-soft">
             Anonymous publicly
           </span>
         ) : null}
         {contribution.message ? (
-          <span className="mt-1 block max-w-xs leading-6 text-zinc-500 dark:text-zinc-400">
+          <span className="mt-1 block max-w-xs leading-6 text-muted">
             {contribution.message}
           </span>
         ) : null}
@@ -206,11 +206,11 @@ function ContributionRow({
         <span className="block">
           {(revealed ? revealed.phone : contribution.phone) || "—"}
         </span>
-        <span className="block break-all text-zinc-500 dark:text-zinc-400">
+        <span className="block break-all text-muted">
           {(revealed ? revealed.email : contribution.email) || "—"}
         </span>
         {revealed ? (
-          <span className="mt-1 block text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="mt-1 block text-xs text-muted">
             Reveal recorded in the audit log.
           </span>
         ) : contribution.id ? (
@@ -225,7 +225,7 @@ function ContributionRow({
           </button>
         ) : null}
         {rowError ? (
-          <span role="alert" className="mt-1 block text-sm text-red-700 dark:text-red-400">
+          <span role="alert" className="mt-1 block text-sm text-red">
             {rowError}
           </span>
         ) : null}
@@ -241,7 +241,7 @@ function ContributionRow({
       <td className="px-4 py-3 text-right">
         {fee !== null ? formatGhs(fee) : "—"}
         {contribution.feeDrift ? (
-          <span className="mt-1 block rounded-full bg-amber-100 px-2 py-0.5 text-center text-xs font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          <span className="mt-1 block rounded-full bg-gold-bg px-2 py-0.5 text-center text-xs font-medium text-gold-deep">
             Fee drift
           </span>
         ) : null}
@@ -252,12 +252,12 @@ function ContributionRow({
       <td className="px-4 py-3">
         <code
           title={contribution.reference}
-          className="break-all font-mono text-[13px] text-zinc-600 dark:text-zinc-400"
+          className="break-all font-mono text-[13px] text-ink-soft"
         >
           {contribution.reference}
         </code>
       </td>
-      <td className="whitespace-nowrap px-4 py-3 text-zinc-500 dark:text-zinc-400">
+      <td className="whitespace-nowrap px-4 py-3 text-muted">
         {formatDateTime(contribution.createdAt)}
       </td>
       <td className="px-4 py-3">
@@ -277,7 +277,7 @@ function ContributionRow({
         {notice ? (
           <span
             role="status"
-            className="mt-2 block max-w-[14rem] rounded-lg bg-emerald-50 px-2.5 py-2 text-sm leading-5 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+            className="mt-2 block max-w-[14rem] rounded-xl bg-green-bg px-2.5 py-2 text-sm leading-5 text-green"
           >
             {notice}
           </span>

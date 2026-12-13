@@ -96,11 +96,11 @@ export function ContributionCallback() {
 
   if (state.kind === "missing") {
     return (
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+      <div className="star-pattern mx-auto w-full max-w-2xl rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-10">
+        <h1 className="text-4xl font-semibold tracking-tight">
           We could not find your payment reference
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           This page needs the reference from your payment link to check
           whether a contribution went through. If you just paid, open
           the contribution page you gave to and look for your name in
@@ -116,12 +116,12 @@ export function ContributionCallback() {
 
   if (state.kind === "checking") {
     return (
-      <div aria-live="polite">
+      <div aria-live="polite" className="star-pattern mx-auto w-full max-w-2xl rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-10">
         <Spinner />
-        <h1 className="mt-5 text-2xl font-semibold tracking-tight">
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight">
           Confirming your payment
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           We are checking with the payment provider. This usually takes a
           few seconds. Please keep this page open and do not pay again.
         </p>
@@ -133,8 +133,8 @@ export function ContributionCallback() {
   if (state.kind === "success") {
     const { result } = state;
     return (
-      <div>
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+      <div className="star-pattern mx-auto w-full max-w-2xl rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-10">
+        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-bg text-green ring-4 ring-green-bg/60">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -143,17 +143,17 @@ export function ContributionCallback() {
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-6 w-6"
+            className="h-8 w-8"
           >
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </span>
-        <h1 className="mt-5 text-2xl font-semibold tracking-tight">
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight">
           Thank you, your contribution is confirmed
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           You gave{" "}
-          <span className="font-semibold text-zinc-900 dark:text-zinc-50">
+          <span className="font-display text-xl font-semibold text-ink">
             {formatGhs(result.amountPesewas)}
           </span>{" "}
           to {result.campaign.title}. Keep the receipt reference
@@ -178,11 +178,11 @@ export function ContributionCallback() {
   if (state.kind === "failed") {
     const slug = state.result?.campaign?.slug;
     return (
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+      <div className="star-pattern mx-auto w-full max-w-2xl rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-10">
+        <h1 className="text-4xl font-semibold tracking-tight">
           This payment did not go through
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           No contribution was recorded for this attempt
           {state.result
             ? ` toward ${state.result.campaign.title}`
@@ -216,11 +216,11 @@ export function ContributionCallback() {
   // failure; mobile money confirmations can land late.
   const slug = state.result?.campaign?.slug;
   return (
-    <div>
-      <h1 className="text-2xl font-semibold tracking-tight">
+    <div className="star-pattern mx-auto w-full max-w-2xl rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-10">
+      <h1 className="text-4xl font-semibold tracking-tight">
         Your payment is still being confirmed
       </h1>
-      <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
         We could not confirm this payment yet. It may still go through,
         especially with mobile money, so please do not pay again yet.
         Keep the receipt reference below for your records, and look
@@ -250,7 +250,7 @@ function Spinner() {
       aria-hidden="true"
       viewBox="0 0 24 24"
       fill="none"
-      className="h-8 w-8 animate-spin text-zinc-500 dark:text-zinc-400"
+      className="h-10 w-10 animate-spin text-gold"
     >
       <circle
         cx="12"
@@ -271,9 +271,9 @@ function Spinner() {
 
 function ReferenceLine({ reference }: { reference: string }) {
   return (
-    <p className="mt-5 text-sm text-zinc-500 dark:text-zinc-400">
+    <p className="mt-5 text-sm text-muted">
       Receipt reference:{" "}
-      <code className="break-all rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+      <code className="break-all rounded-lg border border-line bg-sand px-2 py-1 font-mono text-[13px] font-medium text-ink">
         {reference}
       </code>
     </p>

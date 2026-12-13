@@ -34,17 +34,17 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-md rounded-2xl bg-white p-6 text-zinc-900 shadow-xl dark:bg-zinc-950 dark:text-zinc-50"
+        className="w-full max-w-md rounded-3xl border border-line bg-paper p-7 text-ink shadow-lift"
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-        <div className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+        <div className="mt-3 text-sm leading-6 text-ink-soft">
           {children}
         </div>
         {error ? (
           <div
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm leading-6 text-red-800 dark:bg-red-950 dark:text-red-300"
+            className="mt-4 rounded-xl bg-red-bg px-3 py-2.5 text-sm leading-6 text-red"
           >
             {error}
           </div>

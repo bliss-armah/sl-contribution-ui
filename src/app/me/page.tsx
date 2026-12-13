@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Avatar } from "@/components/avatar";
+import { Eyebrow, StarMark } from "@/components/brand";
 import { ClaimForm } from "@/components/claim-form";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { ContributionStatusBadge, SiteShell } from "@/components/ui";
@@ -21,9 +22,9 @@ const PAGE_LIMIT = 20;
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800 sm:p-5">
-      <dt className="text-sm text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+    <div className="rounded-3xl border border-line bg-paper p-5 shadow-card sm:p-6">
+      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dd className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">
         {value}
       </dd>
     </div>
@@ -42,7 +43,7 @@ async function MySpace({
     return (
       <>
         <h1 className="text-2xl font-semibold tracking-tight">My space</h1>
-        <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -58,29 +59,30 @@ async function MySpace({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="star-pattern flex flex-wrap items-center gap-5 rounded-3xl bg-ink px-6 py-8 text-cream shadow-lift sm:px-8">
         <Avatar
           displayName={user.displayName}
           avatarUrl={user.avatarUrl}
-          size="lg"
+          size="xl"
         />
         <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold tracking-tight sm:text-3xl">
+          <Eyebrow tone="dark">My space</Eyebrow>
+          <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
             {user.displayName}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm font-medium text-cream/75">
             @{user.username}
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
             <Link
               href="/me/profile"
-              className="underline underline-offset-4"
+              className="inline-flex min-h-11 items-center rounded-full bg-gold-bright px-4 py-2 text-sm font-bold text-ink no-underline"
             >
               Edit profile
             </Link>
             <Link
               href={`/u/${encodeURIComponent(user.username)}`}
-              className="underline underline-offset-4"
+              className="inline-flex min-h-11 items-center rounded-full border border-cream/40 px-4 py-2 text-sm font-bold text-cream no-underline"
             >
               View public profile
             </Link>
@@ -89,7 +91,7 @@ async function MySpace({
       </div>
 
       <section aria-labelledby="my-stats" className="mt-10">
-        <h2 id="my-stats" className="text-lg font-semibold tracking-tight">
+        <h2 id="my-stats" className="text-3xl font-semibold tracking-tight">
           Your giving
         </h2>
         {stats ? (
@@ -116,7 +118,7 @@ async function MySpace({
                 }
               />
             </dl>
-            <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+            <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-gold-deep">
               Badges
             </h3>
             {earnedBadges.length > 0 ? (
@@ -124,20 +126,21 @@ async function MySpace({
                 {earnedBadges.map((badge) => (
                   <li
                     key={badge.id}
-                    className="rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-bold text-gold-deep"
                   >
+                    <StarMark className="h-3.5 w-3.5 text-gold" />
                     {badge.label}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+              <p className="mt-3 text-base leading-7 text-ink-soft">
                 No badges yet. Your first contribution earns your first one.
               </p>
             )}
           </>
         ) : (
-          <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 text-base leading-7 text-ink-soft">
             Your totals could not be loaded right now. Please try again
             shortly.
           </p>
@@ -147,17 +150,17 @@ async function MySpace({
       <section aria-labelledby="my-contributions" className="mt-12">
         <h2
           id="my-contributions"
-          className="text-lg font-semibold tracking-tight"
+          className="text-3xl font-semibold tracking-tight"
         >
           My contributions
         </h2>
         {contributionsPage === null ? (
-          <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 text-base leading-7 text-ink-soft">
             Your contributions could not be loaded right now. Please try
             again shortly.
           </p>
         ) : contributionsPage.contributions.length === 0 ? (
-          <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 text-base leading-7 text-ink-soft">
             {offset > 0 ? (
               <>
                 Nothing on this page.{" "}
@@ -178,11 +181,11 @@ async function MySpace({
           </p>
         ) : (
           <>
-            <ul className="mt-4 flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+            <ul className="mt-6 flex flex-col gap-3">
               {contributionsPage.contributions.map((contribution) => (
                 <li
                   key={contribution.id ?? contribution.reference}
-                  className="py-4"
+                  className="rounded-2xl border border-line bg-paper px-5 py-4 shadow-card"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     {contribution.campaignSlug ? (
@@ -201,7 +204,7 @@ async function MySpace({
                       {formatGhs(contribution.amountPesewas)}
                     </p>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                     <ContributionStatusBadge status={contribution.status} />
                     {contribution.anonymous ? <span>Anonymous</span> : null}
                     <span>{formatDateTime(contribution.createdAt)}</span>
@@ -224,12 +227,12 @@ async function MySpace({
 
       <section
         aria-labelledby="claim"
-        className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800"
+        className="mt-14 rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2 id="claim" className="text-lg font-semibold tracking-tight">
+        <h2 id="claim" className="text-3xl font-semibold tracking-tight">
           Claim a guest contribution
         </h2>
-        <p className="mt-3 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-3 max-w-xl text-base leading-7 text-ink-soft">
           Contributed before you had an account? Enter the reference from
           your receipt and the phone number you paid with, and it will count
           toward your totals and badges.
@@ -251,7 +254,7 @@ export default function MySpacePage({
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base leading-7 text-ink-soft">
             Loading your space…
           </p>
         }

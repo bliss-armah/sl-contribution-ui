@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PauseCircle } from "lucide-react";
 import { progressPercent } from "@/lib/format";
 import type { CampaignStatus } from "@/lib/types";
 
@@ -8,20 +9,33 @@ import type { CampaignStatus } from "@/lib/types";
  * column. Kept free of server-only imports because client components
  * import the class names below from this file.
  */
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-10 sm:px-6 sm:py-14">
+    <main
+      className={`mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 py-10 sm:px-8 sm:py-14 ${className}`}
+    >
       {children}
     </main>
   );
 }
 
+export const cardClassName =
+  "rounded-3xl border border-line bg-paper shadow-card";
+
 export function ProgressBar({
   raisedPesewas,
   targetPesewas,
+  showLabel = true,
 }: {
   raisedPesewas: number;
   targetPesewas: number;
+  showLabel?: boolean;
 }) {
   const percent = progressPercent(raisedPesewas, targetPesewas);
   const barWidth = Math.min(100, Math.max(0, percent));
@@ -33,114 +47,98 @@ export function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={`${percent}% of target raised`}
-        className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+        className="h-2.5 w-full overflow-hidden rounded-full bg-sand"
       >
         <div
-          className="h-full rounded-full bg-zinc-900 dark:bg-zinc-50"
-          style={{ width: `${barWidth}%` }}
+          className="progress-fill h-full rounded-full bg-gold"
+          style={{
+            width: `${barWidth}%`,
+            minWidth: barWidth > 0 ? "0.75rem" : undefined,
+          }}
         />
       </div>
-      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-        {percent}% of target
-      </p>
+      {showLabel ? (
+        <p className="mt-2 text-sm font-medium text-gold-deep">
+          {percent}% of target
+        </p>
+      ) : null}
     </div>
   );
 }
 
+const badgeBase =
+  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize";
+
 const STATUS_STYLES: Record<CampaignStatus, string> = {
-  draft:
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-  active:
-    "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-  paused:
-    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  closed:
-    "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
+  draft: "bg-sand text-ink-soft",
+  active: "bg-green-bg text-green",
+  paused: "bg-gold-bg text-gold-deep",
+  closed: "bg-sand text-muted",
 };
 
 export function StatusBadge({ status }: { status: CampaignStatus }) {
   return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${STATUS_STYLES[status]}`}
-    >
+    <span className={`${badgeBase} ${STATUS_STYLES[status]}`}>
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
       {status}
     </span>
   );
 }
 
 const CONTRIBUTION_STATUS_STYLES: Record<string, string> = {
-  success:
-    "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-  pending:
-    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  initiated:
-    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  failed: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
-  abandoned:
-    "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
-  refunded:
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+  success: "bg-green-bg text-green",
+  pending: "bg-gold-bg text-gold-deep",
+  initiated: "bg-gold-bg text-gold-deep",
+  failed: "bg-red-bg text-red",
+  abandoned: "bg-sand text-muted",
+  refunded: "bg-sand text-ink-soft",
 };
 
 export function ContributionStatusBadge({ status }: { status: string }) {
   const style =
-    CONTRIBUTION_STATUS_STYLES[status.toLowerCase()] ??
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
-  return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${style}`}
-    >
-      {status}
-    </span>
-  );
+    CONTRIBUTION_STATUS_STYLES[status.toLowerCase()] ?? "bg-sand text-ink-soft";
+  return <span className={`${badgeBase} ${style}`}>{status}</span>;
 }
 
 export const inputClassName =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-zinc-50";
+  "min-h-12 w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgb(20_33_61/0.04)] outline-none transition placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold-bg";
 
-export const labelClassName =
-  "block text-sm font-medium text-zinc-700 dark:text-zinc-300";
+export const labelClassName = "block text-sm font-semibold text-ink";
 
 export const primaryButtonClassName =
-  "inline-flex items-center justify-center rounded-lg bg-zinc-900 px-5 py-2.5 text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold-bright px-6 py-3 text-base font-bold text-ink shadow-card transition hover:bg-gold hover:text-ink-deep disabled:cursor-not-allowed disabled:opacity-50";
+
+export const inkButtonClassName =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-bold text-cream shadow-card transition hover:bg-ink-deep disabled:cursor-not-allowed disabled:opacity-50";
 
 export const secondaryButtonClassName =
-  "inline-flex items-center justify-center rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-900 dark:border-zinc-700 dark:text-zinc-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-gold hover:bg-gold-bg disabled:cursor-not-allowed disabled:opacity-50";
 
 export function PausedBanner() {
   return (
     <div
       role="alert"
-      className="rounded-lg bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+      className="flex items-start gap-3 rounded-2xl border border-gold-line bg-gold-bg px-5 py-4 text-sm leading-6 text-ink"
     >
-      <span className="font-semibold">
-        Contributions are temporarily paused.
-      </span>{" "}
-      New contributions cannot be made right now. Please check back soon.
+      <PauseCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
+      <p>
+        <span className="font-bold">Contributions are temporarily paused.</span>{" "}
+        New contributions cannot be made right now. Please check back soon.
+      </p>
     </div>
   );
 }
 
 const REFUND_STATUS_STYLES: Record<string, string> = {
-  pending:
-    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  processing:
-    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  processed:
-    "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
-  rejected: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
-  failed: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
+  pending: "bg-gold-bg text-gold-deep",
+  processing: "bg-gold-bg text-gold-deep",
+  processed: "bg-green-bg text-green",
+  rejected: "bg-red-bg text-red",
+  failed: "bg-red-bg text-red",
 };
 
 export function RefundStatusBadge({ status }: { status: string }) {
   const style =
-    REFUND_STATUS_STYLES[status.toLowerCase()] ??
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
-  return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${style}`}
-    >
-      {status}
-    </span>
-  );
+    REFUND_STATUS_STYLES[status.toLowerCase()] ?? "bg-sand text-ink-soft";
+  return <span className={`${badgeBase} ${style}`}>{status}</span>;
 }

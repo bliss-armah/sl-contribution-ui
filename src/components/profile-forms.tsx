@@ -23,7 +23,7 @@ function FieldErrors({
   const matching = errors.filter((e) => e.field === field);
   if (matching.length === 0) return null;
   return (
-    <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+    <ul className="mt-1.5 text-sm text-red">
       {matching.map((e, i) => (
         <li key={i}>{e.message}</li>
       ))}
@@ -43,8 +43,8 @@ function Notice({
       role={kind === "error" ? "alert" : "status"}
       className={
         kind === "error"
-          ? "mt-5 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
-          : "mt-5 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+          ? "mt-5 rounded-xl bg-red-bg px-3 py-2.5 text-sm text-red"
+          : "mt-5 rounded-xl bg-green-bg px-3 py-2.5 text-sm text-green"
       }
     >
       {children}
@@ -157,7 +157,7 @@ export function ProfileForm({ user }: { user: User }) {
             onChange={(e) => setUsername(e.target.value)}
             className={`${inputClassName} mt-1.5`}
           />
-          <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1.5 text-sm text-muted">
             Your public profile lives at /u/{username.trim() || "username"}.
             Lowercase letters, numbers and underscores, 3 to 30 characters.
           </p>
@@ -169,11 +169,11 @@ export function ProfileForm({ user }: { user: User }) {
               type="checkbox"
               checked={leaderboardOptOut}
               onChange={(e) => setLeaderboardOptOut(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-50"
+              className="mt-1 h-4 w-4 shrink-0 accent-ink"
             />
             <span className="text-sm leading-6">
               <span className="font-medium">Hide me from leaderboards</span>
-              <span className="block text-zinc-500 dark:text-zinc-400">
+              <span className="block text-muted">
                 By default your display name, avatar and total given appear
                 on the global and campaign leaderboards, and your total and
                 badges show on your public profile. Turn this on to hide
@@ -323,7 +323,7 @@ export function AvatarUpload({ user }: { user: User }) {
         ) : (
           <span
             aria-hidden="true"
-            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-2xl font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink font-display text-2xl font-semibold text-gold-bright ring-2 ring-gold-line"
           >
             {initials(user.displayName)}
           </span>
@@ -338,9 +338,9 @@ export function AvatarUpload({ user }: { user: User }) {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => pick(e.target.files?.[0] ?? null)}
-            className="mt-1.5 block w-full text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border file:border-zinc-300 file:bg-white file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-zinc-900 dark:text-zinc-400 dark:file:border-zinc-700 dark:file:bg-zinc-950 dark:file:text-zinc-50"
+            className="mt-1.5 block w-full text-sm text-ink-soft file:mr-3 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-ink"
           />
-          <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1.5 text-sm text-muted">
             JPEG, PNG or WebP, up to 2 MB. Shown next to your name on
             leaderboards.
           </p>

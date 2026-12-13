@@ -20,8 +20,8 @@ async function Profile() {
   if (session.apiDown) {
     return (
       <>
-        <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
-        <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <h1 className="text-4xl font-semibold tracking-tight">Profile</h1>
+        <p className="mt-4 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -36,17 +36,17 @@ async function Profile() {
           Back to my space
         </Link>
       </p>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
         Profile
       </h1>
-      <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 text-base leading-7 text-ink-soft">
         Signed in as {user.email}.
       </p>
 
-      <section aria-labelledby="profile-details" className="mt-10">
+      <section aria-labelledby="profile-details" className="mt-10 rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8">
         <h2
           id="profile-details"
-          className="text-lg font-semibold tracking-tight"
+          className="text-2xl font-semibold tracking-tight"
         >
           Your details
         </h2>
@@ -57,9 +57,9 @@ async function Profile() {
 
       <section
         aria-labelledby="profile-avatar"
-        className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800"
+        className="mt-8 rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2 id="profile-avatar" className="text-lg font-semibold tracking-tight">
+        <h2 id="profile-avatar" className="text-2xl font-semibold tracking-tight">
           Avatar
         </h2>
         <div className="mt-5">
@@ -69,11 +69,11 @@ async function Profile() {
 
       <section
         aria-labelledby="profile-password"
-        className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800"
+        className="mt-8 rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8"
       >
         <h2
           id="profile-password"
-          className="text-lg font-semibold tracking-tight"
+          className="text-2xl font-semibold tracking-tight"
         >
           Password
         </h2>
@@ -90,7 +90,7 @@ export default function ProfilePage() {
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="text-base leading-7 text-ink-soft">
             Loading your profile…
           </p>
         }

@@ -3,6 +3,12 @@ import { formatGhs } from "@/lib/format";
 import type { LeaderboardEntry } from "@/lib/types";
 import { Avatar } from "./avatar";
 
+const MEDAL_STYLES: Record<number, string> = {
+  1: "bg-gold-bright text-ink ring-2 ring-gold-line",
+  2: "bg-sand text-ink-soft ring-2 ring-line",
+  3: "bg-gold-bg text-gold-deep ring-2 ring-gold-line",
+};
+
 /** Ranked contributor list, shared by the global and campaign boards. */
 export function LeaderboardList({
   entries,
@@ -10,13 +16,22 @@ export function LeaderboardList({
   entries: LeaderboardEntry[];
 }) {
   return (
-    <ol className="flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+    <ol className="flex flex-col gap-2">
       {entries.map((entry) => (
         <li
           key={`${entry.rank}-${entry.username ?? entry.displayName}`}
-          className="flex items-center gap-3 py-3.5 sm:gap-4"
+          className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 sm:gap-4 sm:px-4 ${
+            entry.rank === 1
+              ? "border-gold-line bg-gold-bg/60"
+              : "border-line bg-paper"
+          }`}
         >
-          <span className="w-8 shrink-0 text-center text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+          <span
+            aria-label={`Rank ${entry.rank}`}
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold sm:h-9 sm:w-9 sm:text-base ${
+              MEDAL_STYLES[entry.rank] ?? "bg-sand text-muted"
+            }`}
+          >
             {entry.rank}
           </span>
           <Avatar
@@ -28,21 +43,23 @@ export function LeaderboardList({
             {entry.username ? (
               <Link
                 href={`/u/${encodeURIComponent(entry.username)}`}
-                className="block truncate font-medium hover:underline"
+                className="block truncate text-[15px] font-semibold text-ink hover:text-gold-deep hover:underline sm:text-base"
               >
                 {entry.displayName}
               </Link>
             ) : (
-              <p className="truncate font-medium">{entry.displayName}</p>
+              <p className="truncate text-[15px] font-semibold text-ink sm:text-base">
+                {entry.displayName}
+              </p>
             )}
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-muted">
               {entry.contributionCount}{" "}
               {entry.contributionCount === 1
                 ? "contribution"
                 : "contributions"}
             </p>
           </div>
-          <p className="shrink-0 font-semibold">
+          <p className="shrink-0 whitespace-nowrap font-display text-[15px] font-semibold text-ink sm:text-lg">
             {formatGhs(entry.totalGivenPesewas)}
           </p>
         </li>

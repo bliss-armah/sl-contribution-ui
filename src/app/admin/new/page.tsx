@@ -11,10 +11,10 @@ async function NewCampaign() {
   if (session.apiDown) {
     return (
       <>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-4xl font-semibold tracking-tight">
           New contribution
         </h1>
-        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
         </p>
       </>
@@ -25,11 +25,11 @@ async function NewCampaign() {
     <>
       <Link
         href="/admin"
-        className="text-sm font-medium text-zinc-500 underline-offset-4 hover:underline dark:text-zinc-400"
+        className="text-sm font-medium text-muted underline-offset-4 hover:underline"
       >
         Back to contributions
       </Link>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight">
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight">
         New contribution
       </h1>
       <AdminNav current="/admin/new" />
@@ -43,7 +43,7 @@ export default function NewCampaignPage() {
     <SiteShell>
       <Suspense
         fallback={
-          <p className="text-base text-zinc-600 dark:text-zinc-400">Loading…</p>
+          <p className="text-base text-ink-soft">Loading…</p>
         }
       >
         <NewCampaign />

@@ -135,14 +135,14 @@ export function RefundActions({
         ) : null}
       </div>
       {canApprove && mine ? (
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           You requested this refund; a second admin must approve it.
         </p>
       ) : null}
       {notice ? (
         <p
           role="status"
-          className="mt-2 rounded-lg bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+          className="mt-2 rounded-xl bg-green-bg px-3 py-2.5 text-sm text-green"
         >
           {notice}
         </p>

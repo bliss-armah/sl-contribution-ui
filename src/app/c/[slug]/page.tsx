@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { ArrowLeft, CalendarClock, ShieldCheck, Users } from "lucide-react";
+import { CampaignCover, EmptyState, Eyebrow } from "@/components/brand";
 import { ContributeForm } from "@/components/contribute-form";
 import { LeaderboardList } from "@/components/leaderboard-list";
 import { ShareLink } from "@/components/share-link";
@@ -9,6 +11,7 @@ import {
   PausedBanner,
   ProgressBar,
   SiteShell,
+  cardClassName,
   primaryButtonClassName,
 } from "@/components/ui";
 import { fetchPublicSettings } from "@/lib/admin";
@@ -72,18 +75,16 @@ export default async function CampaignPage({
   if (result.state === "unavailable") {
     return (
       <SiteShell>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          This contribution could not be loaded
-        </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
-          The service is unavailable right now. Please try again shortly.
-        </p>
-        <Link
-          href="/"
-          className="mt-6 inline-block text-sm font-medium underline underline-offset-4"
+        <EmptyState
+          title="This contribution could not be loaded"
+          action={
+            <Link href="/" className={primaryButtonClassName}>
+              Back to all contributions
+            </Link>
+          }
         >
-          Back to all contributions
-        </Link>
+          <p>The service is unavailable right now. Please try again shortly.</p>
+        </EmptyState>
       </SiteShell>
     );
   }
@@ -93,173 +94,227 @@ export default async function CampaignPage({
 
   return (
     <SiteShell>
+      <Link
+        href="/"
+        className="inline-flex min-h-11 items-center gap-2 self-start rounded-full px-2 text-sm font-semibold text-ink-soft hover:text-gold-deep"
+      >
+        <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+        All contributions
+      </Link>
+
       {paused ? (
-        <div className="mb-8">
+        <div className="mt-4">
           <PausedBanner />
         </div>
       ) : null}
-      {campaign.photoUrl ? (
-        // Photo URLs are admin-supplied and may be any host, so plain
-        // img instead of next/image (which needs configured domains).
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={campaign.photoUrl}
-          alt=""
-          className="mb-8 aspect-video w-full rounded-2xl object-cover"
-        />
-      ) : null}
 
-      <h1 className="text-3xl font-semibold leading-tight tracking-tight">
-        {campaign.title}
-      </h1>
-      {campaign.category ? (
-        <p className="mt-3 text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-          {campaign.category}
-        </p>
-      ) : null}
+      <div className="mt-6 flex flex-col items-stretch lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-10">
+        {/* Editorial column */}
+        <div className="contents lg:block lg:min-w-0">
+          <div className="relative order-1 overflow-hidden rounded-3xl border border-line shadow-card">
+            <CampaignCover
+              photoUrl={campaign.photoUrl}
+              category={campaign.category}
+              className="aspect-[16/9]"
+              starClassName="h-24 w-24"
+            />
+            {campaign.category ? (
+              <span className="absolute left-5 top-5 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink">
+                {campaign.category}
+              </span>
+            ) : null}
+          </div>
 
-      <div className="mt-8 rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800 sm:p-6">
-        <p className="text-base text-zinc-600 dark:text-zinc-400">
-          <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
-            {formatGhs(campaign.raisedAmountPesewas)}
-          </span>{" "}
-          raised of {formatGhs(campaign.targetAmountPesewas)}
-        </p>
-        <div className="mt-4">
-          <ProgressBar
-            raisedPesewas={campaign.raisedAmountPesewas}
-            targetPesewas={campaign.targetAmountPesewas}
-          />
-        </div>
-        <dl className="mt-5 grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
-          <div>
-            <dt className="text-zinc-500 dark:text-zinc-400">Contributors</dt>
-            <dd className="mt-0.5 font-medium">{campaign.contributorCount}</dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500 dark:text-zinc-400">Time left</dt>
-            <dd className="mt-0.5 font-medium">
-              {daysLeftLabel(campaign.deadline)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500 dark:text-zinc-400">Deadline</dt>
-            <dd className="mt-0.5 font-medium">
-              {formatDate(campaign.deadline)}
-            </dd>
-          </div>
-        </dl>
-        {ended ? (
-          <button
-            type="button"
-            disabled
-            className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
+          <h1 className="order-2 mt-8 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            {campaign.title}
+          </h1>
+
+          <section aria-labelledby="story" className="order-4 mt-10">
+            <Eyebrow>The story</Eyebrow>
+            <h2 id="story" className="sr-only">
+              Story
+            </h2>
+            {campaign.story
+              .split(/\n{2,}/)
+              .map((paragraph) => paragraph.trim())
+              .filter(Boolean)
+              .map((paragraph, i) => (
+                <p
+                  key={i}
+                  className={`whitespace-pre-line leading-8 text-ink-soft ${
+                    i === 0
+                      ? "mt-4 text-lg leading-9 text-ink"
+                      : "mt-5 text-base"
+                  }`}
+                >
+                  {paragraph}
+                </p>
+              ))}
+          </section>
+
+          {campaign.recentContributors &&
+          campaign.recentContributors.length > 0 ? (
+            <section aria-labelledby="recent-contributors" className="order-5 mt-12">
+              <Eyebrow>Latest gifts</Eyebrow>
+              <h2
+                id="recent-contributors"
+                className="mt-3 text-3xl font-semibold tracking-tight"
+              >
+                Recent contributors
+              </h2>
+              <ul className="mt-6 flex flex-col gap-3">
+                {campaign.recentContributors.map((contributor, i) => (
+                  <li
+                    key={`${contributor.createdAt}-${i}`}
+                    className="rounded-2xl border border-line bg-paper px-5 py-4 shadow-card"
+                  >
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="font-semibold text-ink">
+                        {contributor.name}
+                      </p>
+                      <p className="shrink-0 font-display text-lg font-semibold text-gold-deep">
+                        {formatGhs(contributor.amountPesewas)}
+                      </p>
+                    </div>
+                    {contributor.message ? (
+                      <p className="mt-1.5 font-display text-base italic leading-7 text-ink-soft">
+                        “{contributor.message}”
+                      </p>
+                    ) : null}
+                    <p className="mt-1.5 text-sm text-muted">
+                      {relativeTimeLabel(contributor.createdAt)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {topContributors && topContributors.length > 0 ? (
+            <section aria-labelledby="top-contributors" className="order-6 mt-12">
+              <Eyebrow>Leading the way</Eyebrow>
+              <h2
+                id="top-contributors"
+                className="mt-3 text-3xl font-semibold tracking-tight"
+              >
+                Top contributors
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Signed-in contributors ranked by total given to this cause.
+                Anonymous contributions are not shown.
+              </p>
+              <div className="mt-5">
+                <LeaderboardList entries={topContributors.slice(0, 10)} />
+              </div>
+            </section>
+          ) : null}
+
+          <section
+            aria-labelledby="share"
+            className="star-pattern order-7 mt-12 rounded-3xl bg-ink px-6 py-8 text-cream sm:px-8"
           >
-            This contribution has ended
-          </button>
-        ) : (
-          <ContributeForm
-            slug={campaign.slug}
-            paused={paused}
-            contributor={
-              user
-                ? { displayName: user.displayName, email: user.email }
-                : null
-            }
-          />
-        )}
-        <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-          Contributions are keep-what-you-raise: money raised goes to this
-          cause even if the target is not reached, and contributions are not
-          automatically refunded if the target is missed. By contributing
-          you agree to the{" "}
-          <Link href="/terms" className="underline underline-offset-4">
-            Terms
-          </Link>{" "}
-          and{" "}
-          <Link href="/refund-policy" className="underline underline-offset-4">
-            Refund Policy
-          </Link>
-          .
-        </p>
-      </div>
-
-      <section aria-labelledby="story" className="mt-10">
-        <h2 id="story" className="text-lg font-semibold tracking-tight">
-          Story
-        </h2>
-        {campaign.story
-          .split(/\n{2,}/)
-          .map((paragraph) => paragraph.trim())
-          .filter(Boolean)
-          .map((paragraph, i) => (
-            <p
-              key={i}
-              className="mt-4 whitespace-pre-line text-base leading-7 text-zinc-700 dark:text-zinc-300"
-            >
-              {paragraph}
+            <h2 id="share" className="text-3xl font-semibold tracking-tight">
+              Share this contribution
+            </h2>
+            <p className="mt-2 max-w-lg text-base leading-7 text-cream/80">
+              Most causes reach their target because somebody shared the
+              link. Send it to your people.
             </p>
-          ))}
-      </section>
+            <div className="mt-5 [&_code]:border-cream/25 [&_code]:bg-cream/10 [&_code]:text-cream">
+              <ShareLink slug={campaign.slug} title={campaign.title} />
+            </div>
+          </section>
+        </div>
 
-      {topContributors && topContributors.length > 0 ? (
-        <section aria-labelledby="top-contributors" className="mt-10">
-          <h2
-            id="top-contributors"
-            className="text-lg font-semibold tracking-tight"
-          >
-            Top contributors
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-            Signed-in contributors ranked by total given to this cause.
-            Anonymous contributions are not shown.
+        {/* Sticky contribute card */}
+        <aside className={`${cardClassName} order-3 mt-8 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}>
+          <p className="text-base text-muted">
+            <span className="font-display text-4xl font-semibold tracking-tight text-ink">
+              {formatGhs(campaign.raisedAmountPesewas)}
+            </span>
+            <span className="mt-1 block">
+              raised of {formatGhs(campaign.targetAmountPesewas)} target
+            </span>
           </p>
           <div className="mt-4">
-            <LeaderboardList entries={topContributors.slice(0, 10)} />
+            <ProgressBar
+              raisedPesewas={campaign.raisedAmountPesewas}
+              targetPesewas={campaign.targetAmountPesewas}
+            />
           </div>
-        </section>
-      ) : null}
-
-      {campaign.recentContributors &&
-      campaign.recentContributors.length > 0 ? (
-        <section aria-labelledby="recent-contributors" className="mt-10">
-          <h2
-            id="recent-contributors"
-            className="text-lg font-semibold tracking-tight"
-          >
-            Recent contributors
-          </h2>
-          <ul className="mt-4 flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-            {campaign.recentContributors.map((contributor, i) => (
-              <li key={`${contributor.createdAt}-${i}`} className="py-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-medium">{contributor.name}</p>
-                  <p className="shrink-0 font-semibold">
-                    {formatGhs(contributor.amountPesewas)}
-                  </p>
-                </div>
-                {contributor.message ? (
-                  <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                    {contributor.message}
-                  </p>
-                ) : null}
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                  {relativeTimeLabel(contributor.createdAt)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <section aria-labelledby="share" className="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-        <h2 id="share" className="text-lg font-semibold tracking-tight">
-          Share this contribution
-        </h2>
-        <div className="mt-4">
-          <ShareLink slug={campaign.slug} />
-        </div>
-      </section>
+          <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-line py-4 text-sm">
+            <div>
+              <dt className="flex items-center gap-1 font-medium text-muted">
+                <Users aria-hidden="true" className="h-4 w-4 text-gold-deep" />
+                Givers
+              </dt>
+              <dd className="mt-1 font-display text-xl font-semibold text-ink">
+                {campaign.contributorCount}
+              </dd>
+            </div>
+            <div>
+              <dt className="flex items-center gap-1 font-medium text-muted">
+                <CalendarClock
+                  aria-hidden="true"
+                  className="h-4 w-4 text-gold-deep"
+                />
+                Time left
+              </dt>
+              <dd className="mt-1 font-display text-xl font-semibold text-ink">
+                {daysLeftLabel(campaign.deadline)}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-muted">Deadline</dt>
+              <dd className="mt-1 text-base font-semibold leading-7 text-ink">
+                {formatDate(campaign.deadline)}
+              </dd>
+            </div>
+          </dl>
+          {ended ? (
+            <button
+              type="button"
+              disabled
+              className={`${primaryButtonClassName} mt-6 w-full`}
+            >
+              This contribution has ended
+            </button>
+          ) : (
+            <ContributeForm
+              slug={campaign.slug}
+              paused={paused}
+              contributor={
+                user
+                  ? { displayName: user.displayName, email: user.email }
+                  : null
+              }
+            />
+          )}
+          <p className="mt-5 flex items-start gap-2 rounded-2xl bg-green-bg px-4 py-3 text-sm leading-6 text-ink">
+            <ShieldCheck
+              aria-hidden="true"
+              className="mt-0.5 h-5 w-5 shrink-0 text-green"
+            />
+            <span>
+              Keep-what-you-raise: money raised goes to this cause even if
+              the target is not reached, and contributions are not
+              automatically refunded if the target is missed. By
+              contributing you agree to the{" "}
+              <Link href="/terms" className="font-semibold underline underline-offset-4">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/refund-policy"
+                className="font-semibold underline underline-offset-4"
+              >
+                Refund Policy
+              </Link>
+              .
+            </span>
+          </p>
+        </aside>
+      </div>
     </SiteShell>
   );
 }
