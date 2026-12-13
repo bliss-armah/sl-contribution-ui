@@ -17,8 +17,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="border-t border-zinc-200 dark:border-zinc-800">
-        <div className="mx-auto w-full max-w-3xl px-5 py-5 text-sm text-zinc-500 dark:text-zinc-400 sm:px-6">
-          Star Legends
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-5 text-sm text-zinc-500 dark:text-zinc-400 sm:px-6">
+          <span>Star Legends</span>
+          <Link href="/terms" className="underline-offset-4 hover:underline">
+            Terms
+          </Link>
+          <Link href="/privacy" className="underline-offset-4 hover:underline">
+            Privacy
+          </Link>
+          <Link
+            href="/refund-policy"
+            className="underline-offset-4 hover:underline"
+          >
+            Refund Policy
+          </Link>
         </div>
       </footer>
     </div>
@@ -115,3 +127,41 @@ export const primaryButtonClassName =
 
 export const secondaryButtonClassName =
   "inline-flex items-center justify-center rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-900 dark:border-zinc-700 dark:text-zinc-50";
+
+export function PausedBanner() {
+  return (
+    <div
+      role="alert"
+      className="rounded-lg bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+    >
+      <span className="font-semibold">
+        Contributions are temporarily paused.
+      </span>{" "}
+      New contributions cannot be made right now. Please check back soon.
+    </div>
+  );
+}
+
+const REFUND_STATUS_STYLES: Record<string, string> = {
+  pending:
+    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  processing:
+    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  processed:
+    "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+  rejected: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
+  failed: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
+};
+
+export function RefundStatusBadge({ status }: { status: string }) {
+  const style =
+    REFUND_STATUS_STYLES[status.toLowerCase()] ??
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+  return (
+    <span
+      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${style}`}
+    >
+      {status}
+    </span>
+  );
+}

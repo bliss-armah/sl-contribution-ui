@@ -58,7 +58,15 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/new", "/admin/campaigns/:id", "/c/:slug"],
+  matcher: [
+    "/admin",
+    "/admin/new",
+    "/admin/campaigns/:id",
+    "/admin/refunds",
+    "/admin/reconciliation",
+    "/admin/audit",
+    "/c/:slug",
+  ],
 };
 
 const NOT_FOUND_HTML = `<!doctype html>

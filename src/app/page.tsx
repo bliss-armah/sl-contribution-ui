@@ -1,30 +1,55 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ProgressBar, SiteShell } from "@/components/ui";
+import { PausedBanner, ProgressBar, SiteShell } from "@/components/ui";
+import { fetchPublicSettings } from "@/lib/admin";
 import { fetchActiveCampaigns } from "@/lib/campaigns";
 import { daysLeftLabel, excerpt, formatGhs } from "@/lib/format";
 
 async function ActiveCampaigns() {
-  const result = await fetchActiveCampaigns();
+  const [result, settings] = await Promise.all([
+    fetchActiveCampaigns(),
+    fetchPublicSettings(),
+  ]);
+  const paused = settings?.contributionsEnabled === false;
 
   if (!result.ok) {
     return (
-      <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
-        Contributions could not be loaded right now. Please check back shortly.
-      </p>
+      <>
+        {paused ? (
+          <div className="mt-4">
+            <PausedBanner />
+          </div>
+        ) : null}
+        <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          Contributions could not be loaded right now. Please check back shortly.
+        </p>
+      </>
     );
   }
 
   if (result.campaigns.length === 0) {
     return (
-      <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
-        Active contributions will appear here.
-      </p>
+      <>
+        {paused ? (
+          <div className="mt-4">
+            <PausedBanner />
+          </div>
+        ) : null}
+        <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          Active contributions will appear here.
+        </p>
+      </>
     );
   }
 
   return (
-    <ul className="mt-6 flex flex-col gap-5">
+    <>
+      {paused ? (
+        <div className="mt-4">
+          <PausedBanner />
+        </div>
+      ) : null}
+      <ul className="mt-6 flex flex-col gap-5">
       {result.campaigns.map((campaign) => (
         <li
           key={campaign.id}
@@ -69,7 +94,8 @@ async function ActiveCampaigns() {
           </Link>
         </li>
       ))}
-    </ul>
+      </ul>
+    </>
   );
 }
 

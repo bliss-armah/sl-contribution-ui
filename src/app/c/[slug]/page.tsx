@@ -5,10 +5,12 @@ import { connection } from "next/server";
 import { ContributeForm } from "@/components/contribute-form";
 import { ShareLink } from "@/components/share-link";
 import {
+  PausedBanner,
   ProgressBar,
   SiteShell,
   primaryButtonClassName,
 } from "@/components/ui";
+import { fetchPublicSettings } from "@/lib/admin";
 import { fetchCampaign } from "@/lib/campaigns";
 import {
   daysLeftLabel,
@@ -55,7 +57,11 @@ export default async function CampaignPage({
   // real 404 status instead of a prerendered shell with 200.
   await connection();
   const { slug } = await params;
-  const result = await fetchCampaign(slug);
+  const [result, settings] = await Promise.all([
+    fetchCampaign(slug),
+    fetchPublicSettings(),
+  ]);
+  const paused = settings?.contributionsEnabled === false;
 
   if (result.state === "not-found") notFound();
 
@@ -83,6 +89,11 @@ export default async function CampaignPage({
 
   return (
     <SiteShell>
+      {paused ? (
+        <div className="mb-8">
+          <PausedBanner />
+        </div>
+      ) : null}
       {campaign.photoUrl ? (
         // Photo URLs are admin-supplied and may be any host, so plain
         // img instead of next/image (which needs configured domains).
@@ -143,12 +154,21 @@ export default async function CampaignPage({
             This contribution has ended
           </button>
         ) : (
-          <ContributeForm slug={campaign.slug} />
+          <ContributeForm slug={campaign.slug} paused={paused} />
         )}
         <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
           Contributions are keep-what-you-raise: money raised goes to this
           cause even if the target is not reached, and contributions are not
-          automatically refunded if the target is missed.
+          automatically refunded if the target is missed. By contributing
+          you agree to the{" "}
+          <Link href="/terms" className="underline underline-offset-4">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/refund-policy" className="underline underline-offset-4">
+            Refund Policy
+          </Link>
+          .
         </p>
       </div>
 

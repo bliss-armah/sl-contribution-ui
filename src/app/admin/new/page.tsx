@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AdminNav } from "@/components/admin-nav";
 import { NewCampaignForm } from "@/components/new-campaign-form";
 import { SiteShell } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -31,6 +32,7 @@ async function NewCampaign() {
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">
         New contribution
       </h1>
+      <AdminNav current="/admin/new" />
       <NewCampaignForm />
     </>
   );

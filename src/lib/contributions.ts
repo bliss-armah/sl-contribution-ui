@@ -2,25 +2,35 @@ import { API_URL } from "./api";
 import type { AdminContribution } from "./types";
 
 export type AdminContributionsResult =
-  | { state: "found"; contributions: AdminContribution[] }
+  | {
+      state: "found";
+      contributions: AdminContribution[];
+      total: number;
+      limit: number;
+      offset: number;
+    }
   | { state: "not-found" }
   | { state: "unavailable" };
 
 /**
- * Contributions for one campaign, admin only. The token comes from the
- * httpOnly cookie and is attached server-side, like fetchAdminCampaigns.
- * The list is read defensively: { contributions: [...] } is the contract,
- * but a bare array or { items: [...] } is also accepted so a shape drift
- * degrades to an empty table instead of a crash.
+ * Contributions for one campaign, admin only, paginated envelope
+ * { contributions, total, limit, offset } with phone/email masked.
+ * The token comes from the httpOnly cookie and is attached
+ * server-side, like fetchAdminCampaigns.
  */
 export async function fetchAdminContributions(
   token: string,
   campaignId: string,
+  pagination: { limit: number; offset: number },
 ): Promise<AdminContributionsResult> {
+  const params = new URLSearchParams({
+    limit: String(pagination.limit),
+    offset: String(pagination.offset),
+  });
   let response: Response;
   try {
     response = await fetch(
-      `${API_URL}/admin/campaigns/${encodeURIComponent(campaignId)}/contributions`,
+      `${API_URL}/admin/campaigns/${encodeURIComponent(campaignId)}/contributions?${params.toString()}`,
       {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
@@ -32,17 +42,20 @@ export async function fetchAdminContributions(
   if (response.status === 404) return { state: "not-found" };
   if (!response.ok) return { state: "unavailable" };
 
-  const data: unknown = await response.json().catch(() => null);
-  const list = Array.isArray(data)
-    ? data
-    : Array.isArray((data as { contributions?: unknown })?.contributions)
-      ? (data as { contributions: unknown[] }).contributions
-      : Array.isArray((data as { items?: unknown })?.items)
-        ? (data as { items: unknown[] }).items
-        : [];
+  const data = (await response.json().catch(() => null)) as {
+    contributions?: unknown;
+    total?: unknown;
+    limit?: unknown;
+    offset?: unknown;
+  } | null;
+  const list = Array.isArray(data?.contributions) ? data.contributions : [];
+  const contributions = list.filter(isAdminContribution);
   return {
     state: "found",
-    contributions: list.filter(isAdminContribution),
+    contributions,
+    total: typeof data?.total === "number" ? data.total : contributions.length,
+    limit: typeof data?.limit === "number" ? data.limit : pagination.limit,
+    offset: typeof data?.offset === "number" ? data.offset : pagination.offset,
   };
 }
 

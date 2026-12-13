@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AdminNav } from "@/components/admin-nav";
+import { KillSwitch } from "@/components/kill-switch";
 import { LogoutButton } from "@/components/logout-button";
 import {
   SiteShell,
   StatusBadge,
   primaryButtonClassName,
 } from "@/components/ui";
+import { fetchAdminDashboard } from "@/lib/admin";
 import { requireAdmin } from "@/lib/auth";
 import { fetchAdminCampaigns } from "@/lib/campaigns";
 import { formatDate, formatGhs } from "@/lib/format";
@@ -27,7 +30,10 @@ async function Dashboard() {
     );
   }
 
-  const campaigns = await fetchAdminCampaigns(session.token);
+  const [campaigns, dashboard] = await Promise.all([
+    fetchAdminCampaigns(session.token),
+    fetchAdminDashboard(session.token),
+  ]);
 
   return (
     <>
@@ -46,6 +52,40 @@ async function Dashboard() {
         </div>
       </div>
 
+      <AdminNav current="/admin" />
+
+      {dashboard ? (
+        <>
+          <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <StatCard
+              label="Raised all-time"
+              value={formatGhs(dashboard.totalRaisedPesewas)}
+            />
+            <StatCard
+              label="Contributions"
+              value={String(dashboard.contributionsCount)}
+            />
+            <StatCard
+              label="Campaigns"
+              value={`${dashboard.activeCampaigns} active of ${dashboard.totalCampaigns}`}
+            />
+            <StatCard
+              label="Pending refund requests"
+              value={String(dashboard.pendingRefundRequests)}
+              href="/admin/refunds?status=pending"
+            />
+          </dl>
+          <div className="mt-4">
+            <KillSwitch enabled={dashboard.contributionsEnabled} />
+          </div>
+        </>
+      ) : (
+        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          Dashboard totals could not be loaded right now.
+        </p>
+      )}
+
+      <h2 className="mt-10 text-lg font-semibold tracking-tight">Campaigns</h2>
       {campaigns === null ? (
         <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
           Could not load contributions right now. Please try again shortly.
@@ -117,6 +157,32 @@ async function Dashboard() {
         </ul>
       )}
     </>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  href,
+}: {
+  label: string;
+  value: string;
+  href?: string;
+}) {
+  const inner = (
+    <>
+      <dt className="text-sm text-zinc-500 dark:text-zinc-400">{label}</dt>
+      <dd className="mt-1 text-xl font-semibold tracking-tight">{value}</dd>
+    </>
+  );
+  const className =
+    "block rounded-2xl border border-zinc-200 p-5 dark:border-zinc-800";
+  return href ? (
+    <Link href={href} className={`${className} hover:border-zinc-400 dark:hover:border-zinc-600`}>
+      {inner}
+    </Link>
+  ) : (
+    <div className={className}>{inner}</div>
   );
 }
 

@@ -2,7 +2,9 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import {
+  PausedBanner,
   inputClassName,
   labelClassName,
   primaryButtonClassName,
@@ -47,7 +49,13 @@ function normalizeGhanaPhone(phone: string): string {
   return `233${phone.replace(/[\s()-]/g, "").slice(-9)}`;
 }
 
-export function ContributeForm({ slug }: { slug: string }) {
+export function ContributeForm({
+  slug,
+  paused = false,
+}: {
+  slug: string;
+  paused?: boolean;
+}) {
   const [preset, setPreset] = useState<number | null>(5_000);
   const [customAmount, setCustomAmount] = useState("");
   const [name, setName] = useState("");
@@ -58,6 +66,7 @@ export function ContributeForm({ slug }: { slug: string }) {
   const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [notOpenYet, setNotOpenYet] = useState(false);
+  const [pausedNow, setPausedNow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
 
@@ -86,7 +95,7 @@ export function ContributeForm({ slug }: { slug: string }) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy || redirecting) return;
+    if (busy || redirecting || paused || pausedNow) return;
     setError(null);
     setNotOpenYet(false);
 
@@ -194,6 +203,10 @@ export function ContributeForm({ slug }: { slug: string }) {
         setNotOpenYet(true);
         return;
       }
+      if (response.status === 503 && parsed.code === "contributions_paused") {
+        setPausedNow(true);
+        return;
+      }
       const mapped = parsed.fieldErrors.map((e) => ({
         field: FIELD_MAP[e.field] ?? e.field,
         message: e.message,
@@ -228,8 +241,15 @@ export function ContributeForm({ slug }: { slug: string }) {
     (e) => !Object.values(FIELD_MAP).includes(e.field),
   );
 
+  const isPaused = paused || pausedNow;
   return (
     <form onSubmit={submit} className="mt-6" noValidate>
+      {isPaused ? (
+        <div className="mb-5">
+          <PausedBanner />
+        </div>
+      ) : null}
+      <fieldset disabled={isPaused} className="min-w-0">
       <fieldset>
         <legend className={labelClassName}>Choose an amount</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -420,15 +440,28 @@ export function ContributeForm({ slug }: { slug: string }) {
         </div>
       ) : null}
 
+      <p className="mt-5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+        By contributing you agree to the{" "}
+        <Link href="/terms" className="underline underline-offset-4">
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link href="/refund-policy" className="underline underline-offset-4">
+          Refund Policy
+        </Link>
+        .
+      </p>
       <button
         type="submit"
-        disabled={busy}
+        disabled={busy || isPaused}
         className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
       >
-        {redirecting
-          ? "Taking you to payment…"
-          : busy
-            ? "Starting payment…"
+        {isPaused
+          ? "Contributions paused"
+          : redirecting
+            ? "Taking you to payment…"
+            : busy
+              ? "Starting payment…"
             : amountInRange && amountPesewas !== null
               ? `Contribute ${formatGhs(amountPesewas)}`
               : "Contribute"}
@@ -436,6 +469,7 @@ export function ContributeForm({ slug }: { slug: string }) {
       <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
         You will pay securely by mobile money or card on the next step.
       </p>
+      </fieldset>
     </form>
   );
 }
