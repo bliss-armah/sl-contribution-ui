@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { API_URL, apiUnavailableBody } from "./api";
+import { API_URL, apiFetch, apiUnavailableBody } from "./api";
+import {
+  apiFailureResponse,
+  assertSameOrigin,
+  proxyHeaders,
+  readJsonCapped,
+  requireContentType,
+} from "./request-guard";
 import { getAdminToken } from "./auth";
 
 /**
@@ -14,6 +21,13 @@ export async function proxyAdminRequest(
   apiPath: string,
   method: "GET" | "POST" | "PATCH",
 ): Promise<NextResponse> {
+  const rejected = assertSameOrigin(request);
+  if (rejected) return rejected;
+  if (method !== "GET") {
+    const wrongType = requireContentType(request, "json");
+    if (wrongType) return wrongType;
+  }
+
   const token = await getAdminToken();
   if (!token) {
     return NextResponse.json(
@@ -24,33 +38,25 @@ export async function proxyAdminRequest(
 
   let body: string | undefined;
   if (method !== "GET") {
-    const text = await request.text();
-    if (text.trim() !== "") {
-      try {
-        JSON.parse(text);
-      } catch {
-        return NextResponse.json(
-          { error: { code: "BAD_REQUEST", message: "Malformed request body" } },
-          { status: 400 },
-        );
-      }
-      body = text;
-    }
+    const read = await readJsonCapped(request);
+    if ("response" in read) return read.response;
+    body = read.text === "" ? undefined : read.text;
   }
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${apiPath}`, {
+    response = await apiFetch(`${API_URL}${apiPath}`, {
       method,
       headers: {
         ...(body ? { "Content-Type": "application/json" } : {}),
+        ...proxyHeaders(request),
         Authorization: `Bearer ${token}`,
       },
       body,
       cache: "no-store",
     });
-  } catch {
-    return NextResponse.json(apiUnavailableBody(), { status: 502 });
+  } catch (error) {
+    return apiFailureResponse(error);
   }
 
   const data = await response.json().catch(() => null);

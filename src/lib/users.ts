@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { API_URL, USER_COOKIE } from "./api";
+import { API_URL, USER_COOKIE, apiFetch } from "./api";
 import type {
   Badge,
   LeaderboardEntry,
@@ -99,7 +99,7 @@ export async function getCurrentUser(): Promise<CurrentUserResult> {
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/users/me`, {
+    response = await apiFetch(`${API_URL}/users/me`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
@@ -145,7 +145,7 @@ export async function requireUser(nextPath: string): Promise<UserSession> {
 
 async function userGet(token: string, path: string): Promise<unknown> {
   try {
-    const response = await fetch(`${API_URL}${path}`, {
+    const response = await apiFetch(`${API_URL}${path}`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
@@ -273,7 +273,7 @@ export function parseLeaderboard(body: unknown): LeaderboardEntry[] | null {
 
 async function publicGet(path: string): Promise<unknown> {
   try {
-    const response = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+    const response = await apiFetch(`${API_URL}${path}`, { cache: "no-store" });
     if (!response.ok) return null;
     return await response.json().catch(() => null);
   } catch {
@@ -310,7 +310,7 @@ export async function fetchPublicProfile(
 ): Promise<PublicProfileResult> {
   let response: Response;
   try {
-    response = await fetch(
+    response = await apiFetch(
       `${API_URL}/users/${encodeURIComponent(username)}`,
       { cache: "no-store" },
     );

@@ -51,8 +51,11 @@ Contributor accounts use the same pattern with a separate cookie
 pages, and profile/claim/password/avatar mutations proxy through
 `/api/users/me/*`. Contributing goes through
 `POST /api/campaigns/[slug]/contributions`, which attaches the user
-token when signed in (guests unchanged, Idempotency-Key and client IP
-headers forwarded; a stale session retries once as guest). Avatar
+token when signed in (guests unchanged, Idempotency-Key forwarded, client IP derived
+server-side and sent as `x-sl-client-ip` with the `x-sl-ui-secret`
+proxy secret; a stale session retries once as guest, and the form
+warns a signed-in contributor when the response says the contribution
+was not linked to their account). Avatar
 URLs come back relative to the API origin and are absolutized with
 `NEXT_PUBLIC_API_URL` (`avatarSrc` in `src/lib/api.ts`); they render
 with plain `img`, like campaign photos, because the API origin varies
@@ -80,6 +83,17 @@ cp .env.example .env.local
 ```
 
 `NEXT_PUBLIC_API_URL` points at the API (default `http://localhost:4000`).
+
+`UI_PROXY_SECRET` is a server-only shared secret: the same value must
+be set on the API. Proxied register/login/password/claim/avatar/
+contribute requests carry it as the `x-sl-ui-secret` header, together
+with `x-sl-client-ip` (the client IP derived from platform-trusted
+headers, never a raw forwarded chain), so the API can trust the IP
+for its per-IP rate limits. Never rename it with a `NEXT_PUBLIC_`
+prefix and never commit a real value; that would ship it to every
+browser. It may be left empty only for local dev against an API that
+does not require it yet; in production both sides must set it.
+
 Start the API first (see the API repo), then run the development server:
 
 ```bash

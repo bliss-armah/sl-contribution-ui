@@ -48,6 +48,20 @@ export function parseApiError(body: unknown, fallback: string): ParsedApiError {
   return { code: null, message: fallback, fieldErrors: [] };
 }
 
+/**
+ * Every server-side UI -> API fetch goes through here so none can hang
+ * a page or route handler indefinitely: 10s, then the caller renders
+ * its unavailable state (504 in route handlers). Safe in this module:
+ * it holds no secret. The proxy secret lives in request-guard.ts,
+ * which client components must never import.
+ */
+export function apiFetch(
+  url: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  return fetch(url, { ...init, signal: AbortSignal.timeout(10_000) });
+}
+
 export function apiUnavailableBody(): ApiErrorBody {
   return {
     error: {

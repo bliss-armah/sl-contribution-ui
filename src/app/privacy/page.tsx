@@ -36,6 +36,14 @@ export default function PrivacyPage() {
           ],
         },
         {
+          heading: "Accounts and leaderboards",
+          paragraphs: [
+            "Contributing never needs an account. If you create one, we store your email address, display name, username and, if you upload one, your avatar, so you can see your contribution history, totals and badges in your personal space. You can also claim a past guest contribution into your account with its payment reference and the phone number you used.",
+            "By default, account holders appear on the global and campaign leaderboards with their display name, avatar and total given, and each account has a public profile page showing that name, avatar, total given and badges. Your avatar is public wherever it is shown. Your email address and phone number are never shown on a leaderboard or profile.",
+            "You can opt out of leaderboards in your profile settings at any time. Opting out removes you from the leaderboards and hides your total given and badges on your public profile; your display name and avatar remain visible on that profile page. You can also remove your avatar in your profile settings.",
+          ],
+        },
+        {
           heading: "Receipts",
           paragraphs: [
             "Your receipt is sent to the email address you give us. Keep it as your proof of contribution. If your receipt does not arrive, contact the Star Legends team with the date and amount and we will look it up.",
@@ -44,7 +52,7 @@ export default function PrivacyPage() {
         {
           heading: "Your choices",
           paragraphs: [
-            "You can contribute anonymously so your name is not shown publicly. If you believe a record about you is wrong, contact the Star Legends team and we will check it. Financial records may need to be kept even after a correction, for accounting.",
+            "You can contribute anonymously so your name is not shown publicly. If you have an account, you can opt out of leaderboards, hide your total and badges, and remove your avatar from your profile settings. If you believe a record about you is wrong, contact the Star Legends team and we will check it. Financial records may need to be kept even after a correction, for accounting.",
           ],
         },
       ]}

@@ -1,4 +1,4 @@
-import { API_URL } from "./api";
+import { API_URL, apiFetch } from "./api";
 import type { Campaign } from "./types";
 
 export type CampaignListResult =
@@ -8,7 +8,7 @@ export type CampaignListResult =
 /** Public list of active campaigns. Never throws: API-down is a state. */
 export async function fetchActiveCampaigns(): Promise<CampaignListResult> {
   try {
-    const response = await fetch(`${API_URL}/campaigns`, {
+    const response = await apiFetch(`${API_URL}/campaigns`, {
       cache: "no-store",
     });
     if (!response.ok) return { ok: false, campaigns: [] };
@@ -26,7 +26,7 @@ export type CampaignResult =
 
 export async function fetchCampaign(slug: string): Promise<CampaignResult> {
   try {
-    const response = await fetch(
+    const response = await apiFetch(
       `${API_URL}/campaigns/${encodeURIComponent(slug)}`,
       { cache: "no-store" },
     );
@@ -44,7 +44,7 @@ export async function fetchAdminCampaigns(
   token: string,
 ): Promise<Campaign[] | null> {
   try {
-    const response = await fetch(`${API_URL}/admin/campaigns`, {
+    const response = await apiFetch(`${API_URL}/admin/campaigns`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });

@@ -77,10 +77,12 @@ export function ProfileForm({ user }: { user: User }) {
     if (displayName.trim() === "") {
       localErrors.push({ field: "displayName", message: "Enter a display name." });
     }
-    if (!/^[A-Za-z0-9_.-]+$/.test(username.trim())) {
+    // Matches the API rule exactly: ^[a-z0-9_]{3,30}$
+    if (!/^[a-z0-9_]{3,30}$/.test(username.trim())) {
       localErrors.push({
         field: "username",
-        message: "Use only letters, numbers, dots, dashes and underscores.",
+        message:
+          "Use 3 to 30 characters: lowercase letters, numbers and underscores only.",
       });
     }
     if (localErrors.length > 0) {
@@ -157,6 +159,7 @@ export function ProfileForm({ user }: { user: User }) {
           />
           <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
             Your public profile lives at /u/{username.trim() || "username"}.
+            Lowercase letters, numbers and underscores, 3 to 30 characters.
           </p>
           <FieldErrors errors={fieldErrors} field="username" />
         </div>
@@ -172,10 +175,11 @@ export function ProfileForm({ user }: { user: User }) {
               <span className="font-medium">Hide me from leaderboards</span>
               <span className="block text-zinc-500 dark:text-zinc-400">
                 By default your display name, avatar and total given appear
-                on the global and campaign leaderboards, and your total
-                shows on your public profile. Turn this on to hide yourself
-                from leaderboards and hide your total on your profile. Your
-                name, avatar and badges stay visible on your profile page.
+                on the global and campaign leaderboards, and your total and
+                badges show on your public profile. Turn this on to hide
+                yourself from leaderboards and hide your total and badges
+                on your profile. Your name and avatar stay visible on your
+                profile page.
               </span>
             </span>
           </label>
@@ -207,6 +211,8 @@ export function AvatarUpload({ user }: { user: User }) {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -268,6 +274,38 @@ export function AvatarUpload({ user }: { user: User }) {
     }
   }
 
+  async function removeAvatar() {
+    setError(null);
+    setSuccess(false);
+    setRemoved(false);
+    setDeleting(true);
+    try {
+      const response = await fetch("/api/users/me/avatar", {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        const parsed = parseApiError(body, "");
+        setError(
+          response.status >= 500
+            ? UNAVAILABLE
+            : parsed.message ||
+                "Your avatar could not be removed. Please try again.",
+        );
+        return;
+      }
+      setRemoved(true);
+      setFile(null);
+      setPreview(null);
+      if (inputRef.current) inputRef.current.value = "";
+      router.refresh();
+    } catch {
+      setError(UNAVAILABLE);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   const currentSrc = preview ?? avatarSrc(user.avatarUrl);
 
   return (
@@ -309,14 +347,27 @@ export function AvatarUpload({ user }: { user: User }) {
         </div>
       </div>
       {success ? <Notice kind="success">Avatar updated.</Notice> : null}
+      {removed ? <Notice kind="success">Avatar removed.</Notice> : null}
       {error ? <Notice kind="error">{error}</Notice> : null}
-      <button
-        type="submit"
-        disabled={busy || !file}
-        className={`${secondaryButtonClassName} mt-5`}
-      >
-        {busy ? "Uploading…" : "Upload avatar"}
-      </button>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button
+          type="submit"
+          disabled={busy || deleting || !file}
+          className={secondaryButtonClassName}
+        >
+          {busy ? "Uploading…" : "Upload avatar"}
+        </button>
+        {user.avatarUrl && !preview ? (
+          <button
+            type="button"
+            disabled={busy || deleting}
+            onClick={removeAvatar}
+            className={secondaryButtonClassName}
+          >
+            {deleting ? "Removing…" : "Remove avatar"}
+          </button>
+        ) : null}
+      </div>
     </form>
   );
 }

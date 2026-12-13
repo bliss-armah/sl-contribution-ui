@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { API_URL, apiUnavailableBody } from "@/lib/api";
+import { API_URL, apiFetch, apiUnavailableBody } from "@/lib/api";
+import {
+  apiFailureResponse,
+  assertSameOrigin,
+  proxyHeaders,
+  readJsonCapped,
+  requireContentType,
+} from "@/lib/request-guard";
 import { getUserToken } from "@/lib/users";
 
 /**
@@ -9,41 +16,39 @@ import { getUserToken } from "@/lib/users";
  * reaches browser JavaScript.
  *
  * The Idempotency-Key is forwarded unchanged (one key per payment
- * intent, minted by the form), and the client IP headers are forwarded
- * so the API's per-IP velocity limits still see the contributor, not
- * this server.
+ * intent, minted by the form). The client IP is NOT forwarded raw:
+ * proxyHeaders derives it from platform-trusted headers and sends it
+ * as x-sl-client-ip alongside the UI proxy secret, so the API's
+ * per-IP velocity limits see the contributor, not this server, and a
+ * client cannot spoof the IP by forging forwarding headers.
  */
 export async function POST(
   request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
+  const rejected = assertSameOrigin(request);
+  if (rejected) return rejected;
+  const wrongType = requireContentType(request, "json");
+  if (wrongType) return wrongType;
+
   const { slug } = await params;
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: { code: "BAD_REQUEST", message: "Malformed request body" } },
-      { status: 400 },
-    );
-  }
+  const read = await readJsonCapped(request);
+  if ("response" in read) return read.response;
+  const body: unknown = read.body;
 
   const token = await getUserToken();
   const idempotencyKey = request.headers.get("idempotency-key");
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const realIp = request.headers.get("x-real-ip");
 
   async function attempt(withToken: boolean): Promise<Response> {
-    return fetch(
+    return apiFetch(
       `${API_URL}/campaigns/${encodeURIComponent(slug)}/contributions`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...proxyHeaders(request),
           ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
-          ...(forwardedFor ? { "X-Forwarded-For": forwardedFor } : {}),
-          ...(realIp ? { "X-Real-IP": realIp } : {}),
           ...(withToken && token
             ? { Authorization: `Bearer ${token}` }
             : {}),
@@ -60,11 +65,13 @@ export async function POST(
     if (token && (response.status === 401 || response.status === 403)) {
       // A stale user session must not block giving: retry once as a
       // guest. The same Idempotency-Key makes the retry safe; the
-      // rejected attempt created nothing payable.
+      // rejected attempt created nothing payable. The response then
+      // carries linkedToAccount: false, and the form warns a signed-in
+      // contributor before sending them to payment.
       response = await attempt(false);
     }
-  } catch {
-    return NextResponse.json(apiUnavailableBody(), { status: 502 });
+  } catch (error) {
+    return apiFailureResponse(error);
   }
 
   const data: unknown = await response.json().catch(() => null);

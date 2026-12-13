@@ -1,4 +1,4 @@
-import { API_URL } from "./api";
+import { API_URL, apiFetch } from "./api";
 import type {
   AdminDashboard,
   AuditPage,
@@ -15,7 +15,7 @@ import type {
  */
 async function adminGet<T>(token: string, path: string): Promise<T | null> {
   try {
-    const response = await fetch(`${API_URL}${path}`, {
+    const response = await apiFetch(`${API_URL}${path}`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });
@@ -71,7 +71,7 @@ export function fetchAuditPage(
  */
 export async function fetchPublicSettings(): Promise<PlatformSettings | null> {
   try {
-    const response = await fetch(`${API_URL}/settings`, {
+    const response = await apiFetch(`${API_URL}/settings`, {
       cache: "no-store",
     });
     if (!response.ok) return null;

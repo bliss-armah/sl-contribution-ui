@@ -63,6 +63,13 @@ export function ContributeForm({
   const [pausedNow, setPausedNow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
+  // Signed in, but the API could not link this contribution to the
+  // account: hold the payment hand-off behind a warning instead of
+  // auto-redirecting, so it is never a silent surprise later.
+  const [unlinked, setUnlinked] = useState<{
+    authorizationUrl: string;
+    reference: string | null;
+  } | null>(null);
 
   // Idempotency-Key lifecycle: one key per payment intent. The key is
   // minted on the first submit for a given payload and kept across
@@ -168,6 +175,16 @@ export function ContributeForm({
           .json()
           .catch(() => null)) as CreateContributionResponse | null;
         if (data?.authorizationUrl) {
+          if (contributor && data.linkedToAccount === false) {
+            // Warn first; the interstitial below offers the same
+            // payment link as an explicit continue. Guests (and
+            // responses without the flag) redirect as before.
+            setUnlinked({
+              authorizationUrl: data.authorizationUrl,
+              reference: data.reference ?? null,
+            });
+            return;
+          }
           // Hand off to Paystack checkout. Keep the button disabled:
           // busy stays true through the redirect.
           handingOff = true;
@@ -239,6 +256,51 @@ export function ContributeForm({
   );
 
   const isPaused = paused || pausedNow;
+
+  if (unlinked) {
+    return (
+      <div className="mt-6" role="alert">
+        <div className="rounded-lg bg-amber-50 px-4 py-4 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          <p className="font-semibold">
+            This contribution could not be linked to your account.
+          </p>
+          <p className="mt-2">
+            You are signed in, but this payment will go through as a
+            guest contribution, so it will not count toward your
+            totals, badges or leaderboard place automatically. You can
+            still claim it afterwards in your personal space with the
+            payment reference
+            {unlinked.reference ? (
+              <>
+                {" "}
+                <span className="font-mono font-semibold">
+                  {unlinked.reference}
+                </span>
+              </>
+            ) : null}{" "}
+            and the phone number you entered. No money has been taken
+            yet.
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={redirecting}
+          onClick={() => {
+            setRedirecting(true);
+            window.location.assign(unlinked.authorizationUrl);
+          }}
+          className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
+        >
+          {redirecting ? "Taking you to payment…" : "Continue to payment"}
+        </button>
+        <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+          Or go back and try again later if you would rather it counted
+          toward your account straight away.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={submit} className="mt-6" noValidate>
       {isPaused ? (

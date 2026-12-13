@@ -21,6 +21,14 @@ export default function TermsPage() {
           ],
         },
         {
+          heading: "Accounts and leaderboards",
+          paragraphs: [
+            "An account is optional and is never required to contribute. It gives you a personal space with your contribution history, totals and badges. Keep your password to yourself; activity under your account is treated as yours.",
+            "By default, your display name, avatar and total given appear on the global and campaign leaderboards, and your public profile page shows your name, avatar, total given and badges. You can opt out in your profile settings, which removes you from leaderboards and hides your total and badges on your profile. Only upload an avatar you have the right to use; it is shown publicly.",
+            "Contributions made while signed in are normally linked to your account. If one is not linked, or you contributed as a guest, you can claim it into your account with its payment reference and the phone number you used.",
+          ],
+        },
+        {
           heading: "Keep what you raise",
           paragraphs: [
             "Drives are keep-what-you-raise. Money raised goes to the cause even if the target is not reached. Contributions are not automatically refunded if a target is missed, if a drive ends early, or if a drive raises more than its target.",

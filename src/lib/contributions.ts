@@ -1,4 +1,4 @@
-import { API_URL } from "./api";
+import { API_URL, apiFetch } from "./api";
 import type { AdminContribution } from "./types";
 
 export type AdminContributionsResult =
@@ -29,7 +29,7 @@ export async function fetchAdminContributions(
   });
   let response: Response;
   try {
-    response = await fetch(
+    response = await apiFetch(
       `${API_URL}/admin/campaigns/${encodeURIComponent(campaignId)}/contributions?${params.toString()}`,
       {
         headers: { Authorization: `Bearer ${token}` },

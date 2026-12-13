@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { API_URL, AUTH_COOKIE } from "./api";
+import { API_URL, AUTH_COOKIE, apiFetch } from "./api";
 import type { Admin } from "./types";
 
 export async function getAdminToken(): Promise<string | null> {
@@ -24,7 +24,7 @@ export async function requireAdmin(): Promise<AdminSession> {
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/auth/me`, {
+    response = await apiFetch(`${API_URL}/auth/me`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });

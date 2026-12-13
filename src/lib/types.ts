@@ -38,6 +38,12 @@ export type ContributionStatus =
 export interface CreateContributionResponse {
   reference: string;
   authorizationUrl: string;
+  /**
+   * Whether the contribution was attached to the signed-in account.
+   * False when signed in but unlinked (e.g. stale session retried as
+   * guest); absent on older API responses.
+   */
+  linkedToAccount?: boolean;
   amountPesewas: number;
   chargedPesewas: number;
   processingPesewas: number;

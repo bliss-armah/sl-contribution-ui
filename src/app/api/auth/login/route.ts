@@ -1,28 +1,36 @@
 import { NextResponse } from "next/server";
-import { API_URL, AUTH_COOKIE, apiUnavailableBody } from "@/lib/api";
+import { API_URL, AUTH_COOKIE, apiFetch, apiUnavailableBody } from "@/lib/api";
+import {
+  apiFailureResponse,
+  assertSameOrigin,
+  proxyHeaders,
+  readJsonCapped,
+  requireContentType,
+} from "@/lib/request-guard";
 import type { Admin } from "@/lib/types";
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: { code: "BAD_REQUEST", message: "Malformed request body" } },
-      { status: 400 },
-    );
-  }
+  const rejected = assertSameOrigin(request);
+  if (rejected) return rejected;
+  const wrongType = requireContentType(request, "json");
+  if (wrongType) return wrongType;
+  const read = await readJsonCapped(request);
+  if ("response" in read) return read.response;
+  const body: unknown = read.body;
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/auth/login`, {
+    response = await apiFetch(`${API_URL}/auth/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...proxyHeaders(request),
+      },
       body: JSON.stringify(body),
       cache: "no-store",
     });
-  } catch {
-    return NextResponse.json(apiUnavailableBody(), { status: 502 });
+  } catch (error) {
+    return apiFailureResponse(error);
   }
 
   const data = await response.json().catch(() => null);

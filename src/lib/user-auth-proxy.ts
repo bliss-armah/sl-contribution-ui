@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { API_URL, USER_COOKIE, apiUnavailableBody } from "./api";
+import { API_URL, USER_COOKIE, apiFetch, apiUnavailableBody } from "./api";
+import {
+  apiFailureResponse,
+  assertSameOrigin,
+  proxyHeaders,
+  readJsonCapped,
+  requireContentType,
+} from "./request-guard";
 import { parseUser } from "./users";
 import {
   USER_SESSION_MAX_AGE,
@@ -16,26 +23,27 @@ export async function proxyUserAuth(
   request: Request,
   apiPath: "/users/register" | "/users/login",
 ): Promise<NextResponse> {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: { code: "BAD_REQUEST", message: "Malformed request body" } },
-      { status: 400 },
-    );
-  }
+  const rejected = assertSameOrigin(request);
+  if (rejected) return rejected;
+  const wrongType = requireContentType(request, "json");
+  if (wrongType) return wrongType;
+  const read = await readJsonCapped(request);
+  if ("response" in read) return read.response;
+  const body: unknown = read.body;
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${apiPath}`, {
+    response = await apiFetch(`${API_URL}${apiPath}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...proxyHeaders(request),
+      },
       body: JSON.stringify(body),
       cache: "no-store",
     });
-  } catch {
-    return NextResponse.json(apiUnavailableBody(), { status: 502 });
+  } catch (error) {
+    return apiFailureResponse(error);
   }
 
   const data: unknown = await response.json().catch(() => null);
@@ -57,7 +65,11 @@ export async function proxyUserAuth(
     return NextResponse.json(apiUnavailableBody(), { status: 502 });
   }
 
-  const result = NextResponse.json({ user: parseUser(data) });
+  // Forward the API status: 201 for register, 200 for login.
+  const result = NextResponse.json(
+    { user: parseUser(data) },
+    { status: response.status },
+  );
   result.cookies.set(
     USER_COOKIE,
     token,

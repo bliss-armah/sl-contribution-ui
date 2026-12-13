@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { API_URL, apiUnavailableBody } from "@/lib/api";
+import { API_URL, apiFetch, apiUnavailableBody } from "@/lib/api";
+import {
+  apiFailureResponse,
+  assertSameOrigin,
+  proxyHeaders,
+  readJsonCapped,
+  requireContentType,
+} from "@/lib/request-guard";
 import { getAdminToken } from "@/lib/auth";
 
 /**
@@ -7,6 +14,11 @@ import { getAdminToken } from "@/lib/auth";
  * so browser code never handles the token.
  */
 export async function POST(request: Request) {
+  const rejected = assertSameOrigin(request);
+  if (rejected) return rejected;
+  const wrongType = requireContentType(request, "json");
+  if (wrongType) return wrongType;
+
   const token = await getAdminToken();
   if (!token) {
     return NextResponse.json(
@@ -15,29 +27,24 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: { code: "BAD_REQUEST", message: "Malformed request body" } },
-      { status: 400 },
-    );
-  }
+  const read = await readJsonCapped(request);
+  if ("response" in read) return read.response;
+  const body: unknown = read.body;
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/admin/campaigns`, {
+    response = await apiFetch(`${API_URL}/admin/campaigns`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        ...proxyHeaders(request),
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(body),
       cache: "no-store",
     });
-  } catch {
-    return NextResponse.json(apiUnavailableBody(), { status: 502 });
+  } catch (error) {
+    return apiFailureResponse(error);
   }
 
   const data = await response.json().catch(() => null);

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { API_URL, AUTH_COOKIE, USER_COOKIE } from "@/lib/api";
+import { API_URL, AUTH_COOKIE, USER_COOKIE, apiFetch } from "@/lib/api";
 
 /**
  * Pre-render checks:
@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
         ? `/campaigns/${encodeURIComponent(decodeURIComponent(segment))}`
         : `/users/${encodeURIComponent(decodeURIComponent(segment))}`;
       try {
-        const response = await fetch(`${API_URL}${apiPath}`);
+        const response = await apiFetch(`${API_URL}${apiPath}`);
         if (response.status === 404) {
           // A rewrite cannot carry a 404 status (verified by curl), so
           // the not-found page is produced here directly.
@@ -49,7 +49,7 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
     try {
-      const response = await fetch(`${API_URL}/users/me`, {
+      const response = await apiFetch(`${API_URL}/users/me`, {
         headers: { Authorization: `Bearer ${userToken}` },
       });
       if (response.status === 401 || response.status === 403) {
@@ -68,7 +68,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
   try {
-    const response = await fetch(`${API_URL}/auth/me`, {
+    const response = await apiFetch(`${API_URL}/auth/me`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (response.status === 401) {
