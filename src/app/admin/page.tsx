@@ -1,0 +1,122 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { LogoutButton } from "@/components/logout-button";
+import {
+  SiteShell,
+  StatusBadge,
+  primaryButtonClassName,
+} from "@/components/ui";
+import { requireAdmin } from "@/lib/auth";
+import { fetchAdminCampaigns } from "@/lib/campaigns";
+import { formatDate, formatGhs } from "@/lib/format";
+
+async function Dashboard() {
+  const session = await requireAdmin();
+
+  if (session.apiDown) {
+    return (
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight">Contributions</h1>
+          <LogoutButton />
+        </div>
+        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          The service is unavailable right now. Please try again shortly.
+        </p>
+      </>
+    );
+  }
+
+  const campaigns = await fetchAdminCampaigns(session.token);
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Contributions</h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Logged in as {session.admin.displayName} ({session.admin.email})
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link href="/admin/new" className={primaryButtonClassName}>
+            New contribution
+          </Link>
+          <LogoutButton />
+        </div>
+      </div>
+
+      {campaigns === null ? (
+        <p className="mt-8 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          Could not load contributions right now. Please try again shortly.
+        </p>
+      ) : campaigns.length === 0 ? (
+        <div className="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800">
+          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+            No contributions yet. Create the first one to get a shareable page.
+          </p>
+          <Link href="/admin/new" className={`${primaryButtonClassName} mt-5`}>
+            New contribution
+          </Link>
+        </div>
+      ) : (
+        <ul className="mt-8 flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+          {campaigns.map((campaign) => (
+            <li key={campaign.id} className="py-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="text-base font-semibold">{campaign.title}</h2>
+                <StatusBadge status={campaign.status} />
+                {campaign.status === "active" ? (
+                  <Link
+                    href={`/c/${campaign.slug}`}
+                    className="text-sm font-medium underline underline-offset-4"
+                  >
+                    View public page
+                  </Link>
+                ) : null}
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
+                <div>
+                  <dt className="text-zinc-500 dark:text-zinc-400">Target</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {formatGhs(campaign.targetAmountPesewas)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-zinc-500 dark:text-zinc-400">Raised</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {formatGhs(campaign.raisedAmountPesewas)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-zinc-500 dark:text-zinc-400">Contributors</dt>
+                  <dd className="mt-0.5 font-medium">{campaign.contributorCount}</dd>
+                </div>
+                <div>
+                  <dt className="text-zinc-500 dark:text-zinc-400">Deadline</dt>
+                  <dd className="mt-0.5 font-medium">
+                    {formatDate(campaign.deadline)}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <SiteShell>
+      <Suspense
+        fallback={
+          <p className="text-base text-zinc-600 dark:text-zinc-400">Loading…</p>
+        }
+      >
+        <Dashboard />
+      </Suspense>
+    </SiteShell>
+  );
+}

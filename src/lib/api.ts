@@ -1,0 +1,38 @@
+import type { ApiErrorBody, ApiFieldError } from "./types";
+
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"
+).replace(/\/$/, "");
+
+/** httpOnly cookie holding the admin API token. Never readable from JS. */
+export const AUTH_COOKIE = "sl_admin_token";
+
+export interface ParsedApiError {
+  message: string;
+  fieldErrors: ApiFieldError[];
+}
+
+/** Parse the API error shape { error: { code, message, details? } }. */
+export function parseApiError(body: unknown, fallback: string): ParsedApiError {
+  const error = (body as ApiErrorBody | null)?.error;
+  if (error && typeof error.message === "string") {
+    const details = Array.isArray(error.details) ? error.details : [];
+    return {
+      message: error.message,
+      fieldErrors: details.filter(
+        (d): d is ApiFieldError =>
+          typeof d?.field === "string" && typeof d?.message === "string",
+      ),
+    };
+  }
+  return { message: fallback, fieldErrors: [] };
+}
+
+export function apiUnavailableBody(): ApiErrorBody {
+  return {
+    error: {
+      code: "API_UNAVAILABLE",
+      message: "The service is unavailable right now. Please try again shortly.",
+    },
+  };
+}
