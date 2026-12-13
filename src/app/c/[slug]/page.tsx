@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { ContributeForm } from "@/components/contribute-form";
 import { ShareLink } from "@/components/share-link";
 import {
   ProgressBar,
@@ -9,7 +10,13 @@ import {
   primaryButtonClassName,
 } from "@/components/ui";
 import { fetchCampaign } from "@/lib/campaigns";
-import { daysLeftLabel, excerpt, formatDate, formatGhs } from "@/lib/format";
+import {
+  daysLeftLabel,
+  excerpt,
+  formatDate,
+  formatGhs,
+  relativeTimeLabel,
+} from "@/lib/format";
 
 // Blocking route: the campaign is fetched per request so missing or
 // non-active slugs return a real 404 instead of a streamed shell.
@@ -127,13 +134,17 @@ export default async function CampaignPage({
             </dd>
           </div>
         </dl>
-        <button
-          type="button"
-          disabled
-          className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
-        >
-          {ended ? "This contribution has ended" : "Contributions open soon"}
-        </button>
+        {ended ? (
+          <button
+            type="button"
+            disabled
+            className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
+          >
+            This contribution has ended
+          </button>
+        ) : (
+          <ContributeForm slug={campaign.slug} />
+        )}
         <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
           Contributions are keep-what-you-raise: money raised goes to this
           cause even if the target is not reached, and contributions are not
@@ -158,6 +169,38 @@ export default async function CampaignPage({
             </p>
           ))}
       </section>
+
+      {campaign.recentContributors &&
+      campaign.recentContributors.length > 0 ? (
+        <section aria-labelledby="recent-contributors" className="mt-10">
+          <h2
+            id="recent-contributors"
+            className="text-lg font-semibold tracking-tight"
+          >
+            Recent contributors
+          </h2>
+          <ul className="mt-4 flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+            {campaign.recentContributors.map((contributor, i) => (
+              <li key={`${contributor.createdAt}-${i}`} className="py-4">
+                <div className="flex items-baseline justify-between gap-4">
+                  <p className="font-medium">{contributor.name}</p>
+                  <p className="shrink-0 font-semibold">
+                    {formatGhs(contributor.amountPesewas)}
+                  </p>
+                </div>
+                {contributor.message ? (
+                  <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                    {contributor.message}
+                  </p>
+                ) : null}
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  {relativeTimeLabel(contributor.createdAt)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="share" className="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800">
         <h2 id="share" className="text-lg font-semibold tracking-tight">

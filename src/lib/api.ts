@@ -8,6 +8,7 @@ export const API_URL = (
 export const AUTH_COOKIE = "sl_admin_token";
 
 export interface ParsedApiError {
+  code: string | null;
   message: string;
   fieldErrors: ApiFieldError[];
 }
@@ -18,6 +19,7 @@ export function parseApiError(body: unknown, fallback: string): ParsedApiError {
   if (error && typeof error.message === "string") {
     const details = Array.isArray(error.details) ? error.details : [];
     return {
+      code: typeof error.code === "string" ? error.code : null,
       message: error.message,
       fieldErrors: details.filter(
         (d): d is ApiFieldError =>
@@ -25,7 +27,7 @@ export function parseApiError(body: unknown, fallback: string): ParsedApiError {
       ),
     };
   }
-  return { message: fallback, fieldErrors: [] };
+  return { code: null, message: fallback, fieldErrors: [] };
 }
 
 export function apiUnavailableBody(): ApiErrorBody {

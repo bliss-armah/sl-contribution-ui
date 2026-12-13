@@ -64,8 +64,21 @@ async function Dashboard() {
           {campaigns.map((campaign) => (
             <li key={campaign.id} className="py-5">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-base font-semibold">{campaign.title}</h2>
+                <h2 className="text-base font-semibold">
+                  <Link
+                    href={`/admin/campaigns/${campaign.id}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {campaign.title}
+                  </Link>
+                </h2>
                 <StatusBadge status={campaign.status} />
+                <Link
+                  href={`/admin/campaigns/${campaign.id}`}
+                  className="text-sm font-medium underline underline-offset-4"
+                >
+                  View contributions
+                </Link>
                 {campaign.status === "active" ? (
                   <Link
                     href={`/c/${campaign.slug}`}

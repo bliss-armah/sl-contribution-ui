@@ -1,0 +1,281 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { primaryButtonClassName, secondaryButtonClassName } from "./ui";
+import { API_URL } from "@/lib/api";
+import { formatGhs } from "@/lib/format";
+import type { ContributionStatusResponse } from "@/lib/types";
+
+const POLL_INTERVAL_MS = 2_000;
+const POLL_TIMEOUT_MS = 60_000;
+
+type CallbackState =
+  | { kind: "missing" }
+  | { kind: "checking"; reference: string }
+  | { kind: "success"; reference: string; result: ContributionStatusResponse }
+  | { kind: "failed"; reference: string; result: ContributionStatusResponse | null }
+  | { kind: "timeout"; reference: string; result: ContributionStatusResponse | null };
+
+export function ContributionCallback() {
+  const searchParams = useSearchParams();
+  // Paystack returns ?reference=... (older integrations use ?trxref=...).
+  const reference =
+    searchParams.get("reference") ?? searchParams.get("trxref");
+
+  // Only terminal outcomes are stored; "missing" and "checking" are
+  // derived from the reference so they can never go stale.
+  const [outcome, setOutcome] = useState<CallbackState | null>(null);
+  const state: CallbackState = !reference
+    ? { kind: "missing" }
+    : outcome && outcome.kind !== "missing" && outcome.reference === reference
+      ? outcome
+      : { kind: "checking", reference };
+
+  useEffect(() => {
+    if (!reference) return;
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = Date.now() + POLL_TIMEOUT_MS;
+    let lastResult: ContributionStatusResponse | null = null;
+
+    async function poll() {
+      try {
+        const response = await fetch(
+          `${API_URL}/contributions/${encodeURIComponent(reference as string)}/status`,
+          { cache: "no-store" },
+        );
+        if (response.ok) {
+          const data = (await response
+            .json()
+            .catch(() => null)) as ContributionStatusResponse | null;
+          if (data && typeof data.status === "string") {
+            lastResult = data;
+            const status = data.status.toLowerCase();
+            if (status === "success") {
+              if (!cancelled) {
+                setOutcome({ kind: "success", reference: reference as string, result: data });
+              }
+              return;
+            }
+            if (status === "failed" || status === "abandoned") {
+              if (!cancelled) {
+                setOutcome({ kind: "failed", reference: reference as string, result: data });
+              }
+              return;
+            }
+            // initiated / pending / anything else: keep checking.
+          }
+        }
+        // Non-OK or malformed: not proof of failure. Keep polling
+        // until the deadline, then say so honestly.
+      } catch {
+        // Network blip: same, keep polling until the deadline.
+      }
+
+      if (cancelled) return;
+      if (Date.now() >= deadline) {
+        setOutcome({
+          kind: "timeout",
+          reference: reference as string,
+          result: lastResult,
+        });
+        return;
+      }
+      timer = setTimeout(poll, POLL_INTERVAL_MS);
+    }
+
+    void poll();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [reference]);
+
+  if (state.kind === "missing") {
+    return (
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          We could not find your payment reference
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          This page needs the reference from your payment link to check
+          whether a contribution went through. If you just paid, open
+          the contribution page you gave to and look for your name in
+          the recent contributors, and keep your payment reference for
+          your records.
+        </p>
+        <Link href="/" className={`${primaryButtonClassName} mt-6`}>
+          Back to all contributions
+        </Link>
+      </div>
+    );
+  }
+
+  if (state.kind === "checking") {
+    return (
+      <div aria-live="polite">
+        <Spinner />
+        <h1 className="mt-5 text-2xl font-semibold tracking-tight">
+          Confirming your payment
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          We are checking with the payment provider. This usually takes a
+          few seconds. Please keep this page open and do not pay again.
+        </p>
+        <ReferenceLine reference={state.reference} />
+      </div>
+    );
+  }
+
+  if (state.kind === "success") {
+    const { result } = state;
+    return (
+      <div>
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        <h1 className="mt-5 text-2xl font-semibold tracking-tight">
+          Thank you, your contribution is confirmed
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          You gave{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-50">
+            {formatGhs(result.amountPesewas)}
+          </span>{" "}
+          to {result.campaign.title}. Keep the receipt reference
+          below for your records.
+        </p>
+        <ReferenceLine reference={state.reference} />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href={`/c/${result.campaign.slug}`}
+            className={primaryButtonClassName}
+          >
+            Back to the contribution page
+          </Link>
+          <Link href="/" className={secondaryButtonClassName}>
+            All contributions
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (state.kind === "failed") {
+    const slug = state.result?.campaign?.slug;
+    return (
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          This payment did not go through
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          No contribution was recorded for this attempt
+          {state.result
+            ? ` toward ${state.result.campaign.title}`
+            : ""}
+          . Before paying again, check whether money left your
+          account. If it did, please wait rather than paying again:
+          the payment may still be confirmed, and paying again could
+          charge you twice. Keep the reference below if you need to
+          ask about it. If no money left your account, you are
+          welcome to try again.
+        </p>
+        <ReferenceLine reference={state.reference} />
+        <div className="mt-6 flex flex-wrap gap-3">
+          {slug ? (
+            <Link href={`/c/${slug}`} className={primaryButtonClassName}>
+              Try again
+            </Link>
+          ) : null}
+          <Link
+            href="/"
+            className={slug ? secondaryButtonClassName : primaryButtonClassName}
+          >
+            All contributions
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // Timeout: still unconfirmed after a minute. Do not claim success or
+  // failure; mobile money confirmations can land late.
+  const slug = state.result?.campaign?.slug;
+  return (
+    <div>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Your payment is still being confirmed
+      </h1>
+      <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
+        We could not confirm this payment yet. It may still go through,
+        especially with mobile money, so please do not pay again yet.
+        Keep the receipt reference below for your records, and look
+        for your contribution on the campaign page in a few minutes.
+      </p>
+      <ReferenceLine reference={state.reference} />
+      <div className="mt-6 flex flex-wrap gap-3">
+        {slug ? (
+          <Link href={`/c/${slug}`} className={primaryButtonClassName}>
+            Check the contribution page
+          </Link>
+        ) : null}
+        <Link
+          href="/"
+          className={slug ? secondaryButtonClassName : primaryButtonClassName}
+        >
+          All contributions
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Spinner() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="h-8 w-8 animate-spin text-zinc-500 dark:text-zinc-400"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="3"
+        className="opacity-25"
+      />
+      <path
+        d="M22 12a10 10 0 0 0-10-10v3a7 7 0 0 1 7 7h3z"
+        fill="currentColor"
+        className="opacity-75"
+      />
+    </svg>
+  );
+}
+
+function ReferenceLine({ reference }: { reference: string }) {
+  return (
+    <p className="mt-5 text-sm text-zinc-500 dark:text-zinc-400">
+      Receipt reference:{" "}
+      <code className="break-all rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+        {reference}
+      </code>
+    </p>
+  );
+}

@@ -77,6 +77,33 @@ export function StatusBadge({ status }: { status: CampaignStatus }) {
   );
 }
 
+const CONTRIBUTION_STATUS_STYLES: Record<string, string> = {
+  success:
+    "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+  pending:
+    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  initiated:
+    "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  failed: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
+  abandoned:
+    "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
+  refunded:
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
+};
+
+export function ContributionStatusBadge({ status }: { status: string }) {
+  const style =
+    CONTRIBUTION_STATUS_STYLES[status.toLowerCase()] ??
+    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+  return (
+    <span
+      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${style}`}
+    >
+      {status}
+    </span>
+  );
+}
+
 export const inputClassName =
   "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-zinc-50";
 

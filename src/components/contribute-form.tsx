@@ -1,0 +1,441 @@
+"use client";
+
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
+import {
+  inputClassName,
+  labelClassName,
+  primaryButtonClassName,
+} from "./ui";
+import { API_URL, parseApiError } from "@/lib/api";
+import {
+  chargedPesewas,
+  formatGhs,
+  parseGhsToPesewas,
+  processingPesewas,
+} from "@/lib/format";
+import type { ApiFieldError, CreateContributionResponse } from "@/lib/types";
+
+const PRESET_PESEWAS = [1_000, 2_000, 5_000, 10_000, 20_000];
+const MIN_PESEWAS = 100; // GH₵1
+const MAX_PESEWAS = 10_000_000; // GH₵100,000
+
+// Server field name -> form field name, for error placement.
+const FIELD_MAP: Record<string, string> = {
+  amountPesewas: "amount",
+  amount: "amount",
+  name: "name",
+  phone: "phone",
+  email: "email",
+  anonymous: "anonymous",
+  message: "message",
+};
+
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/** Loose Ghana number: 0XXXXXXXXX, 233XXXXXXXXX, or +233XXXXXXXXX. */
+function isValidGhanaPhone(phone: string): boolean {
+  const compact = phone.replace(/[\s()-]/g, "");
+  return /^(\+233|233|0)\d{9}$/.test(compact);
+}
+
+/** Normalize to 233XXXXXXXXX, matching what the API stores, so the
+ * same number typed two ways is the same payment intent. */
+function normalizeGhanaPhone(phone: string): string {
+  return `233${phone.replace(/[\s()-]/g, "").slice(-9)}`;
+}
+
+export function ContributeForm({ slug }: { slug: string }) {
+  const [preset, setPreset] = useState<number | null>(5_000);
+  const [customAmount, setCustomAmount] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [anonymous, setAnonymous] = useState(false);
+  const [message, setMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [notOpenYet, setNotOpenYet] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
+
+  // Idempotency-Key lifecycle: one key per payment intent. The key is
+  // minted on the first submit for a given payload and kept across
+  // retries of that exact payload (double-click, network drop, 503), so
+  // the API can return the same reference instead of creating a second
+  // payable one. If any detail changes after a failure, the fingerprint
+  // no longer matches and a fresh key is minted: a changed amount is a
+  // new intent, and reusing the old key could replay the old charge.
+  const attemptRef = useRef<{ key: string; fingerprint: string } | null>(null);
+
+  const amountPesewas =
+    customAmount.trim() !== ""
+      ? parseGhsToPesewas(customAmount)
+      : preset;
+  const amountInRange =
+    amountPesewas !== null &&
+    amountPesewas >= MIN_PESEWAS &&
+    amountPesewas <= MAX_PESEWAS;
+
+  function pickPreset(pesewas: number) {
+    setPreset(pesewas);
+    setCustomAmount("");
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (busy || redirecting) return;
+    setError(null);
+    setNotOpenYet(false);
+
+    const localErrors: ApiFieldError[] = [];
+    if (amountPesewas === null) {
+      localErrors.push({
+        field: "amount",
+        message: "Choose an amount, or enter one with at most 2 decimal places.",
+      });
+    } else if (amountPesewas < MIN_PESEWAS) {
+      localErrors.push({
+        field: "amount",
+        message: `The minimum contribution is ${formatGhs(MIN_PESEWAS)}.`,
+      });
+    } else if (amountPesewas > MAX_PESEWAS) {
+      localErrors.push({
+        field: "amount",
+        message: `The maximum contribution is ${formatGhs(MAX_PESEWAS)}.`,
+      });
+    }
+    if (name.trim() === "") {
+      localErrors.push({ field: "name", message: "Enter your name." });
+    }
+    if (!isValidGhanaPhone(phone)) {
+      localErrors.push({
+        field: "phone",
+        message:
+          "Enter a Ghana phone number, e.g. 024 123 4567 or +233 24 123 4567.",
+      });
+    }
+    if (!isValidEmail(email.trim())) {
+      localErrors.push({
+        field: "email",
+        message: "Enter a valid email address for your receipt.",
+      });
+    }
+    if (localErrors.length > 0) {
+      setFieldErrors(localErrors);
+      return;
+    }
+    setFieldErrors([]);
+
+    const payload = {
+      amountPesewas: amountPesewas as number,
+      name: name.trim(),
+      phone: normalizeGhanaPhone(phone),
+      email: email.trim(),
+      anonymous,
+      ...(message.trim() ? { message: message.trim() } : {}),
+    };
+    const fingerprint = JSON.stringify(payload);
+    if (!attemptRef.current || attemptRef.current.fingerprint !== fingerprint) {
+      attemptRef.current = { key: crypto.randomUUID(), fingerprint };
+    }
+
+    setBusy(true);
+    let handingOff = false;
+    try {
+      const response = await fetch(
+        `${API_URL}/campaigns/${encodeURIComponent(slug)}/contributions`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": attemptRef.current.key,
+          },
+          body: fingerprint,
+        },
+      );
+
+      if (response.status === 201 || response.ok) {
+        const data = (await response
+          .json()
+          .catch(() => null)) as CreateContributionResponse | null;
+        if (data?.authorizationUrl) {
+          // Hand off to Paystack checkout. Keep the button disabled:
+          // busy stays true through the redirect.
+          handingOff = true;
+          setRedirecting(true);
+          window.location.assign(data.authorizationUrl);
+          return;
+        }
+        setError(
+          "Your contribution was started but the payment page could not be opened. Please try again.",
+        );
+        return;
+      }
+
+      const body = await response.json().catch(() => null);
+      const parsed = parseApiError(
+        body,
+        "Your contribution could not be started. Please try again.",
+      );
+      if (
+        parsed.code === "PAYMENT_INIT_FAILED" ||
+        parsed.code === "IDEMPOTENCY_KEY_CONFLICT"
+      ) {
+        // Terminal for this key: the attempt it names failed to
+        // start, or the key is bound to different details. Keeping
+        // it would replay the same error forever, so the next
+        // submit mints a fresh key even if nothing was edited.
+        attemptRef.current = null;
+      }
+      if (response.status === 503 && parsed.code === "payments_not_configured") {
+        setNotOpenYet(true);
+        return;
+      }
+      const mapped = parsed.fieldErrors.map((e) => ({
+        field: FIELD_MAP[e.field] ?? e.field,
+        message: e.message,
+      }));
+      setFieldErrors(mapped);
+      if (mapped.length === 0) setError(parsed.message);
+    } catch {
+      // Network failure: the request may or may not have landed. The
+      // kept Idempotency-Key makes a retry of the same details safe.
+      setError(
+        "We could not reach the payment service. Check your connection and try again; retrying with the same details will not charge you twice.",
+      );
+    } finally {
+      // On hand-off the button stays disabled until the browser leaves.
+      if (!handingOff) setBusy(false);
+    }
+  }
+
+  function fieldErrorList(field: string) {
+    const errors = fieldErrors.filter((e) => e.field === field);
+    if (errors.length === 0) return null;
+    return (
+      <ul className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+        {errors.map((e, i) => (
+          <li key={i}>{e.message}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  const otherErrors = fieldErrors.filter(
+    (e) => !Object.values(FIELD_MAP).includes(e.field),
+  );
+
+  return (
+    <form onSubmit={submit} className="mt-6" noValidate>
+      <fieldset>
+        <legend className={labelClassName}>Choose an amount</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {PRESET_PESEWAS.map((pesewas) => {
+            const selected = customAmount.trim() === "" && preset === pesewas;
+            return (
+              <button
+                key={pesewas}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => pickPreset(pesewas)}
+                className={`rounded-lg border px-4 py-2.5 text-base font-medium ${
+                  selected
+                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-900"
+                    : "border-zinc-300 text-zinc-900 dark:border-zinc-700 dark:text-zinc-50"
+                }`}
+              >
+                {formatGhs(pesewas).replace(/\.00$/, "")}
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-3">
+          <label htmlFor="custom-amount" className={labelClassName}>
+            Or enter your own amount (GH₵)
+          </label>
+          <input
+            id="custom-amount"
+            type="text"
+            inputMode="decimal"
+            placeholder="e.g. 37.50"
+            value={customAmount}
+            onChange={(e) => setCustomAmount(e.target.value)}
+            className={`${inputClassName} mt-1.5`}
+          />
+        </div>
+        {fieldErrorList("amount")}
+      </fieldset>
+
+      {amountInRange && amountPesewas !== null ? (
+        <dl className="mt-5 rounded-lg bg-zinc-50 px-4 py-3 text-sm dark:bg-zinc-900">
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-zinc-600 dark:text-zinc-400">
+              Your contribution
+            </dt>
+            <dd className="font-medium">{formatGhs(amountPesewas)}</dd>
+          </div>
+          <div className="mt-1.5 flex items-baseline justify-between gap-4">
+            <dt className="text-zinc-600 dark:text-zinc-400">
+              Processing (1.95%)
+            </dt>
+            <dd className="font-medium">
+              {formatGhs(processingPesewas(amountPesewas))}
+            </dd>
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-zinc-200 pt-2 dark:border-zinc-800">
+            <dt className="font-medium">Total to pay</dt>
+            <dd className="text-base font-semibold">
+              {formatGhs(chargedPesewas(amountPesewas))}
+            </dd>
+          </div>
+          <p className="mt-2 leading-6 text-zinc-500 dark:text-zinc-400">
+            The full {formatGhs(amountPesewas)} goes to this cause.
+            Processing is added on top so fees do not reduce your
+            contribution.
+          </p>
+        </dl>
+      ) : null}
+
+      <div className="mt-5 flex flex-col gap-5">
+        <div>
+          <label htmlFor="contributor-name" className={labelClassName}>
+            Your name
+          </label>
+          <input
+            id="contributor-name"
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={100}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={`${inputClassName} mt-1.5`}
+          />
+          {fieldErrorList("name")}
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contributor-phone" className={labelClassName}>
+              Phone number
+            </label>
+            <input
+              id="contributor-phone"
+              type="tel"
+              autoComplete="tel"
+              required
+              placeholder="024 123 4567"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={`${inputClassName} mt-1.5`}
+            />
+            {fieldErrorList("phone")}
+          </div>
+          <div>
+            <label htmlFor="contributor-email" className={labelClassName}>
+              Email
+            </label>
+            <input
+              id="contributor-email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={`${inputClassName} mt-1.5`}
+            />
+            <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+              Your payment receipt goes here.
+            </p>
+            {fieldErrorList("email")}
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="contributor-message"
+            className={labelClassName}
+          >
+            Message{" "}
+            <span className="font-normal text-zinc-500">(optional)</span>
+          </label>
+          <textarea
+            id="contributor-message"
+            rows={2}
+            maxLength={500}
+            placeholder="A few words of encouragement"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className={`${inputClassName} mt-1.5`}
+          />
+          {fieldErrorList("message")}
+        </div>
+
+        <div>
+          <label className="flex items-start gap-3">
+            <input
+              type="checkbox"
+              checked={anonymous}
+              onChange={(e) => setAnonymous(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0 accent-zinc-900 dark:accent-zinc-50"
+            />
+            <span className="text-sm leading-6">
+              <span className="font-medium">Contribute anonymously</span>
+              <span className="block text-zinc-500 dark:text-zinc-400">
+                Your name will not be shown on this page. Star
+                Legends admins can still see them for records.
+              </span>
+            </span>
+          </label>
+          {fieldErrorList("anonymous")}
+        </div>
+      </div>
+
+      {notOpenYet ? (
+        <div
+          role="alert"
+          className="mt-5 rounded-lg bg-amber-50 px-3 py-2.5 text-sm leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+        >
+          Contributions are not open yet. Payments are still being set up
+          for this page, so no money has been taken. Please check back
+          soon.
+        </div>
+      ) : null}
+
+      {error || otherErrors.length > 0 ? (
+        <div
+          role="alert"
+          className="mt-5 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800 dark:bg-red-950 dark:text-red-300"
+        >
+          {error ? <p>{error}</p> : null}
+          {otherErrors.map((e, i) => (
+            <p key={i}>
+              {e.field}: {e.message}
+            </p>
+          ))}
+        </div>
+      ) : null}
+
+      <button
+        type="submit"
+        disabled={busy}
+        className={`${primaryButtonClassName} mt-6 w-full sm:w-auto`}
+      >
+        {redirecting
+          ? "Taking you to payment…"
+          : busy
+            ? "Starting payment…"
+            : amountInRange && amountPesewas !== null
+              ? `Contribute ${formatGhs(amountPesewas)}`
+              : "Contribute"}
+      </button>
+      <p className="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+        You will pay securely by mobile money or card on the next step.
+      </p>
+    </form>
+  );
+}
