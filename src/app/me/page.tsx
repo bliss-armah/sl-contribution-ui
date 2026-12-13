@@ -22,9 +22,9 @@ const PAGE_LIMIT = 20;
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-line bg-paper p-5 shadow-card sm:p-6">
-      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">
+    <div className="rounded-[2rem] bg-paper p-5 shadow-card sm:p-6">
+      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">
         {value}
       </dd>
     </div>
@@ -59,7 +59,7 @@ async function MySpace({
 
   return (
     <>
-      <div className="star-pattern flex flex-wrap items-center gap-5 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
+      <div className="flex flex-wrap items-center gap-5 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
         <Avatar
           displayName={user.displayName}
           avatarUrl={user.avatarUrl}
@@ -67,7 +67,7 @@ async function MySpace({
         />
         <div className="min-w-0">
           <Eyebrow tone="dark">My space</Eyebrow>
-          <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="mt-2 truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
             {user.displayName}
           </h1>
           <p className="mt-2 text-sm font-medium text-cream-fixed/75">
@@ -76,13 +76,13 @@ async function MySpace({
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
             <Link
               href="/me/profile"
-              className="inline-flex min-h-11 items-center rounded-full bg-gold-bright px-4 py-2 text-sm font-bold text-ink no-underline"
+              className="inline-flex min-h-11 items-center rounded-full bg-gold-bright px-5 py-2 text-sm font-semibold text-ink-fixed no-underline"
             >
               Edit profile
             </Link>
             <Link
               href={`/u/${encodeURIComponent(user.username)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-cream-fixed/40 px-4 py-2 text-sm font-bold text-cream-fixed no-underline"
+              className="inline-flex min-h-11 items-center rounded-full border border-cream-fixed/40 px-4 py-2 text-sm font-semibold text-cream-fixed no-underline"
             >
               View public profile
             </Link>
@@ -118,7 +118,7 @@ async function MySpace({
                 }
               />
             </dl>
-            <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.18em] text-gold-deep">
+            <h3 className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
               Badges
             </h3>
             {earnedBadges.length > 0 ? (
@@ -126,7 +126,7 @@ async function MySpace({
                 {earnedBadges.map((badge) => (
                   <li
                     key={badge.id}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-bold text-gold-deep"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-semibold text-gold-deep"
                   >
                     <StarMark className="h-3.5 w-3.5 text-gold" />
                     {badge.label}
@@ -185,7 +185,7 @@ async function MySpace({
               {contributionsPage.contributions.map((contribution) => (
                 <li
                   key={contribution.id ?? contribution.reference}
-                  className="rounded-2xl border border-line bg-paper px-5 py-4 shadow-card"
+                  className="rounded-2xl bg-paper px-5 py-4 shadow-card"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     {contribution.campaignSlug ? (
@@ -227,7 +227,7 @@ async function MySpace({
 
       <section
         aria-labelledby="claim"
-        className="mt-14 rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8"
+        className="mt-14 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
       >
         <h2 id="claim" className="text-3xl font-semibold tracking-tight">
           Claim a guest contribution

@@ -119,7 +119,7 @@ export function ReconciliationView({
             </div>
           ) : null}
 
-          <div className="mt-6 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
+          <div className="mt-6 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
             <table className="w-full min-w-[28rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-sand text-muted">
@@ -175,7 +175,7 @@ export function ReconciliationView({
               No mismatches. Local records and Paystack agree.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
+            <div className="mt-4 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
               <table className="w-full min-w-[44rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line bg-sand text-muted">

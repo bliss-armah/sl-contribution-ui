@@ -69,7 +69,7 @@ export default async function PublicProfilePage({
         </Link>
       </p>
 
-      <div className="star-pattern mt-8 flex flex-wrap items-center gap-5 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
+      <div className="mt-8 flex flex-wrap items-center gap-5 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
         <Avatar
           displayName={profile.displayName}
           avatarUrl={profile.avatarUrl}
@@ -77,7 +77,7 @@ export default async function PublicProfilePage({
         />
         <div className="min-w-0">
           <Eyebrow tone="dark">Contributor</Eyebrow>
-          <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="mt-2 truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
             {profile.displayName}
           </h1>
           <p className="mt-2 text-sm font-medium text-cream-fixed/75">
@@ -94,8 +94,8 @@ export default async function PublicProfilePage({
           Total given
         </h2>
         {profile.totalGivenPesewas !== null ? (
-          <p className="rounded-3xl border border-line bg-paper px-6 py-6 text-base text-ink-soft shadow-card">
-            <span className="text-4xl font-extrabold tracking-[-0.035em] text-ink">
+          <p className="rounded-[2rem] bg-paper px-6 py-6 text-base text-ink-soft shadow-card">
+            <span className="text-4xl font-semibold tracking-[-0.02em] text-ink">
               {formatGhs(profile.totalGivenPesewas)}
             </span>{" "}
             given across Star Legends causes
@@ -110,7 +110,7 @@ export default async function PublicProfilePage({
       <section aria-labelledby="profile-badges" className="mt-10">
         <h2
           id="profile-badges"
-          className="text-xs font-bold uppercase tracking-[0.18em] text-gold-deep"
+          className="text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-deep"
         >
           Badges
         </h2>
@@ -119,7 +119,7 @@ export default async function PublicProfilePage({
             {earnedBadges.map((badge) => (
               <li
                 key={badge.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-bold text-gold-deep"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold-line bg-gold-bg px-3.5 py-1.5 text-sm font-semibold text-gold-deep"
               >
                 <StarMark className="h-3.5 w-3.5 text-gold" />
                 {badge.label}

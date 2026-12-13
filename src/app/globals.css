@@ -2,82 +2,76 @@
 
 /*
  * Star Legends design system.
- * House style adapted from the SprinTelex website: Inter tight/extrabold
- * display, dark-first stage with an equally art-directed light scheme
- * via prefers-color-scheme, film grain, layered mesh, slow float,
- * marquee ticker, kente accent rule. Star Legends keeps its own
- * identity: gold diagonal instead of Sprin blue, star motif,
- * cream/ink light, deep ink-navy dark.
+ * Adapted from the NEW sprintelex.com redesign (components/redesign,
+ * the mobbin system): clean white / #070B12 dark, Inter semibold
+ * headlines, grey #F4F4F4 cards, pill buttons, glass header, blur
+ * reveals. No mesh, no grain, no gradients. Star Legends keeps its
+ * identity: solid gold primary (ink text on gold), star motif,
+ * gold progress.
  *
  * Token names are semantic slots: cream = page bg, paper = card,
- * sand = soft bg, ink = primary text. The *-fixed tokens never flip;
- * they are for always-dark surfaces (hero, footer, covers, banners).
- * Contrast, light (on #FAF6EF): ink 13.9:1, ink-soft 7.6:1,
- * muted 5.4:1, gold-deep 6.2:1, green 7.1:1, red 7.4:1.
- * Contrast, dark (on #0A1120): ink 15.8:1, ink-soft 10.4:1,
- * muted 6.9:1, gold-deep 10.1:1, green 8.6:1, red 8.2:1.
- * Gold (#C99700) is decorative/large only; gold-deep carries text.
+ * sand = soft bg / chip, ink = primary text, ink-soft = secondary,
+ * muted = secondary, faint = tertiary. The *-fixed tokens never
+ * flip; they are for always-dark surfaces (covers, banners, podium).
+ * Contrast, light (on #FFFFFF): ink 18.4:1, ink-soft/muted 5.0:1,
+ * gold-deep 6.5:1, green 7.9:1, red 8.0:1, ink-on-gold 9.3:1.
+ * Contrast, dark (on #070B12): ink 17.3:1, ink-soft 10.2:1,
+ * faint 5.2:1, gold-deep 11.4:1, green 9.4:1, red 8.9:1.
+ * Faint (#878787 light) is tertiary/placeholder only.
  */
 
-/* DARK-FIRST: deep ink-navy stage. */
 :root {
-  --bg: #0a1120;
-  --card: #121e33;
-  --bg-soft: #18263f;
-  --ink: #faf6ef;
-  --ink-soft: #c3cbdb;
-  --muted: #9aa3b5;
-  --faint: #7c8698;
-  --line: rgba(250, 246, 239, 0.1);
-  --line-strong: rgba(250, 246, 239, 0.24);
-  --glass: rgba(10, 17, 32, 0.72);
-  --gold-deep: #e9c766;
-  --gold-bg: rgba(227, 181, 5, 0.14);
-  --gold-line: rgba(227, 181, 5, 0.38);
-  --green: #5fd39a;
-  --green-bg: rgba(28, 91, 62, 0.38);
-  --red: #ff9d8a;
-  --red-bg: rgba(156, 43, 27, 0.32);
-  --mesh-a: rgba(227, 181, 5, 0.2);
-  --mesh-b: rgba(28, 91, 62, 0.28);
-  --mesh-c: rgba(201, 151, 0, 0.12);
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 14px 34px -14px rgb(0 0 0 / 0.55);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 22px 44px -16px rgb(0 0 0 / 0.65);
+  --bg: #ffffff;
+  --card: #f4f4f4;
+  --bg-soft: #ededed;
+  --ink: #141414;
+  --ink-soft: #707070;
+  --muted: #707070;
+  --faint: #878787;
+  --line: rgba(0, 0, 0, 0.07);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --glass: rgba(255, 255, 255, 0.9);
+  --gold-deep: #7a5800;
+  --gold-bg: #faf3dc;
+  --gold-line: #ecd9a0;
+  --green: #1c5b3e;
+  --green-bg: #e4f0e7;
+  --red: #9c2b1b;
+  --red-bg: #fbe9e2;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-lift: 0 8px 28px rgba(0, 0, 0, 0.09);
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #faf6ef;
-    --card: #fffdf7;
-    --bg-soft: #f4ecda;
-    --ink: #14213d;
-    --ink-soft: #41506e;
-    --muted: #6e6450;
-    --faint: #97896c;
-    --line: #e6d9be;
-    --line-strong: #d3be93;
-    --glass: rgba(250, 246, 239, 0.78);
-    --gold-deep: #7a5800;
-    --gold-bg: #faefcb;
-    --gold-line: #ead9a8;
-    --green: #1c5b3e;
-    --green-bg: #e2efe4;
-    --red: #9c2b1b;
-    --red-bg: #fbe9e2;
-    --mesh-a: rgba(227, 181, 5, 0.16);
-    --mesh-b: rgba(28, 91, 62, 0.12);
-    --mesh-c: rgba(201, 151, 0, 0.1);
-    --shadow-card: 0 1px 2px rgb(20 33 61 / 0.05), 0 10px 30px -12px rgb(20 33 61 / 0.14);
-    --shadow-lift: 0 2px 4px rgb(20 33 61 / 0.06), 0 18px 40px -14px rgb(20 33 61 / 0.22);
+    --bg: #070b12;
+    --card: #101827;
+    --bg-soft: #1e293b;
+    --ink: #f2f6fa;
+    --ink-soft: #a9b9c9;
+    --muted: #a9b9c9;
+    --faint: #75879a;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --glass: rgba(7, 11, 18, 0.9);
+    --gold-deep: #e9c766;
+    --gold-bg: rgba(227, 181, 5, 0.14);
+    --gold-line: rgba(227, 181, 5, 0.38);
+    --green: #5fd39a;
+    --green-bg: rgba(28, 91, 62, 0.38);
+    --red: #ff9d8a;
+    --red-bg: rgba(156, 43, 27, 0.32);
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 8px 28px rgba(0, 0, 0, 0.5);
   }
 }
 
 @theme {
   --color-gold: #c99700;
   --color-gold-bright: #e3b505;
-  --color-ink-fixed: #14213d;
-  --color-ink-deep-fixed: #0c162e;
-  --color-cream-fixed: #faf6ef;
+  --color-ink-fixed: #141414;
+  --color-ink-deep-fixed: #070b12;
+  --color-cream-fixed: #ffffff;
 }
 
 @theme inline {
@@ -114,16 +108,18 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* House display style: Inter extrabold, tight, huge. */
+  /* Mobbin display style: Inter semibold, 1.05, -0.02em. */
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.05;
     text-wrap: balance;
   }
@@ -139,7 +135,7 @@
     border-radius: 4px;
   }
 
-  /* Admin/data tables: warm header row, ruled body, no zebra noise. */
+  /* Admin/data tables: soft header row, ruled body, no zebra noise. */
   table thead th {
     background: var(--bg-soft);
     color: var(--ink-soft);
@@ -155,89 +151,12 @@
   }
 
   table tbody tr:hover {
-    background: var(--gold-bg);
+    background: var(--card);
   }
 }
 
 @layer utilities {
-  /* The gold diagonal, our answer to the Sprin diagonal. */
-  .grad-bg {
-    background-image: linear-gradient(
-      135deg,
-      #b8860b 0%,
-      #e3b505 45%,
-      #e3b505 60%,
-      #f6d365 100%
-    );
-  }
-  .grad-text {
-    background-image: linear-gradient(135deg, #c99700 0%, #e3b505 45%, #f6d365 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Film grain (SVG turbulence): kills the flat-vector feel; on light
-     it reads as paper texture. */
-  .grain {
-    position: relative;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Layered radial mesh for hero bands. */
-  .mesh {
-    background-image:
-      radial-gradient(900px 480px at 50% -10%, var(--mesh-a), transparent 62%),
-      radial-gradient(720px 420px at 88% 8%, var(--mesh-b), transparent 60%),
-      radial-gradient(640px 520px at 50% 95%, var(--mesh-c), transparent 65%);
-  }
-
-  /* Slow ambient drift for hero blobs. */
-  @keyframes float-a {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(24px, -18px); }
-  }
-  @keyframes float-b {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(-30px, 22px); }
-  }
-  @keyframes float-c {
-    0%, 100% { transform: translate(0, 0) rotate(-2deg); }
-    50% { transform: translate(0, -12px) rotate(1.5deg); }
-  }
-  .float-a { animation: float-a 13s ease-in-out infinite; }
-  .float-b { animation: float-b 17s ease-in-out infinite; }
-  .float-c { animation: float-c 7s ease-in-out infinite; }
-
-  /* Trust ticker under the hero. */
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  .marquee-track {
-    animation: marquee 30s linear infinite;
-  }
-
-  /* Kente-inspired accent rule (gold, green, red, blue): a quiet
-     signature, not a costume. */
-  .kente-rule {
-    background-image: linear-gradient(
-      90deg,
-      #e3b505 0 25%,
-      #1c7d46 25% 50%,
-      #c1272d 50% 75%,
-      #14213d 75% 100%
-    );
-  }
-
-  /* Subtle scattered stars for hero bands, covers and empty states. */
+  /* Subtle scattered stars, campaign covers only. */
   .star-pattern {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23E3B505'%3E%3Cpath d='M18 10l2.2 5.4L26 17l-4.4 3.7 1.4 5.7L18 23l-5 3.4 1.4-5.7L10 17l5.8-1.6z' opacity='.55'/%3E%3Cpath d='M84 44l1.7 4.1 4.4 1.2-3.4 2.8 1.1 4.4L84 54l-3.8 2.5 1.1-4.4-3.4-2.8 4.4-1.2z' opacity='.4'/%3E%3Cpath d='M46 88l1.4 3.4 3.6 1-2.8 2.3.9 3.6L46 96.2l-3.1 2.1.9-3.6-2.8-2.3 3.6-1z' opacity='.35'/%3E%3Ccircle cx='104' cy='96' r='1.6' opacity='.45'/%3E%3Ccircle cx='60' cy='26' r='1.3' opacity='.4'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 150px 150px;
@@ -257,13 +176,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .float-a,
-  .float-b,
-  .float-c,
-  .marquee-track {
-    animation: none;
   }
 
   *,

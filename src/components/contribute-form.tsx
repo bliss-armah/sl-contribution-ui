@@ -330,7 +330,7 @@ export function ContributeForm({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => pickPreset(pesewas)}
-                className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-bold transition sm:flex-none ${
+                className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-semibold transition sm:flex-none ${
                   selected
                     ? "border-ink-fixed bg-ink-fixed text-gold-bright shadow-card"
                     : "border-line-strong bg-paper text-ink hover:border-gold hover:bg-gold-bg"
@@ -376,7 +376,7 @@ export function ContributeForm({
           </div>
           <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-gold-line pt-2.5">
             <dt className="font-medium">Total to pay</dt>
-            <dd className="text-xl font-extrabold tracking-[-0.02em]">
+            <dd className="text-xl font-semibold tracking-[-0.02em]">
               {formatGhs(chargedPesewas(amountPesewas))}
             </dd>
           </div>

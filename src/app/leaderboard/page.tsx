@@ -39,9 +39,9 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
       {places.map(({ entry, label, height, ring }) => (
         <li
           key={`${entry.rank}-${entry.username ?? entry.displayName}`}
-          className={`${height} rounded-3xl border px-5 py-7 text-center shadow-card ${
+          className={`${height} rounded-[2rem] border px-5 py-7 text-center shadow-card ${
             entry.rank === 1
-              ? "star-pattern border-ink-fixed bg-ink-fixed text-cream-fixed"
+              ? "border-ink-fixed bg-ink-fixed text-cream-fixed"
               : "border-line bg-paper text-ink"
           }`}
         >
@@ -61,7 +61,7 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
             ) : null}
           </span>
           <p
-            className={`mt-4 text-xs font-bold uppercase tracking-[0.18em] ${
+            className={`mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] ${
               entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
             }`}
           >
@@ -70,17 +70,17 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           {entry.username ? (
             <Link
               href={`/u/${encodeURIComponent(entry.username)}`}
-              className="mt-1.5 block truncate text-2xl font-extrabold tracking-[-0.03em] hover:underline"
+              className="mt-1.5 block truncate text-2xl font-semibold tracking-[-0.02em] hover:underline"
             >
               {entry.displayName}
             </Link>
           ) : (
-            <p className="mt-1.5 truncate text-2xl font-extrabold tracking-[-0.03em]">
+            <p className="mt-1.5 truncate text-2xl font-semibold tracking-[-0.02em]">
               {entry.displayName}
             </p>
           )}
           <p
-            className={`mt-1 text-xl font-extrabold tracking-[-0.02em] ${
+            className={`mt-1 text-xl font-semibold tracking-[-0.02em] ${
               entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
             }`}
           >
@@ -112,7 +112,7 @@ async function Board({
   return (
     <>
       <div
-        className="mt-8 inline-flex flex-wrap gap-1 self-start rounded-full border border-line bg-paper p-1.5 shadow-card"
+        className="mt-8 inline-flex flex-wrap gap-1 self-start rounded-full bg-paper p-1.5 shadow-card"
         role="tablist"
         aria-label="Leaderboard period"
       >
@@ -125,7 +125,7 @@ async function Board({
               role="tab"
               aria-selected={active}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-bold transition ${
+              className={`inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                 active
                   ? "bg-ink text-cream"
                   : "text-ink-soft hover:bg-sand hover:text-ink"
@@ -190,7 +190,7 @@ export default function LeaderboardPage({
   return (
     <SiteShell>
       <Eyebrow>Star Legends</Eyebrow>
-      <h1 className="mt-3 text-5xl sm:text-6xl">
+      <h1 className="mt-3 text-[40px] md:text-[64px]">
         Leaderboard
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-ink-soft">

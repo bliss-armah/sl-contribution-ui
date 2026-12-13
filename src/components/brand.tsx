@@ -25,21 +25,21 @@ export function Logo({
   return (
     <span className="inline-flex items-center gap-2.5">
       <span
-        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[30%] ${
           tone === "ink" ? "bg-ink-fixed text-gold-bright" : "bg-gold-bright text-ink-fixed"
         }`}
       >
-        <StarMark className="h-5 w-5" />
+        <StarMark className="h-[18px] w-[18px]" />
       </span>
       {compact ? null : (
         <span
-          className={`text-lg font-extrabold leading-none tracking-[-0.03em] sm:text-xl ${
+          className={`text-[17px] font-semibold leading-none tracking-[-0.01em] ${
             tone === "ink" ? "text-ink" : "text-cream-fixed"
           }`}
         >
           Star Legends
           <span
-            className={`mt-1 hidden font-sans text-[0.65rem] font-semibold uppercase tracking-[0.18em] min-[420px]:block ${
+            className={`mt-1 hidden font-sans text-[0.6rem] font-semibold uppercase tracking-[0.14em] min-[420px]:block ${
               tone === "ink" ? "text-gold-deep" : "text-gold-bright"
             }`}
           >
@@ -58,12 +58,10 @@ export function Logo({
  */
 export function CampaignCover({
   photoUrl,
-  category,
   className = "aspect-[16/9]",
   starClassName = "h-16 w-16",
 }: {
   photoUrl: string | null;
-  category?: string | null;
   className?: string;
   starClassName?: string;
 }) {
@@ -85,16 +83,11 @@ export function CampaignCover({
       className={`${className} star-pattern relative flex w-full items-center justify-center overflow-hidden bg-ink-fixed`}
     >
       <StarMark className={`${starClassName} text-gold-bright`} />
-      {category ? (
-        <span className="absolute bottom-4 left-5 text-lg font-semibold italic tracking-tight text-cream-fixed/90">
-          {category}
-        </span>
-      ) : null}
     </div>
   );
 }
 
-/** Designed empty state: star pattern panel, serif line, optional action. */
+/** Designed empty state: grey panel, gold star, optional action. */
 export function EmptyState({
   title,
   children,
@@ -105,11 +98,11 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="star-pattern rounded-3xl border border-line bg-paper px-6 py-12 text-center shadow-card">
+    <div className="rounded-[2rem] bg-paper px-6 py-12 text-center shadow-card">
       <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-bg text-gold-deep">
         <StarMark className="h-7 w-7" />
       </span>
-      <p className="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-ink">
+      <p className="mt-5 text-[24px] font-semibold tracking-[-0.02em] text-ink">
         {title}
       </p>
       {children ? (
@@ -132,7 +125,7 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
+      className={`flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] ${
         tone === "dark" ? "text-gold-bright" : "text-gold-deep"
       }`}
     >

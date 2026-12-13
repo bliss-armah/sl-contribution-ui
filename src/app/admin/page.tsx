@@ -20,7 +20,7 @@ async function Dashboard() {
     return (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-4xl font-semibold tracking-tight">Contributions</h1>
+          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
           <LogoutButton />
         </div>
         <p className="mt-8 text-base leading-7 text-ink-soft">
@@ -39,7 +39,7 @@ async function Dashboard() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">Contributions</h1>
+          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
           <p className="mt-1 text-sm text-muted">
             Logged in as {session.admin.displayName} ({session.admin.email})
           </p>
@@ -102,7 +102,7 @@ async function Dashboard() {
       ) : (
         <ul className="mt-6 flex flex-col gap-4">
           {campaigns.map((campaign) => (
-            <li key={campaign.id} className="rounded-3xl border border-line bg-paper px-6 py-5 shadow-card">
+            <li key={campaign.id} className="rounded-[2rem] bg-paper px-6 py-5 shadow-card">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-base font-semibold">
                   <Link
@@ -171,12 +171,12 @@ function StatCard({
 }) {
   const inner = (
     <>
-      <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">{value}</dd>
+      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
+      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{value}</dd>
     </>
   );
   const className =
-    "block rounded-3xl border border-line bg-paper p-6 shadow-card";
+    "block rounded-[2rem] bg-paper p-6 shadow-card";
   return href ? (
     <Link href={href} className={`${className} hover:border-gold`}>
       {inner}

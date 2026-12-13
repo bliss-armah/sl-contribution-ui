@@ -112,21 +112,21 @@ export default async function CampaignPage({
       <div className="mt-6 flex flex-col items-stretch lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-10">
         {/* Editorial column */}
         <div className="contents lg:block lg:min-w-0">
-          <div className="relative order-1 overflow-hidden rounded-3xl border border-line shadow-card">
+          <div className="relative order-1 overflow-hidden rounded-[2rem] border border-line shadow-card">
             <CampaignCover
               photoUrl={campaign.photoUrl}
-              category={campaign.category}
+             
               className="aspect-[16/9]"
               starClassName="h-24 w-24"
             />
             {campaign.category ? (
-              <span className="absolute left-5 top-5 rounded-full bg-cream-fixed/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink-fixed">
+              <span className="absolute left-5 top-5 rounded-full bg-cream-fixed/95 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-fixed">
                 {campaign.category}
               </span>
             ) : null}
           </div>
 
-          <h1 className="order-2 mt-8 text-4xl leading-[1.02] sm:text-5xl">
+          <h1 className="order-2 mt-8 text-[40px] leading-[1.05] md:text-[56px]">
             {campaign.title}
           </h1>
 
@@ -169,13 +169,13 @@ export default async function CampaignPage({
                 {campaign.recentContributors.map((contributor, i) => (
                   <li
                     key={`${contributor.createdAt}-${i}`}
-                    className="rounded-2xl border border-line bg-paper px-5 py-4 shadow-card"
+                    className="rounded-2xl bg-paper px-5 py-4 shadow-card"
                   >
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="font-semibold text-ink">
                         {contributor.name}
                       </p>
-                      <p className="shrink-0 text-lg font-extrabold tracking-[-0.02em] text-gold-deep">
+                      <p className="shrink-0 text-lg font-semibold tracking-[-0.02em] text-gold-deep">
                         {formatGhs(contributor.amountPesewas)}
                       </p>
                     </div>
@@ -214,7 +214,7 @@ export default async function CampaignPage({
 
           <section
             aria-labelledby="share"
-            className="star-pattern order-7 mt-12 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed sm:px-8"
+            className="order-7 mt-12 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed sm:px-8"
           >
             <h2 id="share" className="text-3xl font-semibold tracking-tight">
               Share this contribution
@@ -232,7 +232,7 @@ export default async function CampaignPage({
         {/* Sticky contribute card */}
         <aside className={`${cardClassName} order-3 mt-8 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}>
           <p className="text-base text-muted">
-            <span className="text-4xl font-extrabold tracking-[-0.035em] text-ink">
+            <span className="text-4xl font-semibold tracking-[-0.02em] text-ink">
               {formatGhs(campaign.raisedAmountPesewas)}
             </span>
             <span className="mt-1 block">
@@ -251,7 +251,7 @@ export default async function CampaignPage({
                 <Users aria-hidden="true" className="h-4 w-4 text-gold-deep" />
                 Givers
               </dt>
-              <dd className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-ink">
+              <dd className="mt-1 text-xl font-semibold tracking-[-0.02em] text-ink">
                 {campaign.contributorCount}
               </dd>
             </div>
@@ -263,7 +263,7 @@ export default async function CampaignPage({
                 />
                 Time left
               </dt>
-              <dd className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-ink">
+              <dd className="mt-1 text-xl font-semibold tracking-[-0.02em] text-ink">
                 {daysLeftLabel(campaign.deadline)}
               </dd>
             </div>

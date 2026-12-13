@@ -1,9 +1,15 @@
 "use client";
 
+/**
+ * Mobile menu, adapted from the sprintelex.com redesign: grey round
+ * button opening a full-screen sheet with large semibold links and
+ * a gold pill at the bottom. Auth links stay reachable here.
+ */
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { Logo } from "./brand";
 import { EASE } from "./motion";
 
 const LINKS = [
@@ -11,12 +17,17 @@ const LINKS = [
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/me", label: "My space" },
   { href: "/login", label: "Log in" },
-  { href: "/register", label: "Register" },
 ] as const;
 
-/** Mobile menu: hamburger toggling a full-width nav panel under the header. */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <div className="md:hidden">
@@ -26,7 +37,7 @@ export function MobileNav() {
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink"
       >
         {open ? (
           <X aria-hidden="true" className="h-5 w-5" />
@@ -36,29 +47,53 @@ export function MobileNav() {
       </button>
       <AnimatePresence>
         {open ? (
-          <motion.nav
+          <motion.div
             id="mobile-nav"
-            aria-label="Mobile"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: EASE }}
-            className="absolute inset-x-0 top-full border-b border-line bg-glass px-5 py-3 shadow-card backdrop-blur-xl"
+            className="fixed inset-0 z-[60] flex flex-col bg-cream"
           >
-          <ul className="flex flex-col">
-            {LINKS.map((link) => (
-              <li key={link.href}>
+            <div className="flex h-[68px] shrink-0 items-center justify-between px-5">
+              <Link
+                href="/"
+                aria-label="Star Legends home"
+                onClick={() => setOpen(false)}
+              >
+                <Logo />
+              </Link>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setOpen(false)}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+            <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pt-4">
+              {LINKS.map((link) => (
                 <Link
+                  key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-xl px-3 text-lg font-bold tracking-tight text-ink hover:bg-sand"
+                  className="block rounded-2xl px-4 py-4 text-[20px] font-semibold tracking-[-0.01em] text-ink hover:bg-paper"
                 >
                   {link.label}
                 </Link>
-              </li>
-            ))}
-            </ul>
-          </motion.nav>
+              ))}
+            </nav>
+            <div className="mt-auto px-5 pb-10">
+              <Link
+                href="/register"
+                onClick={() => setOpen(false)}
+                className="flex h-14 items-center justify-center rounded-full bg-gold-bright text-[16px] font-semibold text-ink-fixed transition-colors hover:bg-[#d9a404]"
+              >
+                Create your account
+              </Link>
+            </div>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </div>

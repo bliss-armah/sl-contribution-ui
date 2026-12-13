@@ -38,7 +38,7 @@ async function Refunds({
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">Refunds</h1>
+          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Refunds</h1>
           <p className="mt-1 text-sm text-muted">
             Refund requests need a second admin account to approve: the
             admin who requests a refund cannot approve it. Approval
@@ -159,14 +159,14 @@ function RefundCard({
   const pending = refund.status === "pending";
   return (
     <li
-      className={`rounded-3xl border p-6 shadow-card ${
+      className={`rounded-[2rem] border p-6 shadow-card ${
         pending
           ? "border-gold-line bg-gold-bg/70"
           : "border-line bg-paper"
       }`}
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className="text-2xl font-extrabold tracking-[-0.03em]">
+        <span className="text-2xl font-semibold tracking-[-0.02em]">
           {formatGhs(refund.amountPesewas)}
         </span>
         <RefundStatusBadge status={refund.status} />

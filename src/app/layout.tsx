@@ -30,82 +30,65 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
             {children}
           </MotionProvider>
-          <footer className="grain star-pattern mt-auto bg-ink-fixed text-cream-fixed">
-            <div aria-hidden="true" className="kente-rule h-1" />
-            <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+          <footer className="mt-auto border-t border-line">
+            <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
-                <Logo tone="cream" />
-                <p className="mt-4 max-w-sm text-sm leading-6 text-cream-fixed/75">
+                <Logo />
+                <p className="mt-4 max-w-[260px] text-[15px] leading-[1.55] text-ink-soft">
                   Ghana-first community contributions. Give any amount by
                   mobile money or card, and watch a cause reach its goal,
                   cedi by cedi.
                 </p>
               </div>
               <nav aria-label="Explore">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-bright">
-                  Explore
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm font-medium">
+                <p className="text-[15px] font-semibold text-ink">Explore</p>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
                   <li>
-                    <Link href="/" className="inline-block py-1 hover:text-gold-bright">
+                    <Link href="/" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       Active contributions
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/leaderboard"
-                      className="inline-block py-1 hover:text-gold-bright"
-                    >
+                    <Link href="/leaderboard" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       Leaderboard
                     </Link>
                   </li>
                   <li>
-                    <Link href="/me" className="inline-block py-1 hover:text-gold-bright">
+                    <Link href="/me" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       My space
                     </Link>
                   </li>
                 </ul>
               </nav>
               <nav aria-label="Policies">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-bright">
-                  Policies
-                </p>
-                <ul className="mt-4 space-y-2.5 text-sm font-medium">
+                <p className="text-[15px] font-semibold text-ink">Policies</p>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
                   <li>
-                    <Link href="/terms" className="inline-block py-1 hover:text-gold-bright">
+                    <Link href="/terms" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       Terms
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/privacy"
-                      className="inline-block py-1 hover:text-gold-bright"
-                    >
+                    <Link href="/privacy" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       Privacy
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/refund-policy"
-                      className="inline-block py-1 hover:text-gold-bright"
-                    >
+                    <Link href="/refund-policy" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
                       Refund Policy
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/admin"
-                      className="inline-block py-1 text-cream-fixed/60 hover:text-gold-bright"
-                    >
+                    <Link href="/admin" className="inline-block py-1 text-faint transition-colors hover:text-ink">
                       Admin
                     </Link>
                   </li>
                 </ul>
               </nav>
             </div>
-            <div className="border-t border-cream-fixed/15">
-              <p className="mx-auto w-full max-w-6xl px-5 py-5 text-xs text-cream-fixed/60 sm:px-8">
-                Star Legends Contributions. Contributions are
+            <div className="border-t border-line">
+              <p className="mx-auto w-full max-w-6xl px-5 py-6 text-sm text-faint sm:px-8">
+                © 2026 Star Legends Contributions. Contributions are
                 keep-what-you-raise: money raised goes to the cause even if
                 the target is not reached.
               </p>

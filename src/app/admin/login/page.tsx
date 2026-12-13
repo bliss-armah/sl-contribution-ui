@@ -45,11 +45,11 @@ export default function AdminLoginPage() {
 
   return (
     <SiteShell>
-      <div className="star-pattern mx-auto w-full max-w-md rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-9">
+      <div className="mx-auto w-full max-w-md rounded-[2rem] bg-paper p-7 shadow-lift sm:p-9">
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
           <StarMark className="h-6 w-6" />
         </span>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight">Admin login</h1>
+        <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">Admin login</h1>
         <p className="mt-3 text-base leading-7 text-ink-soft">For the Star Legends team only.</p>
         <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
           <div>

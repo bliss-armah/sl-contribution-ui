@@ -22,7 +22,7 @@ async function Audit({
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">Audit log</h1>
+          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Audit log</h1>
           <p className="mt-1 text-sm text-muted">
             Who did what, newest first. Includes contact reveals, refund
             decisions and the contributions switch.
@@ -63,7 +63,7 @@ async function Audit({
         </p>
       ) : (
         <>
-          <div className="mt-8 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
+          <div className="mt-8 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-sand text-muted">

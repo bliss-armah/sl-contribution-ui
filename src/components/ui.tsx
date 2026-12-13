@@ -26,7 +26,7 @@ export function SiteShell({
 }
 
 export const cardClassName =
-  "rounded-3xl border border-line bg-paper shadow-card";
+  "rounded-[2rem] bg-paper shadow-card";
 
 export function ProgressBar({
   raisedPesewas,
@@ -47,10 +47,10 @@ export function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={`${percent}% of target raised`}
-        className="h-2.5 w-full overflow-hidden rounded-full bg-sand"
+        className="h-2.5 w-full overflow-hidden rounded-full bg-cream"
       >
         <div
-          className="progress-fill h-full rounded-full bg-gold"
+          className="progress-fill h-full rounded-full bg-gold-bright"
           style={{
             width: `${barWidth}%`,
             minWidth: barWidth > 0 ? "0.75rem" : undefined,
@@ -101,18 +101,18 @@ export function ContributionStatusBadge({ status }: { status: string }) {
 }
 
 export const inputClassName =
-  "min-h-12 w-full rounded-xl border border-line-strong bg-paper px-4 py-3 text-base text-ink shadow-[inset_0_1px_2px_rgb(20_33_61/0.04)] outline-none transition placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold-bg";
+  "min-h-12 w-full rounded-2xl border border-line-strong bg-cream px-4 py-3 text-base text-ink outline-none transition placeholder:text-faint focus:border-gold focus:ring-4 focus:ring-gold-bg";
 
 export const labelClassName = "block text-sm font-semibold text-ink";
 
 export const primaryButtonClassName =
-  "grad-bg inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold text-ink-fixed shadow-[0_8px_40px_rgba(227,181,5,0.35)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold-bright px-8 text-[15px] font-semibold tracking-[-0.01em] text-ink-fixed transition-colors hover:bg-[#d9a404] disabled:cursor-not-allowed disabled:opacity-50";
 
 export const inkButtonClassName =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-bold text-cream shadow-card transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-8 text-[15px] font-semibold tracking-[-0.01em] text-cream transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const secondaryButtonClassName =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold-bg disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-paper px-8 text-[15px] font-semibold tracking-[-0.01em] text-ink transition-colors hover:bg-sand disabled:cursor-not-allowed disabled:opacity-50";
 
 export function PausedBanner() {
   return (
@@ -122,7 +122,7 @@ export function PausedBanner() {
     >
       <PauseCircle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
       <p>
-        <span className="font-bold">Contributions are temporarily paused.</span>{" "}
+        <span className="font-semibold">Contributions are temporarily paused.</span>{" "}
         New contributions cannot be made right now. Please check back soon.
       </p>
     </div>

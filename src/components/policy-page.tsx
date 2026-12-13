@@ -40,7 +40,7 @@ export function PolicyPage({
             ))}
           </section>
         ))}
-        <section className="mt-14 rounded-3xl border border-line bg-paper p-7 shadow-card">
+        <section className="mt-14 rounded-[2rem] bg-paper p-7 shadow-card">
           <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
           <p className="mt-3 text-base leading-8 text-ink-soft">
             Questions about this page? Contact the Star Legends team and we

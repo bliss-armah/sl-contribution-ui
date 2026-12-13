@@ -28,7 +28,7 @@ export function LeaderboardList({
         >
           <span
             aria-label={`Rank ${entry.rank}`}
-            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold sm:h-9 sm:w-9 sm:text-base ${
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold sm:h-9 sm:w-9 sm:text-base ${
               MEDAL_STYLES[entry.rank] ?? "bg-sand text-muted"
             }`}
           >
@@ -43,12 +43,12 @@ export function LeaderboardList({
             {entry.username ? (
               <Link
                 href={`/u/${encodeURIComponent(entry.username)}`}
-                className="block truncate text-[15px] font-semibold text-ink hover:text-gold-deep hover:underline sm:text-base"
+                className="block text-[15px] leading-snug font-semibold text-ink hover:text-gold-deep hover:underline sm:text-base"
               >
                 {entry.displayName}
               </Link>
             ) : (
-              <p className="truncate text-[15px] font-semibold text-ink sm:text-base">
+              <p className="text-[15px] leading-snug font-semibold text-ink sm:text-base">
                 {entry.displayName}
               </p>
             )}
@@ -59,7 +59,7 @@ export function LeaderboardList({
                 : "contributions"}
             </p>
           </div>
-          <p className="shrink-0 whitespace-nowrap text-[15px] font-extrabold tracking-[-0.02em] text-ink sm:text-lg">
+          <p className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-ink sm:text-lg">
             {formatGhs(entry.totalGivenPesewas)}
           </p>
         </li>

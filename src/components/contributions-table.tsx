@@ -34,7 +34,7 @@ export function ContributionsTable({
   };
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-3xl border border-line bg-paper shadow-card">
+    <div className="mt-4 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
       <table className="w-full min-w-[64rem] text-left text-sm">
         <thead>
           <tr className="border-b border-line bg-sand text-muted">

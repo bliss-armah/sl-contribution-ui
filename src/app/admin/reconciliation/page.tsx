@@ -13,7 +13,7 @@ async function Reconciliation() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight">
+          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">
             Reconciliation
           </h1>
           <p className="mt-1 text-sm text-muted">

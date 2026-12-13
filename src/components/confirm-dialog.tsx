@@ -34,7 +34,7 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-md rounded-3xl border border-line bg-paper p-7 text-ink shadow-lift"
+        className="w-full max-w-md rounded-[2rem] bg-paper p-7 text-ink shadow-lift"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
