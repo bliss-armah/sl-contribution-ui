@@ -36,7 +36,7 @@ async function AuthNav() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-glass backdrop-blur-xl">
       <div className="relative mx-auto flex w-full max-w-6xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-8">
         <Link href="/" aria-label="Star Legends home" className="shrink-0 rounded-full">
           <Logo />

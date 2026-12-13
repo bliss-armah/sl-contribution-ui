@@ -172,7 +172,7 @@ function StatCard({
   const inner = (
     <>
       <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
-      <dd className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">{value}</dd>
+      <dd className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">{value}</dd>
     </>
   );
   const className =

@@ -166,7 +166,7 @@ function RefundCard({
       }`}
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className="font-display text-2xl font-semibold">
+        <span className="text-2xl font-extrabold tracking-[-0.03em]">
           {formatGhs(refund.amountPesewas)}
         </span>
         <RefundStatusBadge status={refund.status} />

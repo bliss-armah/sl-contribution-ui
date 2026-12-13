@@ -41,7 +41,7 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           key={`${entry.rank}-${entry.username ?? entry.displayName}`}
           className={`${height} rounded-3xl border px-5 py-7 text-center shadow-card ${
             entry.rank === 1
-              ? "star-pattern border-ink bg-ink text-cream"
+              ? "star-pattern border-ink-fixed bg-ink-fixed text-cream-fixed"
               : "border-line bg-paper text-ink"
           }`}
         >
@@ -70,17 +70,17 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           {entry.username ? (
             <Link
               href={`/u/${encodeURIComponent(entry.username)}`}
-              className="mt-1.5 block truncate font-display text-2xl font-semibold tracking-tight hover:underline"
+              className="mt-1.5 block truncate text-2xl font-extrabold tracking-[-0.03em] hover:underline"
             >
               {entry.displayName}
             </Link>
           ) : (
-            <p className="mt-1.5 truncate font-display text-2xl font-semibold tracking-tight">
+            <p className="mt-1.5 truncate text-2xl font-extrabold tracking-[-0.03em]">
               {entry.displayName}
             </p>
           )}
           <p
-            className={`mt-1 font-display text-xl font-semibold ${
+            className={`mt-1 text-xl font-extrabold tracking-[-0.02em] ${
               entry.rank === 1 ? "text-gold-bright" : "text-gold-deep"
             }`}
           >
@@ -88,7 +88,7 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           </p>
           <p
             className={`mt-1 text-sm ${
-              entry.rank === 1 ? "text-cream/75" : "text-muted"
+              entry.rank === 1 ? "text-cream-fixed/75" : "text-muted"
             }`}
           >
             {entry.contributionCount}{" "}
@@ -190,7 +190,7 @@ export default function LeaderboardPage({
   return (
     <SiteShell>
       <Eyebrow>Star Legends</Eyebrow>
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">
+      <h1 className="mt-3 text-5xl sm:text-6xl">
         Leaderboard
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-8 text-ink-soft">

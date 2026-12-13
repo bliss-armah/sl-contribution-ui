@@ -323,7 +323,7 @@ export function AvatarUpload({ user }: { user: User }) {
         ) : (
           <span
             aria-hidden="true"
-            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink font-display text-2xl font-semibold text-gold-bright ring-2 ring-gold-line"
+            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink-fixed text-2xl font-semibold text-gold-bright ring-2 ring-gold-line"
           >
             {initials(user.displayName)}
           </span>

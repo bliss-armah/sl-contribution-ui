@@ -153,7 +153,7 @@ export function ContributionCallback() {
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
           You gave{" "}
-          <span className="font-display text-xl font-semibold text-ink">
+          <span className="text-xl font-extrabold tracking-[-0.02em] text-ink">
             {formatGhs(result.amountPesewas)}
           </span>{" "}
           to {result.campaign.title}. Keep the receipt reference

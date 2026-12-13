@@ -26,15 +26,15 @@ export function Logo({
     <span className="inline-flex items-center gap-2.5">
       <span
         className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-          tone === "ink" ? "bg-ink text-gold-bright" : "bg-gold-bright text-ink"
+          tone === "ink" ? "bg-ink-fixed text-gold-bright" : "bg-gold-bright text-ink-fixed"
         }`}
       >
         <StarMark className="h-5 w-5" />
       </span>
       {compact ? null : (
         <span
-          className={`font-display text-lg font-semibold leading-none tracking-tight sm:text-xl ${
-            tone === "ink" ? "text-ink" : "text-cream"
+          className={`text-lg font-extrabold leading-none tracking-[-0.03em] sm:text-xl ${
+            tone === "ink" ? "text-ink" : "text-cream-fixed"
           }`}
         >
           Star Legends
@@ -82,11 +82,11 @@ export function CampaignCover({
   return (
     <div
       aria-hidden="true"
-      className={`${className} star-pattern relative flex w-full items-center justify-center overflow-hidden bg-ink`}
+      className={`${className} star-pattern relative flex w-full items-center justify-center overflow-hidden bg-ink-fixed`}
     >
       <StarMark className={`${starClassName} text-gold-bright`} />
       {category ? (
-        <span className="absolute bottom-4 left-5 font-display text-lg italic text-cream/90">
+        <span className="absolute bottom-4 left-5 text-lg font-semibold italic tracking-tight text-cream-fixed/90">
           {category}
         </span>
       ) : null}
@@ -109,7 +109,7 @@ export function EmptyState({
       <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-bg text-gold-deep">
         <StarMark className="h-7 w-7" />
       </span>
-      <p className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">
+      <p className="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-ink">
         {title}
       </p>
       {children ? (

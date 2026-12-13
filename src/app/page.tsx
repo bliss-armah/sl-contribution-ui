@@ -13,6 +13,7 @@ import {
 import { CampaignCard } from "@/components/campaign-card";
 import { EmptyState, Eyebrow, StarMark } from "@/components/brand";
 import { LeaderboardList } from "@/components/leaderboard-list";
+import { HeroItem, Reveal } from "@/components/motion";
 import { PausedBanner, primaryButtonClassName } from "@/components/ui";
 import { fetchPublicSettings } from "@/lib/admin";
 import { fetchActiveCampaigns } from "@/lib/campaigns";
@@ -60,6 +61,17 @@ const STEPS = [
   },
 ] as const;
 
+const TICKER = [
+  "MTN MoMo",
+  "Telecel Cash",
+  "AT Money",
+  "Instant receipts",
+  "Leaderboards",
+  "Badges",
+  "Keep-what-you-raise",
+  "No account needed",
+] as const;
+
 async function ActiveCampaigns() {
   const [result, settings] = await Promise.all([
     fetchActiveCampaigns(),
@@ -96,7 +108,7 @@ async function ActiveCampaigns() {
       ) : (
         <>
           <p className="mb-6 text-base text-ink-soft">
-            <span className="font-display text-xl font-semibold text-ink">
+            <span className="text-xl font-extrabold tracking-[-0.02em] text-ink">
               {formatGhs(
                 result.campaigns.reduce(
                   (sum, campaign) => sum + campaign.raisedAmountPesewas,
@@ -108,9 +120,11 @@ async function ActiveCampaigns() {
             {result.campaigns.length === 1 ? "active cause" : "active causes"}.
           </p>
           <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {result.campaigns.map((campaign) => (
+            {result.campaigns.map((campaign, i) => (
               <li key={campaign.id}>
-                <CampaignCard campaign={campaign} />
+                <Reveal delay={i * 0.08} className="h-full">
+                  <CampaignCard campaign={campaign} />
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -125,7 +139,8 @@ async function LeaderboardTeaser() {
   if (!entries || entries.length === 0) return null;
   return (
     <section aria-labelledby="leaderboard-teaser" className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
-      <div className="star-pattern overflow-hidden rounded-3xl bg-ink px-4 py-10 text-cream shadow-lift sm:px-10">
+      <Reveal>
+      <div className="grain star-pattern overflow-hidden rounded-3xl bg-ink-fixed px-4 py-10 text-cream-fixed shadow-lift sm:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-bright">
@@ -134,23 +149,24 @@ async function LeaderboardTeaser() {
             </p>
             <h2
               id="leaderboard-teaser"
-              className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+              className="mt-3 text-3xl sm:text-4xl"
             >
               The legends giving the most
             </h2>
           </div>
           <Link
             href="/leaderboard"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cream/40 px-5 py-2.5 text-sm font-bold text-cream transition hover:border-gold-bright hover:text-gold-bright"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-cream-fixed/40 px-5 py-2.5 text-sm font-bold text-cream-fixed transition hover:border-gold-bright hover:text-gold-bright"
           >
             Full leaderboard
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-8 rounded-2xl bg-cream p-2.5 text-ink sm:p-6">
+        <div className="mt-8 rounded-2xl bg-paper p-2.5 text-ink sm:p-6">
           <LeaderboardList entries={entries.slice(0, 5)} />
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }
@@ -159,36 +175,75 @@ export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
       {/* Hero */}
-      <section className="star-pattern bg-ink text-cream">
-        <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20">
-          <p className="rise-in flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-bright">
-            <StarMark className="h-4 w-4" />
-            Star Legends Contributions
-          </p>
-          <h1 className="rise-in mt-5 max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Small cedis.
-            <br />
-            <span className="italic text-gold-bright">Big legends.</span>
-          </h1>
-          <p className="rise-in mt-6 max-w-2xl text-lg leading-8 text-cream/85">
-            Support a cause by contributing any amount toward its goal, paid
-            securely by mobile money or card. No account needed; create one
-            to track your giving, collect badges and climb the leaderboard.
-          </p>
-          <div className="rise-in mt-9 flex flex-wrap gap-3">
-            <a href="#active-contributions" className={primaryButtonClassName}>
-              See active contributions
-              <ArrowRight aria-hidden="true" className="h-5 w-5" />
-            </a>
-            <Link
-              href="/leaderboard"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-cream/40 px-6 py-3 text-base font-bold text-cream transition hover:border-gold-bright hover:text-gold-bright"
-            >
-              <Trophy aria-hidden="true" className="h-5 w-5" />
-              Leaderboard
-            </Link>
+      <section className="grain star-pattern relative overflow-hidden bg-ink-fixed text-cream-fixed">
+        <div aria-hidden="true" className="mesh absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="float-a absolute -left-44 top-16 h-[460px] w-[460px] rounded-full bg-gold/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="float-b absolute -right-36 top-72 h-[400px] w-[400px] rounded-full bg-green/20 blur-3xl"
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20">
+          <HeroItem>
+            <p className="inline-flex items-center gap-2 rounded-full border border-cream-fixed/20 bg-cream-fixed/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-bright backdrop-blur">
+              <StarMark className="h-3.5 w-3.5" />
+              Star Legends Contributions
+            </p>
+          </HeroItem>
+          <HeroItem delay={0.1}>
+            <h1 className="mt-6 max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl md:text-7xl">
+              Small cedis.
+              <br />
+              <span className="grad-text">Big legends.</span>
+            </h1>
+          </HeroItem>
+          <HeroItem delay={0.2}>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream-fixed/85 md:text-xl">
+              Support a cause by contributing any amount toward its goal, paid
+              securely by mobile money or card. No account needed; create one
+              to track your giving, collect badges and climb the leaderboard.
+            </p>
+          </HeroItem>
+          <HeroItem delay={0.3}>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href="#active-contributions"
+                className={`${primaryButtonClassName} group`}
+              >
+                See active contributions
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                />
+              </a>
+              <Link
+                href="/leaderboard"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-cream-fixed/40 px-6 py-3 text-base font-bold text-cream-fixed transition hover:-translate-y-0.5 hover:border-gold-bright hover:text-gold-bright"
+              >
+                <Trophy aria-hidden="true" className="h-5 w-5" />
+                Leaderboard
+              </Link>
+            </div>
+          </HeroItem>
+        </div>
+        {/* Trust ticker */}
+        <div className="relative overflow-hidden border-t border-cream-fixed/10 py-4">
+          <div className="marquee-track flex w-max items-center gap-8 pr-8">
+            {[...TICKER, ...TICKER].map((item, i) => (
+              <span
+                key={i}
+                aria-hidden={i >= TICKER.length}
+                className="flex items-center gap-8 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em] text-cream-fixed/60"
+              >
+                {item}
+                <StarMark className="h-3 w-3 text-gold-bright" />
+              </span>
+            ))}
           </div>
         </div>
+        <div aria-hidden="true" className="kente-rule relative h-1" />
       </section>
 
       {/* Trust strip */}
@@ -217,13 +272,12 @@ export default function Home() {
         aria-labelledby="active-contributions"
         className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-14 sm:px-8 sm:py-16"
       >
-        <Eyebrow>Open now</Eyebrow>
-        <h2
-          id="active-contributions"
-          className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl"
-        >
-          Active contributions
-        </h2>
+        <Reveal>
+          <Eyebrow>Open now</Eyebrow>
+          <h2 id="active-contributions" className="mt-3 text-4xl sm:text-5xl">
+            Active contributions
+          </h2>
+        </Reveal>
         <div className="mt-8">
           <Suspense
             fallback={
@@ -240,34 +294,35 @@ export default function Home() {
       {/* How it works */}
       <section aria-labelledby="how-it-works" className="border-y border-line bg-sand/60">
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <Eyebrow>Simple by design</Eyebrow>
-          <h2
-            id="how-it-works"
-            className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl"
-          >
-            How it works
-          </h2>
+          <Reveal>
+            <Eyebrow>Simple by design</Eyebrow>
+            <h2 id="how-it-works" className="mt-3 text-4xl sm:text-5xl">
+              How it works
+            </h2>
+          </Reveal>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((step, index) => (
-              <li
-                key={step.title}
-                className="relative rounded-3xl border border-line bg-paper p-7 shadow-card"
-              >
+              <li key={step.title}>
+                <Reveal
+                  delay={index * 0.08}
+                  className="relative h-full rounded-3xl border border-line bg-paper p-7 shadow-card"
+                >
                 <span
                   aria-hidden="true"
-                  className="absolute right-6 top-5 font-display text-5xl font-semibold text-gold-line"
+                  className="absolute right-6 top-5 text-5xl font-extrabold tracking-[-0.03em] text-gold-line"
                 >
                   {index + 1}
                 </span>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-gold-bright">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
                   <step.icon aria-hidden="true" className="h-6 w-6" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">
+                <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.03em]">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-base leading-7 text-ink-soft">
                   {step.body}
                 </p>
+                </Reveal>
               </li>
             ))}
           </ol>

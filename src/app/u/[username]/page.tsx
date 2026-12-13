@@ -69,7 +69,7 @@ export default async function PublicProfilePage({
         </Link>
       </p>
 
-      <div className="star-pattern mt-8 flex flex-wrap items-center gap-5 rounded-3xl bg-ink px-6 py-8 text-cream shadow-lift sm:px-8">
+      <div className="star-pattern mt-8 flex flex-wrap items-center gap-5 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
         <Avatar
           displayName={profile.displayName}
           avatarUrl={profile.avatarUrl}
@@ -80,7 +80,7 @@ export default async function PublicProfilePage({
           <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
             {profile.displayName}
           </h1>
-          <p className="mt-2 text-sm font-medium text-cream/75">
+          <p className="mt-2 text-sm font-medium text-cream-fixed/75">
             @{profile.username}
             {profile.memberSince
               ? ` · Member since ${formatDate(profile.memberSince)}`
@@ -95,7 +95,7 @@ export default async function PublicProfilePage({
         </h2>
         {profile.totalGivenPesewas !== null ? (
           <p className="rounded-3xl border border-line bg-paper px-6 py-6 text-base text-ink-soft shadow-card">
-            <span className="font-display text-4xl font-semibold tracking-tight text-ink">
+            <span className="text-4xl font-extrabold tracking-[-0.035em] text-ink">
               {formatGhs(profile.totalGivenPesewas)}
             </span>{" "}
             given across Star Legends causes

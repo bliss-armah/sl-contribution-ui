@@ -28,7 +28,7 @@ export function LeaderboardList({
         >
           <span
             aria-label={`Rank ${entry.rank}`}
-            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold sm:h-9 sm:w-9 sm:text-base ${
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold sm:h-9 sm:w-9 sm:text-base ${
               MEDAL_STYLES[entry.rank] ?? "bg-sand text-muted"
             }`}
           >
@@ -59,7 +59,7 @@ export function LeaderboardList({
                 : "contributions"}
             </p>
           </div>
-          <p className="shrink-0 whitespace-nowrap font-display text-[15px] font-semibold text-ink sm:text-lg">
+          <p className="shrink-0 whitespace-nowrap text-[15px] font-extrabold tracking-[-0.02em] text-ink sm:text-lg">
             {formatGhs(entry.totalGivenPesewas)}
           </p>
         </li>

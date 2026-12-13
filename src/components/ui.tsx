@@ -106,13 +106,13 @@ export const inputClassName =
 export const labelClassName = "block text-sm font-semibold text-ink";
 
 export const primaryButtonClassName =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold-bright px-6 py-3 text-base font-bold text-ink shadow-card transition hover:bg-gold hover:text-ink-deep disabled:cursor-not-allowed disabled:opacity-50";
+  "grad-bg inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold text-ink-fixed shadow-[0_8px_40px_rgba(227,181,5,0.35)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const inkButtonClassName =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-bold text-cream shadow-card transition hover:bg-ink-deep disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-bold text-cream shadow-card transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const secondaryButtonClassName =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-gold hover:bg-gold-bg disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-paper px-5 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-gold hover:bg-gold-bg disabled:cursor-not-allowed disabled:opacity-50";
 
 export function PausedBanner() {
   return (

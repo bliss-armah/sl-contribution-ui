@@ -6,6 +6,7 @@ import { ArrowLeft, CalendarClock, ShieldCheck, Users } from "lucide-react";
 import { CampaignCover, EmptyState, Eyebrow } from "@/components/brand";
 import { ContributeForm } from "@/components/contribute-form";
 import { LeaderboardList } from "@/components/leaderboard-list";
+import { Reveal } from "@/components/motion";
 import { ShareLink } from "@/components/share-link";
 import {
   PausedBanner,
@@ -119,17 +120,18 @@ export default async function CampaignPage({
               starClassName="h-24 w-24"
             />
             {campaign.category ? (
-              <span className="absolute left-5 top-5 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink">
+              <span className="absolute left-5 top-5 rounded-full bg-cream-fixed/95 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-ink-fixed">
                 {campaign.category}
               </span>
             ) : null}
           </div>
 
-          <h1 className="order-2 mt-8 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          <h1 className="order-2 mt-8 text-4xl leading-[1.02] sm:text-5xl">
             {campaign.title}
           </h1>
 
-          <section aria-labelledby="story" className="order-4 mt-10">
+          <Reveal className="order-4 mt-10">
+          <section aria-labelledby="story">
             <Eyebrow>The story</Eyebrow>
             <h2 id="story" className="sr-only">
               Story
@@ -151,6 +153,7 @@ export default async function CampaignPage({
                 </p>
               ))}
           </section>
+          </Reveal>
 
           {campaign.recentContributors &&
           campaign.recentContributors.length > 0 ? (
@@ -172,12 +175,12 @@ export default async function CampaignPage({
                       <p className="font-semibold text-ink">
                         {contributor.name}
                       </p>
-                      <p className="shrink-0 font-display text-lg font-semibold text-gold-deep">
+                      <p className="shrink-0 text-lg font-extrabold tracking-[-0.02em] text-gold-deep">
                         {formatGhs(contributor.amountPesewas)}
                       </p>
                     </div>
                     {contributor.message ? (
-                      <p className="mt-1.5 font-display text-base italic leading-7 text-ink-soft">
+                      <p className="mt-1.5 text-base italic leading-7 text-ink-soft">
                         “{contributor.message}”
                       </p>
                     ) : null}
@@ -211,16 +214,16 @@ export default async function CampaignPage({
 
           <section
             aria-labelledby="share"
-            className="star-pattern order-7 mt-12 rounded-3xl bg-ink px-6 py-8 text-cream sm:px-8"
+            className="star-pattern order-7 mt-12 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed sm:px-8"
           >
             <h2 id="share" className="text-3xl font-semibold tracking-tight">
               Share this contribution
             </h2>
-            <p className="mt-2 max-w-lg text-base leading-7 text-cream/80">
+            <p className="mt-2 max-w-lg text-base leading-7 text-cream-fixed/80">
               Most causes reach their target because somebody shared the
               link. Send it to your people.
             </p>
-            <div className="mt-5 [&_code]:border-cream/25 [&_code]:bg-cream/10 [&_code]:text-cream">
+            <div className="mt-5 [&_code]:border-cream-fixed/25 [&_code]:bg-cream-fixed/10 [&_code]:text-cream-fixed">
               <ShareLink slug={campaign.slug} title={campaign.title} />
             </div>
           </section>
@@ -229,7 +232,7 @@ export default async function CampaignPage({
         {/* Sticky contribute card */}
         <aside className={`${cardClassName} order-3 mt-8 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}>
           <p className="text-base text-muted">
-            <span className="font-display text-4xl font-semibold tracking-tight text-ink">
+            <span className="text-4xl font-extrabold tracking-[-0.035em] text-ink">
               {formatGhs(campaign.raisedAmountPesewas)}
             </span>
             <span className="mt-1 block">
@@ -248,7 +251,7 @@ export default async function CampaignPage({
                 <Users aria-hidden="true" className="h-4 w-4 text-gold-deep" />
                 Givers
               </dt>
-              <dd className="mt-1 font-display text-xl font-semibold text-ink">
+              <dd className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-ink">
                 {campaign.contributorCount}
               </dd>
             </div>
@@ -260,7 +263,7 @@ export default async function CampaignPage({
                 />
                 Time left
               </dt>
-              <dd className="mt-1 font-display text-xl font-semibold text-ink">
+              <dd className="mt-1 text-xl font-extrabold tracking-[-0.02em] text-ink">
                 {daysLeftLabel(campaign.deadline)}
               </dd>
             </div>

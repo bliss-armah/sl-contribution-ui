@@ -97,7 +97,7 @@ export function AuthForm({
 
   return (
     <div className="star-pattern mx-auto w-full max-w-md rounded-3xl border border-line bg-paper p-7 shadow-lift sm:p-9">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-gold-bright">
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-gold-bright">
         <StarMark className="h-6 w-6" />
       </span>
       <h1 className="mt-5 text-4xl font-semibold tracking-tight">

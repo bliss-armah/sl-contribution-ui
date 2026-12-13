@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { Logo } from "@/components/brand";
+import { MotionProvider } from "@/components/motion";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
-});
-
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -28,17 +22,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${publicSans.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         <div className="flex min-h-full flex-1 flex-col bg-cream font-sans text-ink">
-          <SiteHeader />
-          {children}
-          <footer className="star-pattern mt-auto bg-ink text-cream">
+          <MotionProvider>
+            <SiteHeader />
+            {children}
+          </MotionProvider>
+          <footer className="grain star-pattern mt-auto bg-ink-fixed text-cream-fixed">
+            <div aria-hidden="true" className="kente-rule h-1" />
             <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
                 <Logo tone="cream" />
-                <p className="mt-4 max-w-sm text-sm leading-6 text-cream/75">
+                <p className="mt-4 max-w-sm text-sm leading-6 text-cream-fixed/75">
                   Ghana-first community contributions. Give any amount by
                   mobile money or card, and watch a cause reach its goal,
                   cedi by cedi.
@@ -98,7 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <li>
                     <Link
                       href="/admin"
-                      className="inline-block py-1 text-cream/60 hover:text-gold-bright"
+                      className="inline-block py-1 text-cream-fixed/60 hover:text-gold-bright"
                     >
                       Admin
                     </Link>
@@ -106,8 +103,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </ul>
               </nav>
             </div>
-            <div className="border-t border-cream/15">
-              <p className="mx-auto w-full max-w-6xl px-5 py-5 text-xs text-cream/60 sm:px-8">
+            <div className="border-t border-cream-fixed/15">
+              <p className="mx-auto w-full max-w-6xl px-5 py-5 text-xs text-cream-fixed/60 sm:px-8">
                 Star Legends Contributions. Contributions are
                 keep-what-you-raise: money raised goes to the cause even if
                 the target is not reached.

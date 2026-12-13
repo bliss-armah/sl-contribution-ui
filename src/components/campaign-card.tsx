@@ -12,13 +12,13 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       <Link href={`/c/${campaign.slug}`} className="relative block" tabIndex={-1} aria-hidden="true">
         <CampaignCover photoUrl={campaign.photoUrl} category={campaign.category} />
         {campaign.category ? (
-          <span className="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
+          <span className="absolute left-4 top-4 rounded-full bg-cream-fixed/95 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink-fixed">
             {campaign.category}
           </span>
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-2xl font-semibold leading-snug tracking-tight">
+        <h3 className="text-2xl font-extrabold leading-snug tracking-[-0.03em]">
           <Link href={`/c/${campaign.slug}`} className="hover:text-gold-deep">
             {campaign.title}
           </Link>
@@ -34,7 +34,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
           />
         </div>
         <p className="mt-3 text-sm text-muted">
-          <span className="font-display text-xl font-semibold text-ink">
+          <span className="text-xl font-extrabold tracking-[-0.02em] text-ink">
             {formatGhs(campaign.raisedAmountPesewas)}
           </span>{" "}
           raised of {formatGhs(campaign.targetAmountPesewas)}
@@ -52,10 +52,10 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
         </div>
         <Link
           href={`/c/${campaign.slug}`}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream transition group-hover:bg-ink-deep"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream transition hover:-translate-y-0.5"
         >
           Contribute
-          <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold-bright" />
+          <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold-bright transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
     </article>

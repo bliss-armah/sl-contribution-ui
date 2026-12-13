@@ -24,7 +24,7 @@ function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-3xl border border-line bg-paper p-5 shadow-card sm:p-6">
       <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gold-deep">{label}</dt>
-      <dd className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink">
+      <dd className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">
         {value}
       </dd>
     </div>
@@ -59,7 +59,7 @@ async function MySpace({
 
   return (
     <>
-      <div className="star-pattern flex flex-wrap items-center gap-5 rounded-3xl bg-ink px-6 py-8 text-cream shadow-lift sm:px-8">
+      <div className="star-pattern flex flex-wrap items-center gap-5 rounded-3xl bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
         <Avatar
           displayName={user.displayName}
           avatarUrl={user.avatarUrl}
@@ -70,7 +70,7 @@ async function MySpace({
           <h1 className="mt-2 truncate text-4xl font-semibold tracking-tight sm:text-5xl">
             {user.displayName}
           </h1>
-          <p className="mt-2 text-sm font-medium text-cream/75">
+          <p className="mt-2 text-sm font-medium text-cream-fixed/75">
             @{user.username}
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
@@ -82,7 +82,7 @@ async function MySpace({
             </Link>
             <Link
               href={`/u/${encodeURIComponent(user.username)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-cream/40 px-4 py-2 text-sm font-bold text-cream no-underline"
+              className="inline-flex min-h-11 items-center rounded-full border border-cream-fixed/40 px-4 py-2 text-sm font-bold text-cream-fixed no-underline"
             >
               View public profile
             </Link>

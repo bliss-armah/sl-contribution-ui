@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE } from "./motion";
 
 const LINKS = [
   { href: "/", label: "Contributions" },
@@ -32,27 +34,33 @@ export function MobileNav() {
           <Menu aria-hidden="true" className="h-5 w-5" />
         )}
       </button>
-      {open ? (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="absolute inset-x-0 top-full border-b border-line bg-cream px-5 py-3 shadow-card"
-        >
+      <AnimatePresence>
+        {open ? (
+          <motion.nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="absolute inset-x-0 top-full border-b border-line bg-glass px-5 py-3 shadow-card backdrop-blur-xl"
+          >
           <ul className="flex flex-col">
             {LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center rounded-xl px-3 font-display text-lg font-semibold text-ink hover:bg-sand"
+                  className="flex min-h-12 items-center rounded-xl px-3 text-lg font-bold tracking-tight text-ink hover:bg-sand"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-          </ul>
-        </nav>
-      ) : null}
+            </ul>
+          </motion.nav>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
