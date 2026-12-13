@@ -1,39 +1,18 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { progressPercent } from "@/lib/format";
 import type { CampaignStatus } from "@/lib/types";
 
+/**
+ * Page container. The header (with nav + auth state) and footer live in
+ * the root layout so every page shares them; this is just the main
+ * column. Kept free of server-only imports because client components
+ * import the class names below from this file.
+ */
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-white font-sans text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
-      <header className="border-b border-zinc-200 dark:border-zinc-800">
-        <div className="mx-auto flex w-full max-w-3xl items-center px-5 py-4 sm:px-6">
-          <Link href="/" className="text-base font-semibold tracking-tight">
-            Star Legends
-          </Link>
-        </div>
-      </header>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-10 sm:px-6 sm:py-14">
-        {children}
-      </main>
-      <footer className="border-t border-zinc-200 dark:border-zinc-800">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-5 text-sm text-zinc-500 dark:text-zinc-400 sm:px-6">
-          <span>Star Legends</span>
-          <Link href="/terms" className="underline-offset-4 hover:underline">
-            Terms
-          </Link>
-          <Link href="/privacy" className="underline-offset-4 hover:underline">
-            Privacy
-          </Link>
-          <Link
-            href="/refund-policy"
-            className="underline-offset-4 hover:underline"
-          >
-            Refund Policy
-          </Link>
-        </div>
-      </footer>
-    </div>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 py-10 sm:px-6 sm:py-14">
+      {children}
+    </main>
   );
 }
 

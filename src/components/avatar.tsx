@@ -1,0 +1,44 @@
+import { avatarSrc } from "@/lib/api";
+import { initials } from "@/lib/format";
+
+const SIZES = {
+  sm: "h-8 w-8 text-xs",
+  md: "h-11 w-11 text-sm",
+  lg: "h-20 w-20 text-2xl",
+} as const;
+
+/**
+ * Contributor avatar with an initials fallback. Plain img (not
+ * next/image), matching campaign photos: avatar URLs are relative to
+ * the API origin, which varies by environment, so there is no stable
+ * remote host to configure in next.config.
+ */
+export function Avatar({
+  displayName,
+  avatarUrl,
+  size = "md",
+}: {
+  displayName: string;
+  avatarUrl: string | null;
+  size?: keyof typeof SIZES;
+}) {
+  const src = avatarSrc(avatarUrl);
+  if (src) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt=""
+        className={`${SIZES[size]} shrink-0 rounded-full object-cover`}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`${SIZES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-zinc-200 font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200`}
+    >
+      {initials(displayName)}
+    </span>
+  );
+}

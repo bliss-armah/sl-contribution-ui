@@ -3,7 +3,8 @@
 Frontend UI for the Star Legends contribution platform: admins create
 contribution drives for a cause, and the public contributes any amount
 toward the goal, paid by mobile money or card through Paystack. No
-contributor account is needed.
+contributor account is needed; accounts are an upgrade (personal
+space, badges, leaderboards), never a wall in front of paying.
 
 The backend lives in
 [sl-contribution-api](https://github.com/bliss-armah/sl-contribution-api).
@@ -18,6 +19,15 @@ Payments are not live yet: public pages show a disabled
 - `/` - active contributions, fetched server-side from `GET /campaigns`
 - `/c/[slug]` - public contribution page (story, progress, deadline,
   share link, OpenGraph metadata); 404 for missing or non-active drives
+- `/leaderboard` - global contributor leaderboard (all-time / this
+  month); campaign pages also show their own top contributors
+- `/register`, `/login` - contributor account sign-up / login
+  (`?next=` honored for internal paths only)
+- `/me` - personal space: totals, badges, my contributions, claim a
+  guest contribution by reference + phone
+- `/me/profile` - edit display name/username, leaderboard opt-out,
+  avatar upload, change password
+- `/u/[username]` - public profile (total hidden when opted out)
 - `/admin/login` - admin login
 - `/admin` - dashboard listing all contributions in every status
 - `/admin/new` - create a contribution (draft or active); on success it
@@ -33,6 +43,20 @@ Admin pages read the cookie server-side and verify it against
 visitors to `/admin/login` before rendering. Creating a contribution
 goes through `POST /api/admin/campaigns`, which attaches the token
 server-side. `POST /api/auth/logout` clears the cookie.
+
+Contributor accounts use the same pattern with a separate cookie
+(`sl_user_token`, never interchangeable with the admin session):
+`POST /api/users/register|login` store the API token httpOnly,
+`GET /users/me` verifies it server-side for the header and `/me`
+pages, and profile/claim/password/avatar mutations proxy through
+`/api/users/me/*`. Contributing goes through
+`POST /api/campaigns/[slug]/contributions`, which attaches the user
+token when signed in (guests unchanged, Idempotency-Key and client IP
+headers forwarded; a stale session retries once as guest). Avatar
+URLs come back relative to the API origin and are absolutized with
+`NEXT_PUBLIC_API_URL` (`avatarSrc` in `src/lib/api.ts`); they render
+with plain `img`, like campaign photos, because the API origin varies
+by environment and there is no stable host for `next/image` config.
 
 ## Stack
 

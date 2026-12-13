@@ -7,6 +7,24 @@ export const API_URL = (
 /** httpOnly cookie holding the admin API token. Never readable from JS. */
 export const AUTH_COOKIE = "sl_admin_token";
 
+/**
+ * httpOnly cookie holding the contributor (user) API token. Deliberately
+ * distinct from the admin cookie: user and admin sessions are separate
+ * and must never be interchangeable.
+ */
+export const USER_COOKIE = "sl_user_token";
+
+/**
+ * Absolutize an avatar URL from the API. The API returns paths relative
+ * to its own origin (e.g. "/uploads/avatars/x.png"); absolute URLs pass
+ * through unchanged. Returns null when there is no avatar.
+ */
+export function avatarSrc(avatarUrl: string | null | undefined): string | null {
+  if (!avatarUrl) return null;
+  if (/^https?:\/\//i.test(avatarUrl)) return avatarUrl;
+  return `${API_URL}/${avatarUrl.replace(/^\//, "")}`;
+}
+
 export interface ParsedApiError {
   code: string | null;
   message: string;

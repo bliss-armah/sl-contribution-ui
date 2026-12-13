@@ -107,3 +107,23 @@ export function relativeTimeLabel(iso: string, now = new Date()): string {
   if (days < 30) return days === 1 ? "1 day ago" : `${days} days ago`;
   return formatDate(iso);
 }
+
+/** Loose Ghana number: 0XXXXXXXXX, 233XXXXXXXXX, or +233XXXXXXXXX. */
+export function isValidGhanaPhone(phone: string): boolean {
+  const compact = phone.replace(/[\s()-]/g, "");
+  return /^(\+233|233|0)\d{9}$/.test(compact);
+}
+
+/** Normalize to 233XXXXXXXXX, matching what the API stores. */
+export function normalizeGhanaPhone(phone: string): string {
+  return `233${phone.replace(/[\s()-]/g, "").slice(-9)}`;
+}
+
+/** Initials for avatar fallbacks: first letters of first/last name parts. */
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  const first = parts[0][0] ?? "";
+  const last = parts.length > 1 ? (parts[parts.length - 1][0] ?? "") : "";
+  return (first + last).toUpperCase();
+}

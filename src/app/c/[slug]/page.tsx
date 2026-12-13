@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ContributeForm } from "@/components/contribute-form";
+import { LeaderboardList } from "@/components/leaderboard-list";
 import { ShareLink } from "@/components/share-link";
 import {
   PausedBanner,
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui";
 import { fetchPublicSettings } from "@/lib/admin";
 import { fetchCampaign } from "@/lib/campaigns";
+import { fetchCampaignLeaderboard, getOptionalUser } from "@/lib/users";
 import {
   daysLeftLabel,
   excerpt,
@@ -57,9 +59,11 @@ export default async function CampaignPage({
   // real 404 status instead of a prerendered shell with 200.
   await connection();
   const { slug } = await params;
-  const [result, settings] = await Promise.all([
+  const [result, settings, user, topContributors] = await Promise.all([
     fetchCampaign(slug),
     fetchPublicSettings(),
+    getOptionalUser(),
+    fetchCampaignLeaderboard(slug),
   ]);
   const paused = settings?.contributionsEnabled === false;
 
@@ -154,7 +158,15 @@ export default async function CampaignPage({
             This contribution has ended
           </button>
         ) : (
-          <ContributeForm slug={campaign.slug} paused={paused} />
+          <ContributeForm
+            slug={campaign.slug}
+            paused={paused}
+            contributor={
+              user
+                ? { displayName: user.displayName, email: user.email }
+                : null
+            }
+          />
         )}
         <p className="mt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
           Contributions are keep-what-you-raise: money raised goes to this
@@ -189,6 +201,24 @@ export default async function CampaignPage({
             </p>
           ))}
       </section>
+
+      {topContributors && topContributors.length > 0 ? (
+        <section aria-labelledby="top-contributors" className="mt-10">
+          <h2
+            id="top-contributors"
+            className="text-lg font-semibold tracking-tight"
+          >
+            Top contributors
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+            Signed-in contributors ranked by total given to this cause.
+            Anonymous contributions are not shown.
+          </p>
+          <div className="mt-4">
+            <LeaderboardList entries={topContributors.slice(0, 10)} />
+          </div>
+        </section>
+      ) : null}
 
       {campaign.recentContributors &&
       campaign.recentContributors.length > 0 ? (

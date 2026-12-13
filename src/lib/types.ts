@@ -206,3 +206,72 @@ export interface RevealedContact {
   phone: string;
   email: string | null;
 }
+
+/** Contributor account. Separate from Admin; never shares a session. */
+export interface User {
+  id: string;
+  email: string;
+  displayName: string;
+  username: string;
+  avatarUrl: string | null;
+  leaderboardOptOut: boolean;
+  createdAt: string;
+}
+
+export interface Badge {
+  id: string;
+  label: string;
+  earned: boolean;
+}
+
+/** GET /users/me/stats. */
+export interface UserStats {
+  totalGivenPesewas: number;
+  contributionCount: number;
+  campaignsSupported: number;
+  memberSince: string;
+  badges: Badge[];
+}
+
+/**
+ * One row of GET /users/me/contributions. The campaign may arrive nested
+ * ({ campaign: { title, slug } }) or flat (campaignTitle/campaignSlug);
+ * both are read defensively in lib/users.ts.
+ */
+export interface MyContribution {
+  id?: string;
+  amountPesewas: number;
+  status: string;
+  reference: string;
+  createdAt: string;
+  anonymous?: boolean;
+  campaignTitle: string | null;
+  campaignSlug: string | null;
+}
+
+export interface MyContributionsPage {
+  contributions: MyContribution[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+/** One normalized leaderboard row (global or per-campaign). */
+export interface LeaderboardEntry {
+  rank: number;
+  displayName: string;
+  username: string | null;
+  avatarUrl: string | null;
+  totalGivenPesewas: number;
+  contributionCount: number;
+}
+
+/** GET /users/:username. totalGivenPesewas is null when kept private. */
+export interface PublicProfile {
+  displayName: string;
+  username: string;
+  avatarUrl: string | null;
+  memberSince: string | null;
+  totalGivenPesewas: number | null;
+  badges: Badge[];
+}

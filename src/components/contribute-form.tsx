@@ -9,10 +9,12 @@ import {
   labelClassName,
   primaryButtonClassName,
 } from "./ui";
-import { API_URL, parseApiError } from "@/lib/api";
+import { parseApiError } from "@/lib/api";
 import {
   chargedPesewas,
   formatGhs,
+  isValidGhanaPhone,
+  normalizeGhanaPhone,
   parseGhsToPesewas,
   processingPesewas,
 } from "@/lib/format";
@@ -37,30 +39,22 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-/** Loose Ghana number: 0XXXXXXXXX, 233XXXXXXXXX, or +233XXXXXXXXX. */
-function isValidGhanaPhone(phone: string): boolean {
-  const compact = phone.replace(/[\s()-]/g, "");
-  return /^(\+233|233|0)\d{9}$/.test(compact);
-}
-
-/** Normalize to 233XXXXXXXXX, matching what the API stores, so the
- * same number typed two ways is the same payment intent. */
-function normalizeGhanaPhone(phone: string): string {
-  return `233${phone.replace(/[\s()-]/g, "").slice(-9)}`;
-}
-
 export function ContributeForm({
   slug,
   paused = false,
+  contributor = null,
 }: {
   slug: string;
   paused?: boolean;
+  /** Signed-in contributor, when there is one: prefills name/email and
+   * the contribution is attached to their account server-side. */
+  contributor?: { displayName: string; email: string } | null;
 }) {
   const [preset, setPreset] = useState<number | null>(5_000);
   const [customAmount, setCustomAmount] = useState("");
-  const [name, setName] = useState("");
+  const [name, setName] = useState(contributor?.displayName ?? "");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(contributor?.email ?? "");
   const [anonymous, setAnonymous] = useState(false);
   const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
@@ -154,8 +148,11 @@ export function ContributeForm({
     setBusy(true);
     let handingOff = false;
     try {
+      // Through our own route handler, which attaches the signed-in
+      // contributor's token server-side when there is one. Guests go
+      // through unchanged; the token never reaches browser JS.
       const response = await fetch(
-        `${API_URL}/campaigns/${encodeURIComponent(slug)}/contributions`,
+        `/api/campaigns/${encodeURIComponent(slug)}/contributions`,
         {
           method: "POST",
           headers: {
@@ -248,6 +245,16 @@ export function ContributeForm({
         <div className="mb-5">
           <PausedBanner />
         </div>
+      ) : null}
+      {contributor ? (
+        <p className="mb-5 rounded-lg bg-zinc-50 px-4 py-3 text-sm leading-6 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+          Contributing as{" "}
+          <span className="font-semibold text-zinc-900 dark:text-zinc-50">
+            {contributor.displayName}
+          </span>
+          . This contribution will count toward your totals and badges.
+          You can still give anonymously below.
+        </p>
       ) : null}
       <fieldset disabled={isPaused} className="min-w-0">
       <fieldset>

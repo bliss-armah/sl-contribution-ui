@@ -107,7 +107,8 @@ export default function Home() {
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400 sm:text-lg sm:leading-8">
         Support a cause by contributing any amount toward its goal, paid
-        securely by mobile money or card. No account needed.
+        securely by mobile money or card. No account needed; create one
+        to track your giving and climb the leaderboard.
       </p>
 
       <section
