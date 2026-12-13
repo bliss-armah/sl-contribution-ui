@@ -43,15 +43,15 @@ const TRUST_POINTS = [
   {
     icon: HandHeart,
     title: "Keep-what-you-raise",
-    body: "Money raised goes to the cause even if the target is missed.",
+    body: "Money raised goes to the project or member even if the target is missed.",
   },
 ] as const;
 
 const STEPS = [
   {
     icon: HandHeart,
-    title: "Pick a cause",
-    body: "Every drive is created and checked by the Star Legends team, with a clear target and story.",
+    title: "Choose what to support",
+    body: "Every contribution is set up for our old school community, with a clear target and story.",
   },
   {
     icon: Smartphone,
@@ -60,8 +60,8 @@ const STEPS = [
   },
   {
     icon: Share2,
-    title: "Share the link",
-    body: "Send the cause to your people on WhatsApp and watch the progress bar move together.",
+    title: "Share with members",
+    body: "Send it to fellow old school members on WhatsApp and watch the progress bar move together.",
   },
 ] as const;
 
@@ -70,10 +70,10 @@ const PROOF_CHIPS = [
   "Telecel Cash",
   "AT Money",
   "Instant receipts",
-  "Leaderboards",
+  "Member leaderboard",
   "Badges",
   "Keep-what-you-raise",
-  "No account needed",
+  "Old school members",
 ] as const;
 
 async function ActiveCampaigns() {
@@ -105,8 +105,8 @@ async function ActiveCampaigns() {
           }
         >
           <p>
-            The next cause is being prepared. When it opens, it will appear
-            here, ready for your first cedi.
+            The next contribution for members is being prepared. When it
+            opens, it will appear here.
           </p>
         </EmptyState>
       ) : (
@@ -121,7 +121,7 @@ async function ActiveCampaigns() {
               )}
             </span>{" "}
             raised so far across {result.campaigns.length}{" "}
-            {result.campaigns.length === 1 ? "active cause" : "active causes"}.
+            {result.campaigns.length === 1 ? "active contribution" : "active contributions"}.
           </p>
           <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {result.campaigns.map((campaign, i) => (
@@ -152,13 +152,13 @@ async function LeaderboardTeaser() {
             <div>
               <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
                 <Trophy aria-hidden="true" className="h-4 w-4" />
-                Leaderboard
+                Member leaderboard
               </p>
               <h2
                 id="leaderboard-teaser"
                 className="mt-3 text-[32px] md:text-[44px]"
               >
-                The legends giving the most
+                Members leading the way
               </h2>
             </div>
             <Link
@@ -186,18 +186,18 @@ export default function Home() {
         <div className="flex flex-col items-center gap-7 text-center">
           <HeroItem delay={0}>
             <h1 className="max-w-3xl text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] md:text-[64px]">
-              Small cedis
+              For the old school,
               <RotatingIcon offset={0} />
               <br />
-              Big legends.
+              by the old school.
             </h1>
           </HeroItem>
           <HeroItem delay={0.12}>
             <p className="max-w-xl text-[17px] leading-[1.55] text-ink-soft md:text-[19px]">
-              Support a cause by contributing any amount toward its goal,
-              paid securely by mobile money or card. No account needed;
-              create one to track your giving, collect badges and climb
-              the leaderboard.
+              Our private contribution space for Star Legends old school
+              members. Support a project or a fellow member with any
+              amount, track the progress, and see where you stand among
+              members.
             </p>
           </HeroItem>
           <HeroItem delay={0.18}>
@@ -253,7 +253,7 @@ export default function Home() {
       >
         <Reveal>
           <div className="flex flex-col items-center text-center">
-            <Eyebrow>Open now</Eyebrow>
+            <Eyebrow>Open for members</Eyebrow>
             <h2
               id="active-contributions"
               className="mt-3 text-[32px] md:text-[44px]"

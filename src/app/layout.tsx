@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Star Legends Contributions",
   description:
-    "Support a cause by contributing any amount toward its goal, paid securely by mobile money or card.",
+    "The private contribution space for Star Legends old school members. Support projects and fellow members by mobile money or card.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,9 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <div>
                 <Logo />
                 <p className="mt-4 max-w-[260px] text-[15px] leading-[1.55] text-ink-soft">
-                  Ghana-first community contributions. Give any amount by
-                  mobile money or card, and watch a cause reach its goal,
-                  cedi by cedi.
+                  Our private contribution space for old school members.
+                  Support projects and fellow members, and watch each
+                  goal move closer, together.
                 </p>
               </div>
               <nav aria-label="Explore">
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="border-t border-line">
               <p className="mx-auto w-full max-w-6xl px-5 py-6 text-sm text-faint sm:px-8">
                 © 2026 Star Legends Contributions. Contributions are
-                keep-what-you-raise: money raised goes to the cause even if
+                keep-what-you-raise: money raised goes to the project or member even if
                 the target is not reached.
               </p>
             </div>
