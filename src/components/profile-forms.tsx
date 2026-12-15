@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import type { ApiFieldError, User } from "@/lib/types";
@@ -12,7 +12,6 @@ import {
   inputClassName,
   labelClassName,
   primaryButtonClassName,
-  secondaryButtonClassName,
 } from "./ui";
 
 function FieldErrors({
@@ -195,169 +194,6 @@ export function ProfileForm({ user }: { user: User }) {
       >
         {busy ? "Saving…" : "Save profile"}
       </button>
-    </form>
-  );
-}
-
-const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
-
-/** Avatar upload with client preview and type/size validation. */
-export function AvatarUpload({ user }: { user: User }) {
-  const router = useRouter();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [deleting, setDeleting] = useState(false);
-  const [removed, setRemoved] = useState(false);
-
-  useEffect(() => {
-    return () => {
-      if (preview) URL.revokeObjectURL(preview);
-    };
-  }, [preview]);
-
-  function pick(picked: File | null) {
-    setError(null);
-    setSuccess(false);
-    setFile(null);
-    setPreview(null);
-    if (!picked) return;
-    if (!AVATAR_TYPES.includes(picked.type)) {
-      setError("Choose a JPEG, PNG or WebP image.");
-      return;
-    }
-    if (picked.size > AVATAR_MAX_BYTES) {
-      setError("That image is over 2 MB. Choose a smaller one.");
-      return;
-    }
-    setFile(picked);
-    setPreview(URL.createObjectURL(picked));
-  }
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!file) return;
-    setError(null);
-    setSuccess(false);
-    setBusy(true);
-    try {
-      const formData = new FormData();
-      formData.append("file", file);
-      const response = await fetch("/api/users/me/avatar", {
-        method: "POST",
-        body: formData,
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        const parsed = parseApiError(body, "");
-        setError(
-          response.status >= 500
-            ? UNAVAILABLE
-            : parsed.fieldErrors[0]?.message ||
-                parsed.message ||
-                "Your avatar could not be uploaded. Please try again.",
-        );
-        return;
-      }
-      setSuccess(true);
-      setFile(null);
-      if (inputRef.current) inputRef.current.value = "";
-      router.refresh();
-    } catch {
-      setError(UNAVAILABLE);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function removeAvatar() {
-    setError(null);
-    setSuccess(false);
-    setRemoved(false);
-    setDeleting(true);
-    try {
-      const response = await fetch("/api/users/me/avatar", {
-        method: "DELETE",
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        const parsed = parseApiError(body, "");
-        setError(
-          response.status >= 500
-            ? UNAVAILABLE
-            : parsed.message ||
-                "Your avatar could not be removed. Please try again.",
-        );
-        return;
-      }
-      setRemoved(true);
-      setFile(null);
-      setPreview(null);
-      if (inputRef.current) inputRef.current.value = "";
-      router.refresh();
-    } catch {
-      setError(UNAVAILABLE);
-    } finally {
-      setDeleting(false);
-    }
-  }
-
-  return (
-    <form onSubmit={submit} noValidate>
-      <div className="flex flex-col gap-4">
-        {preview ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={preview}
-            alt="Selected photo preview"
-            className="h-20 w-20 shrink-0 rounded-full object-cover"
-          />
-        ) : null}
-        <div className="min-w-0">
-          <HintRow
-            label="About profile photos"
-            hint="JPEG, PNG or WebP, up to 2 MB. Shown next to your name on leaderboards."
-          >
-            <label htmlFor="avatar-file" className={labelClassName}>
-              Profile photo
-            </label>
-          </HintRow>
-          <input
-            ref={inputRef}
-            id="avatar-file"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={(e) => pick(e.target.files?.[0] ?? null)}
-            className="mt-1.5 block min-h-11 w-full text-base text-ink-soft file:mr-3 file:min-h-11 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-4 file:py-2.5 file:text-base file:font-medium file:text-ink"
-          />
-        </div>
-      </div>
-      {success ? <Notice kind="success">Avatar updated.</Notice> : null}
-      {removed ? <Notice kind="success">Avatar removed.</Notice> : null}
-      {error ? <Notice kind="error">{error}</Notice> : null}
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button
-          type="submit"
-          disabled={busy || deleting || !file}
-          className={inkButtonClassName}
-        >
-          {busy ? "Uploading…" : "Upload avatar"}
-        </button>
-        {user.avatarUrl && !preview ? (
-          <button
-            type="button"
-            disabled={busy || deleting}
-            onClick={removeAvatar}
-            className={`${secondaryButtonClassName} border border-line-strong`}
-          >
-            {deleting ? "Removing…" : "Remove avatar"}
-          </button>
-        ) : null}
-      </div>
     </form>
   );
 }

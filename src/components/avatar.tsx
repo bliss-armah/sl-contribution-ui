@@ -6,6 +6,7 @@ const SIZES = {
   md: "h-11 w-11 text-sm",
   lg: "h-20 w-20 text-2xl",
   xl: "h-24 w-24 text-3xl",
+  "2xl": "h-32 w-32 text-4xl",
 } as const;
 
 /**

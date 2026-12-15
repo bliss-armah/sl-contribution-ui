@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Avatar } from "@/components/avatar";
-import {
-  AvatarUpload,
-  PasswordForm,
-  ProfileForm,
-} from "@/components/profile-forms";
+import { AvatarEditor } from "@/components/avatar-editor";
+import { PasswordForm, ProfileForm } from "@/components/profile-forms";
 import { SiteShell } from "@/components/ui";
 import { formatDateShort } from "@/lib/format";
 import { requireUser } from "@/lib/users";
@@ -40,11 +36,7 @@ async function Profile() {
         Back to my space
       </Link>
       <div className="mt-2 flex items-center gap-4">
-        <Avatar
-          displayName={user.displayName}
-          avatarUrl={user.avatarUrl}
-          size="lg"
-        />
+        <AvatarEditor user={user} />
         <div className="min-w-0">
           <h1 className="truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
             Edit profile
@@ -71,18 +63,6 @@ async function Profile() {
         </h2>
         <div className="mt-5">
           <ProfileForm user={user} />
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="profile-avatar"
-        className="mt-6 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
-      >
-        <h2 id="profile-avatar" className="text-xl font-semibold tracking-tight">
-          Photo
-        </h2>
-        <div className="mt-5">
-          <AvatarUpload user={user} />
         </div>
       </section>
 
