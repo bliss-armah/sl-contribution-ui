@@ -65,17 +65,6 @@ const STEPS = [
   },
 ] as const;
 
-const PROOF_CHIPS = [
-  "MTN MoMo",
-  "Telecel Cash",
-  "AT Money",
-  "Instant receipts",
-  "Member leaderboard",
-  "Badges",
-  "Keep-what-you-raise",
-  "Old school members",
-] as const;
-
 async function ActiveCampaigns() {
   const [result, settings] = await Promise.all([
     fetchActiveCampaigns(),
@@ -123,7 +112,7 @@ async function ActiveCampaigns() {
             raised so far across {result.campaigns.length}{" "}
             {result.campaigns.length === 1 ? "active contribution" : "active contributions"}.
           </p>
-          <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-4 sm:gap-5 xl:grid-cols-3">
             {result.campaigns.map((campaign, i) => (
               <li key={campaign.id}>
                 <Reveal delay={i * 0.08} className="h-full">
@@ -230,21 +219,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Proof chips */}
-      <section aria-label="Ways to give" className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8">
-        <Reveal>
-          <ul className="flex flex-wrap justify-center gap-3">
-            {PROOF_CHIPS.map((chip) => (
-              <li
-                key={chip}
-                className="rounded-full border border-line bg-cream px-6 py-3 text-[15px] font-semibold text-ink shadow-card"
-              >
-                {chip}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
 
       {/* Active campaigns */}
       <section
