@@ -196,12 +196,12 @@ export default function Home() {
             </p>
           </HeroItem>
           <HeroItem delay={0.24} className="w-full">
-            <div className="mx-auto flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
+            <div className="mx-auto flex w-full max-w-md flex-row justify-center gap-2.5 sm:w-auto sm:max-w-none sm:gap-3">
               <a
                 href="#active-contributions"
-                className={`${primaryButtonClassName} group w-full sm:w-auto`}
+                className={`${primaryButtonClassName} group flex-1 whitespace-nowrap text-[13px] sm:flex-none sm:text-[15px]`}
               >
-                See active contributions
+                <span className="sm:hidden">Contributions</span><span className="hidden sm:inline">See active contributions</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -209,7 +209,7 @@ export default function Home() {
               </a>
               <Link
                 href="/leaderboard"
-                className={`${secondaryButtonClassName} w-full sm:w-auto`}
+                className={`${secondaryButtonClassName} flex-1 whitespace-nowrap text-[13px] sm:flex-none sm:text-[15px]`}
               >
                 <Trophy aria-hidden="true" className="h-4 w-4 text-accent-deep" />
                 Leaderboard
