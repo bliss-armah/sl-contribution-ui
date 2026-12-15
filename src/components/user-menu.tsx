@@ -85,7 +85,7 @@ export function UserMenu({
             My space
           </Link>
           <Link href="/me/profile" role="menuitem" className={itemClassName}>
-            Profile
+            Edit profile
           </Link>
           <button
             type="button"

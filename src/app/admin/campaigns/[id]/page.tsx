@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
 import { ContributionsTable } from "@/components/contributions-table";
-import { LogoutButton } from "@/components/logout-button";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { SiteShell, StatusBadge } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -82,7 +81,7 @@ async function CampaignContributions({
           {campaign.status === "active" ? (
             <Link
               href={`/c/${campaign.slug}`}
-              className="font-medium text-ink underline underline-offset-4"
+              className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4"
             >
               View public page
             </Link>
@@ -120,13 +119,12 @@ function Header({ title }: { title: string }) {
       <div>
         <Link
           href="/admin"
-          className="text-sm font-medium underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
         >
           Back to contributions
         </Link>
         <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]">{title}</h1>
       </div>
-      <LogoutButton />
     </div>
   );
 }

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
 import { KillSwitch } from "@/components/kill-switch";
-import { LogoutButton } from "@/components/logout-button";
 import {
   SiteShell,
   StatusBadge,
@@ -21,7 +20,6 @@ async function Dashboard() {
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
-          <LogoutButton />
         </div>
         <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
@@ -48,7 +46,6 @@ async function Dashboard() {
           <Link href="/admin/new" className={primaryButtonClassName}>
             New contribution
           </Link>
-          <LogoutButton />
         </div>
       </div>
 
@@ -58,7 +55,7 @@ async function Dashboard() {
         <>
           <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard
-              label="Raised all-time"
+              label="Raised all‑time"
               value={formatGhs(dashboard.totalRaisedPesewas)}
             />
             <StatCard
@@ -115,14 +112,14 @@ async function Dashboard() {
                 <StatusBadge status={campaign.status} />
                 <Link
                   href={`/admin/campaigns/${campaign.id}`}
-                  className="text-sm font-medium underline underline-offset-4"
+                  className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
                 >
                   View contributions
                 </Link>
                 {campaign.status === "active" ? (
                   <Link
                     href={`/c/${campaign.slug}`}
-                    className="text-sm font-medium underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
                   >
                     View public page
                   </Link>
@@ -171,12 +168,12 @@ function StatCard({
 }) {
   const inner = (
     <>
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{value}</dd>
+      <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-accent-deep">{label}</dt>
+      <dd className="mt-2 break-words text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">{value}</dd>
     </>
   );
   const className =
-    "block rounded-[2rem] bg-paper p-6 shadow-card";
+    "block min-w-0 rounded-[2rem] bg-paper p-5 shadow-card sm:p-6";
   return href ? (
     <Link href={href} className={`${className} hover:border-accent`}>
       {inner}

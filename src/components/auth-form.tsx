@@ -7,6 +7,7 @@ import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import type { ApiFieldError } from "@/lib/types";
 import { StarMark } from "./brand";
+import { PasswordInput } from "./password-input";
 import { inputClassName, labelClassName, primaryButtonClassName } from "./ui";
 
 /**
@@ -105,7 +106,7 @@ export function AuthForm({
       </h1>
       <p className="mt-3 text-base leading-7 text-ink-soft">
         {isRegister
-          ? "Track your contributions, collect badges and appear on the leaderboard. Contributing never needs an account."
+          ? "Create an account to contribute, track your giving, collect badges and appear on the leaderboard."
           : "Welcome back. Log in to see your contributions and badges."}
       </p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>
@@ -150,14 +151,12 @@ export function AuthForm({
           <label htmlFor="password" className={labelClassName}>
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete={isRegister ? "new-password" : "current-password"}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
           />
           {fieldErrorList("password")}
         </div>
@@ -186,7 +185,7 @@ export function AuthForm({
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-accent-deep underline underline-offset-4">
+            <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className="font-semibold text-accent-deep underline underline-offset-4">
               Log in
             </Link>
           </>
@@ -194,7 +193,7 @@ export function AuthForm({
           <>
             New to Star Legends?{" "}
             <Link
-              href="/register"
+              href={`/register?next=${encodeURIComponent(nextPath)}`}
               className="font-semibold text-accent-deep underline underline-offset-4"
             >
               Create an account

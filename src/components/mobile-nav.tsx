@@ -49,6 +49,15 @@ export function MobileNav({ mode = "guest" }: { mode?: NavMode }) {
   );
 
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -76,6 +85,9 @@ export function MobileNav({ mode = "guest" }: { mode?: NavMode }) {
         {open ? (
           <motion.div
             id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -93,6 +105,7 @@ export function MobileNav({ mode = "guest" }: { mode?: NavMode }) {
               <button
                 type="button"
                 aria-label="Close menu"
+                autoFocus
                 onClick={() => setOpen(false)}
                 className="flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink"
               >

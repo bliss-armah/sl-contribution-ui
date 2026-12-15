@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Avatar } from "@/components/avatar";
-import { Eyebrow, StarMark } from "@/components/brand";
+import { StarMark } from "@/components/brand";
 import { ClaimForm } from "@/components/claim-form";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { ContributionStatusBadge, SiteShell } from "@/components/ui";
-import { formatDate, formatDateTime, formatGhs } from "@/lib/format";
+import { formatDateTime, formatGhs } from "@/lib/format";
 import {
   fetchMyContributions,
   fetchMyStats,
@@ -20,11 +19,19 @@ export const metadata: Metadata = {
 
 const PAGE_LIMIT = 20;
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function StatCard({
+  label,
+  value,
+  className = "",
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
   return (
-    <div className="rounded-[2rem] bg-paper p-5 shadow-card sm:p-6">
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">
+    <div className={`rounded-[2rem] bg-paper p-5 shadow-card sm:p-6 ${className}`}>
+      <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-accent-deep">{label}</dt>
+      <dd className="mt-2 break-words text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
         {value}
       </dd>
     </div>
@@ -55,51 +62,23 @@ async function MySpace({
     fetchMyStats(token),
     fetchMyContributions(token, { limit: PAGE_LIMIT, offset }),
   ]);
+  const firstName = user.displayName.trim().split(/\s+/)[0] || user.displayName;
   const earnedBadges = stats?.badges.filter((badge) => badge.earned) ?? [];
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-5 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
-        <Avatar
-          displayName={user.displayName}
-          avatarUrl={user.avatarUrl}
-          size="xl"
-        />
-        <div className="min-w-0">
-          <Eyebrow tone="dark">My space</Eyebrow>
-          <h1 className="mt-2 truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
-            {user.displayName}
-          </h1>
-          <p className="mt-2 text-sm font-medium text-cream-fixed/75">
-            @{user.username}
-          </p>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-            <Link
-              href="/me/profile"
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent no-underline"
-            >
-              Edit profile
-            </Link>
-            <Link
-              href={`/u/${encodeURIComponent(user.username)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-cream-fixed/40 px-4 py-2 text-sm font-semibold text-cream-fixed no-underline"
-            >
-              View public profile
-            </Link>
-          </p>
-        </div>
-      </div>
+      <h1 className="break-words text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] md:text-[40px]">
+        Hello, {firstName}
+      </h1>
 
-      <section aria-labelledby="my-stats" className="mt-10">
-        <h2 id="my-stats" className="text-3xl font-semibold tracking-tight">
-          Your giving
-        </h2>
+      <section aria-label="Your giving" className="mt-6">
         {stats ? (
           <>
-            <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               <StatCard
                 label="Total given"
                 value={formatGhs(stats.totalGivenPesewas)}
+                className="col-span-2 sm:col-span-1"
               />
               <StatCard
                 label="Contributions"
@@ -108,14 +87,6 @@ async function MySpace({
               <StatCard
                 label="Causes supported"
                 value={String(stats.campaignsSupported)}
-              />
-              <StatCard
-                label="Member since"
-                value={
-                  stats.memberSince
-                    ? formatDate(stats.memberSince)
-                    : formatDate(user.createdAt)
-                }
               />
             </dl>
             <h3 className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
@@ -150,7 +121,7 @@ async function MySpace({
       <section aria-labelledby="my-contributions" className="mt-12">
         <h2
           id="my-contributions"
-          className="text-3xl font-semibold tracking-tight"
+          className="text-2xl font-semibold tracking-tight"
         >
           My contributions
         </h2>
@@ -208,7 +179,7 @@ async function MySpace({
                     <ContributionStatusBadge status={contribution.status} />
                     {contribution.anonymous ? <span>Anonymous</span> : null}
                     <span>{formatDateTime(contribution.createdAt)}</span>
-                    <span className="font-mono text-xs">
+                    <span className="font-mono text-[13px]">
                       Ref {contribution.reference}
                     </span>
                   </div>
@@ -229,7 +200,7 @@ async function MySpace({
         aria-labelledby="claim"
         className="mt-14 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2 id="claim" className="text-3xl font-semibold tracking-tight">
+        <h2 id="claim" className="text-2xl font-semibold tracking-tight">
           Claim a guest contribution
         </h2>
         <p className="mt-3 max-w-xl text-base leading-7 text-ink-soft">

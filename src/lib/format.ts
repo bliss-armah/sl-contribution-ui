@@ -80,6 +80,17 @@ export function excerpt(text: string, maxLength = 160): string {
   return `${clean.slice(0, maxLength - 1).trimEnd()}…`;
 }
 
+export function formatDateShort(iso: string | null): string {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export function formatDateTime(iso: string | null): string {
   if (!iso) return "—";
   const date = new Date(iso);

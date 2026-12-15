@@ -26,7 +26,7 @@ async function AuthNav() {
       <>
         <Link
           href="/admin"
-          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
+          className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
         >
           Admin
         </Link>
@@ -42,7 +42,7 @@ async function AuthNav() {
         </Link>
         <Link
           href="/register"
-          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
+          className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
         >
           Register
         </Link>
@@ -55,7 +55,7 @@ async function AuthNav() {
 export function SiteHeader() {
   return (
     <HeaderShell>
-      <Link href="/" aria-label="Star Legends home" className="shrink-0 rounded-full">
+      <Link href="/" aria-label="Star Legends home" className="inline-flex min-h-11 shrink-0 items-center rounded-full">
         <Logo />
       </Link>
       <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
-import { LogoutButton } from "@/components/logout-button";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { RefundActions } from "@/components/refund-actions";
 import { RefundStatusBadge, SiteShell } from "@/components/ui";
@@ -47,7 +46,6 @@ async function Refunds({
             charged amount back.
           </p>
         </div>
-        <LogoutButton />
       </div>
       <AdminNav current="/admin/refunds" />
     </>

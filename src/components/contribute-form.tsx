@@ -241,11 +241,19 @@ export function ContributeForm({
     }
   }
 
+  function fieldProps(field: string) {
+    const invalid = fieldErrors.some((e) => e.field === field);
+    return {
+      "aria-invalid": invalid || undefined,
+      "aria-describedby": invalid ? `error-${field}` : undefined,
+    };
+  }
+
   function fieldErrorList(field: string) {
     const errors = fieldErrors.filter((e) => e.field === field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm font-medium text-red">
+      <ul id={`error-${field}`} role="alert" className="mt-1.5 text-sm font-medium text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -303,124 +311,128 @@ export function ContributeForm({
     );
   }
 
+  const hiddenOptionErrors = fieldErrors.some(
+    (e) => e.field === "message" || e.field === "anonymous",
+  );
+
   return (
-    <form onSubmit={submit} className="mt-6" noValidate>
+    <form onSubmit={submit} noValidate>
       {isPaused ? (
         <div className="mb-5">
           <PausedBanner />
         </div>
       ) : null}
-      {contributor ? (
-        <p className="mb-5 rounded-2xl border border-line bg-sand/70 px-4 py-3 text-sm leading-6 text-ink-soft">
-          Contributing as{" "}
-          <span className="font-semibold text-ink">
-            {contributor.displayName}
-          </span>
-          . This contribution will count toward your totals and badges.
-          You can still give anonymously below.
-        </p>
-      ) : null}
       <fieldset disabled={isPaused} className="min-w-0">
-      <fieldset>
-        <legend className={labelClassName}>Choose an amount</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {PRESET_PESEWAS.map((pesewas) => {
-            const selected = customAmount.trim() === "" && preset === pesewas;
-            return (
-              <button
-                key={pesewas}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => pickPreset(pesewas)}
-                className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-semibold transition sm:flex-none ${
-                  selected
-                    ? "border-accent bg-accent text-on-accent shadow-card"
-                    : "border-line-strong bg-paper text-ink hover:border-accent hover:bg-accent-bg"
-                }`}
-              >
-                {formatGhs(pesewas).replace(/\.00$/, "")}
-              </button>
-            );
-          })}
-        </div>
-        <div className="mt-3">
-          <label htmlFor="custom-amount" className={labelClassName}>
-            Or enter your own amount (GH₵)
-          </label>
-          <input
-            id="custom-amount"
-            type="text"
-            inputMode="decimal"
-            enterKeyHint="next"
-            placeholder="e.g. 37.50"
-            value={customAmount}
-            onChange={(e) => setCustomAmount(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
-          />
-        </div>
-        {fieldErrorList("amount")}
-      </fieldset>
+        <fieldset>
+          <legend className={labelClassName}>Choose an amount</legend>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {PRESET_PESEWAS.map((pesewas) => {
+              const selected = customAmount.trim() === "" && preset === pesewas;
+              return (
+                <button
+                  key={pesewas}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => pickPreset(pesewas)}
+                  className={`min-h-12 rounded-full border px-2 py-2.5 text-base font-semibold transition ${
+                    selected
+                      ? "border-accent bg-accent text-on-accent shadow-card"
+                      : "border-line-strong bg-cream text-ink hover:border-accent hover:bg-accent-bg"
+                  }`}
+                >
+                  {formatGhs(pesewas).replace(/\.00$/, "")}
+                </button>
+              );
+            })}
+            <input
+              id="custom-amount"
+              {...fieldProps("amount")}
+              type="text"
+              inputMode="decimal"
+              enterKeyHint="next"
+              aria-label="Other amount in cedis"
+              placeholder="Other"
+              value={customAmount}
+              onChange={(e) => setCustomAmount(e.target.value)}
+              className={`${inputClassName} min-w-0 rounded-full px-3 text-center font-semibold`}
+            />
+          </div>
+          {fieldErrorList("amount")}
+        </fieldset>
 
-      {amountInRange && amountPesewas !== null ? (
-        <dl className="mt-5 rounded-2xl border border-accent-line bg-accent-bg/70 px-5 py-4 text-sm">
-          <div className="flex items-baseline justify-between gap-4">
-            <dt className="text-ink-soft">
-              Your contribution
-            </dt>
-            <dd className="font-medium">{formatGhs(amountPesewas)}</dd>
-          </div>
-          <div className="mt-1.5 flex items-baseline justify-between gap-4">
-            <dt className="text-ink-soft">
-              Processing (1.95%)
-            </dt>
-            <dd className="font-medium">
-              {formatGhs(processingPesewas(amountPesewas))}
-            </dd>
-          </div>
-          <div className="mt-2.5 flex items-baseline justify-between gap-4 border-t border-accent-line pt-2.5">
-            <dt className="font-medium">Total to pay</dt>
-            <dd className="text-xl font-semibold tracking-[-0.02em]">
+        {amountInRange && amountPesewas !== null ? (
+          <p className="mt-3 text-sm text-ink-soft">
+            Total{" "}
+            <span className="font-semibold text-ink">
               {formatGhs(chargedPesewas(amountPesewas))}
-            </dd>
-          </div>
-          <p className="mt-2 leading-6 text-muted">
-            The full {formatGhs(amountPesewas)} goes to this cause.
-            Processing is added on top so fees do not reduce your
-            contribution.
+            </span>{" "}
+            <span className="text-muted">
+              including {formatGhs(processingPesewas(amountPesewas))} processing
+            </span>
           </p>
-        </dl>
-      ) : null}
+        ) : null}
 
-      <div className="mt-5 flex flex-col gap-5">
-        <div>
-          <label htmlFor="contributor-name" className={labelClassName}>
-            Your name
-          </label>
-          <input
-            id="contributor-name"
-            type="text"
-            autoComplete="name"
-            autoCapitalize="words"
-            enterKeyHint="next"
-            required
-            maxLength={100}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
-          />
-          {fieldErrorList("name")}
-        </div>
+        <div className="mt-6 flex flex-col gap-5">
+          {contributor ? (
+            <p className="text-[15px] text-ink-soft">
+              Giving as{" "}
+              <span className="font-semibold text-ink">
+                {contributor.displayName}
+              </span>
+            </p>
+          ) : (
+            <>
+              <div>
+                <label htmlFor="contributor-name" className={labelClassName}>
+                  Your name
+                </label>
+                <input
+                  id="contributor-name"
+                  {...fieldProps("name")}
+                  type="text"
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
+                  required
+                  maxLength={100}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={`${inputClassName} mt-1.5`}
+                />
+                {fieldErrorList("name")}
+              </div>
+              <div>
+                <label htmlFor="contributor-email" className={labelClassName}>
+                  Email for your receipt
+                </label>
+                <input
+                  id="contributor-email"
+                  {...fieldProps("email")}
+                  type="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={`${inputClassName} mt-1.5`}
+                />
+                {fieldErrorList("email")}
+              </div>
+            </>
+          )}
 
-        <div className="grid gap-5">
           <div>
             <label htmlFor="contributor-phone" className={labelClassName}>
-              Phone number
+              Mobile money number
             </label>
             <input
               id="contributor-phone"
+              {...fieldProps("phone")}
               type="tel"
               autoComplete="tel"
-              enterKeyHint="next"
+              enterKeyHint="done"
               required
               placeholder="024 123 4567"
               value={phone}
@@ -428,125 +440,104 @@ export function ContributeForm({
               className={`${inputClassName} mt-1.5`}
             />
             {fieldErrorList("phone")}
-          </div>
-          <div>
-            <label htmlFor="contributor-email" className={labelClassName}>
-              Email
-            </label>
-            <input
-              id="contributor-email"
-              type="email"
-              autoComplete="email"
-              autoCapitalize="none"
-              spellCheck={false}
-              enterKeyHint="done"
-              required
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={`${inputClassName} mt-1.5`}
-            />
-            <p className="mt-1.5 text-sm text-muted">
-              Your payment receipt goes here.
-            </p>
-            {fieldErrorList("email")}
+            {contributor ? fieldErrorList("email") : null}
+            {contributor ? fieldErrorList("name") : null}
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="contributor-message"
-            className={labelClassName}
+        <details open={hiddenOptionErrors || undefined} className="mt-2">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-ink-soft underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+            More options
+          </summary>
+          <div className="mt-2 flex flex-col gap-5">
+            <div>
+              <label
+                htmlFor="contributor-message"
+                className={labelClassName}
+              >
+                Message <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <textarea
+                id="contributor-message"
+                {...fieldProps("message")}
+                rows={2}
+                maxLength={500}
+                placeholder="A few words of encouragement"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className={`${inputClassName} mt-1.5`}
+              />
+              {fieldErrorList("message")}
+            </div>
+            <div>
+              <label className="flex min-h-11 items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={anonymous}
+                  onChange={(e) => setAnonymous(e.target.checked)}
+                  className="h-5 w-5 shrink-0 accent-ink"
+                />
+                <span className="text-[15px] font-medium">
+                  Give anonymously
+                </span>
+              </label>
+              {fieldErrorList("anonymous")}
+            </div>
+          </div>
+        </details>
+
+        {notOpenYet ? (
+          <div
+            role="alert"
+            className="mt-5 rounded-2xl border border-accent-line bg-accent-bg px-4 py-3 text-sm leading-6 text-ink"
           >
-            Message{" "}
-            <span className="font-normal text-muted">(optional)</span>
-          </label>
-          <textarea
-            id="contributor-message"
-            rows={2}
-            maxLength={500}
-            placeholder="A few words of encouragement"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
-          />
-          {fieldErrorList("message")}
-        </div>
+            Contributions are not open yet. Payments are still being set up
+            for this page, so no money has been taken. Please check back
+            soon.
+          </div>
+        ) : null}
 
-        <div>
-          <label className="flex items-start gap-3">
-            <input
-              type="checkbox"
-              checked={anonymous}
-              onChange={(e) => setAnonymous(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
-            />
-            <span className="text-sm leading-6">
-              <span className="font-medium">Contribute anonymously</span>
-              <span className="block text-muted">
-                Your name will not be shown on this page. Star
-                Legends admins can still see them for records.
-              </span>
-            </span>
-          </label>
-          {fieldErrorList("anonymous")}
-        </div>
-      </div>
+        {error || otherErrors.length > 0 ? (
+          <div
+            role="alert"
+            className="mt-5 rounded-2xl border border-red/20 bg-red-bg px-4 py-3 text-sm font-medium text-red"
+          >
+            {error ? <p>{error}</p> : null}
+            {otherErrors.map((e, i) => (
+              <p key={i}>
+                {e.field}: {e.message}
+              </p>
+            ))}
+          </div>
+        ) : null}
 
-      {notOpenYet ? (
-        <div
-          role="alert"
-          className="mt-5 rounded-2xl border border-accent-line bg-accent-bg px-4 py-3 text-sm leading-6 text-ink"
+        <button
+          type="submit"
+          disabled={busy || isPaused || !paymentsOpen}
+          className={`${primaryButtonClassName} mt-6 w-full`}
         >
-          Contributions are not open yet. Payments are still being set up
-          for this page, so no money has been taken. Please check back
-          soon.
-        </div>
-      ) : null}
-
-      {error || otherErrors.length > 0 ? (
-        <div
-          role="alert"
-          className="mt-5 rounded-2xl border border-red/20 bg-red-bg px-4 py-3 text-sm font-medium text-red"
-        >
-          {error ? <p>{error}</p> : null}
-          {otherErrors.map((e, i) => (
-            <p key={i}>
-              {e.field}: {e.message}
-            </p>
-          ))}
-        </div>
-      ) : null}
-
-      <p className="mt-5 text-sm leading-6 text-muted">
-        By contributing you agree to the{" "}
-        <Link href="/terms" className="underline underline-offset-4">
-          Terms
-        </Link>{" "}
-        and{" "}
-        <Link href="/refund-policy" className="underline underline-offset-4">
-          Refund Policy
-        </Link>
-        .
-      </p>
-      <button
-        type="submit"
-        disabled={busy || isPaused || !paymentsOpen}
-        className={`${primaryButtonClassName} mt-6 w-full`}
-      >
-        {isPaused
-          ? "Contributions paused"
-          : redirecting
-            ? "Taking you to payment…"
-            : busy
-              ? "Starting payment…"
-            : amountInRange && amountPesewas !== null
-              ? `Contribute ${formatGhs(amountPesewas)}`
-              : "Contribute"}
-      </button>
-      <p className="mt-3 text-sm leading-6 text-muted">
-        You will pay securely by mobile money or card on the next step.
-      </p>
+          {isPaused
+            ? "Contributions paused"
+            : redirecting
+              ? "Taking you to payment…"
+              : busy
+                ? "Starting payment…"
+                : amountInRange && amountPesewas !== null
+                  ? `Contribute ${formatGhs(amountPesewas)}`
+                  : "Contribute"}
+        </button>
+        <p className="mt-4 text-center text-[13px] leading-5 text-muted">
+          Secure payment by mobile money or card. By contributing you agree
+          to our{" "}
+          <Link href="/terms" className="underline underline-offset-4">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/refund-policy" className="underline underline-offset-4">
+            Refund Policy
+          </Link>
+          .
+        </p>
       </fieldset>
     </form>
   );

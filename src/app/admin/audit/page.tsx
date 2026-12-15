@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
-import { LogoutButton } from "@/components/logout-button";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { SiteShell } from "@/components/ui";
 import { fetchAuditPage } from "@/lib/admin";
@@ -28,7 +27,6 @@ async function Audit({
             decisions and the contributions switch.
           </p>
         </div>
-        <LogoutButton />
       </div>
       <AdminNav current="/admin/audit" />
     </>
@@ -63,7 +61,34 @@ async function Audit({
         </p>
       ) : (
         <>
-          <div className="mt-8 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
+          <ul className="mt-8 flex flex-col gap-3 md:hidden">
+            {page.entries.map((entry) => (
+              <li key={entry.id} className="rounded-2xl bg-paper p-4 shadow-card">
+                <p className="text-base font-semibold capitalize">
+                  {entry.action.replace(/[._]/g, " ")}
+                </p>
+                <p className="mt-1 break-all text-sm text-ink-soft">
+                  {entry.actorEmail ?? "—"}
+                </p>
+                {entry.targetType ? (
+                  <p className="mt-2 text-sm text-ink-soft">
+                    <span className="capitalize">
+                      {entry.targetType.replace(/_/g, " ")}
+                    </span>
+                    {entry.targetId ? (
+                      <code className="mt-0.5 block break-all font-mono text-[13px] text-muted">
+                        {entry.targetId}
+                      </code>
+                    ) : null}
+                  </p>
+                ) : null}
+                <p className="mt-2 text-sm text-muted">
+                  {formatDateTime(entry.createdAt)}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 hidden overflow-x-auto rounded-[2rem] bg-paper shadow-card md:block">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-sand text-muted">
@@ -83,7 +108,7 @@ async function Audit({
                       <span className="font-medium">
                         {entry.action.replace(/[._]/g, " ")}
                       </span>
-                      <span className="block font-mono text-[12px] text-muted">
+                      <span className="block font-mono text-[13px] text-muted">
                         {entry.action}
                       </span>
                     </td>
@@ -92,7 +117,7 @@ async function Audit({
                         <>
                           <span>{entry.targetType.replace(/_/g, " ")}</span>
                           {entry.targetId ? (
-                            <code className="block break-all font-mono text-[12px] text-muted">
+                            <code className="block break-all font-mono text-[13px] text-muted">
                               {entry.targetId}
                             </code>
                           ) : null}
