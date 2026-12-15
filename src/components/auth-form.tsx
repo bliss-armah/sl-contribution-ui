@@ -185,7 +185,7 @@ export function AuthForm({
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-accent-deep underline underline-offset-4">
+            <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className="font-semibold text-accent-deep underline underline-offset-4">
               Log in
             </Link>
           </>
@@ -193,7 +193,7 @@ export function AuthForm({
           <>
             New to Star Legends?{" "}
             <Link
-              href="/register"
+              href={`/register?next=${encodeURIComponent(nextPath)}`}
               className="font-semibold text-accent-deep underline underline-offset-4"
             >
               Create an account

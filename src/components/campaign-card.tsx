@@ -9,7 +9,13 @@ import { ProgressBar } from "./ui";
  * Public campaign card, shared by the homepage grid. Mobbin feature
  * card: grey #F4F4F4 panel, inset rounded cover, quiet type.
  */
-export function CampaignCard({ campaign }: { campaign: Campaign }) {
+export function CampaignCard({
+  campaign,
+  signedIn = true,
+}: {
+  campaign: Campaign;
+  signedIn?: boolean;
+}) {
   return (
     <article className="group flex h-full flex-col rounded-[2rem] bg-paper p-5 shadow-card">
       <Link
@@ -62,7 +68,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
           href={`/c/${campaign.slug}`}
           className="mt-6 inline-flex h-11 items-center gap-2 self-start rounded-full bg-accent px-6 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover"
         >
-          Contribute
+          {signedIn ? "Contribute" : "Log in to contribute"}
           <ArrowRight
             aria-hidden="true"
             className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
