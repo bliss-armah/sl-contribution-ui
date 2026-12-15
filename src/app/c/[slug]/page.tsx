@@ -94,9 +94,10 @@ export default async function CampaignPage({
 
   const { campaign } = result;
   const ended = daysLeftLabel(campaign.deadline) === "Ended";
+  const showMobileBar = !ended && !paused && paymentsOpen;
 
   return (
-    <SiteShell>
+    <SiteShell className={showMobileBar ? "pb-28 lg:pb-14" : ""}>
       <Link
         href="/"
         className="inline-flex min-h-11 items-center gap-2 self-start rounded-full px-2 text-sm font-semibold text-ink-soft hover:text-accent-deep"
@@ -324,9 +325,9 @@ export default async function CampaignPage({
           </p>
         </aside>
       </div>
-      {ended || paused || !paymentsOpen ? null : (
+      {showMobileBar ? (
         <MobileContributeBar targetId="contribute" label="Contribute to this cause" />
-      )}
+      ) : null}
     </SiteShell>
   );
 }

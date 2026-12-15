@@ -71,10 +71,7 @@ async function MySpace({
         Hello, {firstName}
       </h1>
 
-      <section aria-labelledby="my-stats" className="mt-8">
-        <h2 id="my-stats" className="text-2xl font-semibold tracking-tight">
-          Your giving
-        </h2>
+      <section aria-label="Your giving" className="mt-6">
         {stats ? (
           <>
             <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">

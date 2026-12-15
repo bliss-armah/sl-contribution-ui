@@ -16,8 +16,9 @@ export function MobileContributeBar({
     const target = document.getElementById(targetId);
     if (!target) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setFormVisible(entry.isIntersecting),
-      { threshold: 0.05 },
+      ([entry]) =>
+        setFormVisible(entry.isIntersecting && entry.intersectionRect.height >= 200),
+      { threshold: Array.from({ length: 101 }, (_, index) => index / 100) },
     );
     observer.observe(target);
     return () => observer.disconnect();
