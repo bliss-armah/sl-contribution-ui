@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
-import { LogoutButton } from "@/components/logout-button";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { SiteShell } from "@/components/ui";
 import { fetchAuditPage } from "@/lib/admin";
@@ -28,7 +27,6 @@ async function Audit({
             decisions and the contributions switch.
           </p>
         </div>
-        <LogoutButton />
       </div>
       <AdminNav current="/admin/audit" />
     </>

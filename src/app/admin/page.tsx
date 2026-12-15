@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
 import { KillSwitch } from "@/components/kill-switch";
-import { LogoutButton } from "@/components/logout-button";
 import {
   SiteShell,
   StatusBadge,
@@ -21,7 +20,6 @@ async function Dashboard() {
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
-          <LogoutButton />
         </div>
         <p className="mt-8 text-base leading-7 text-ink-soft">
           The service is unavailable right now. Please try again shortly.
@@ -48,7 +46,6 @@ async function Dashboard() {
           <Link href="/admin/new" className={primaryButtonClassName}>
             New contribution
           </Link>
-          <LogoutButton />
         </div>
       </div>
 
@@ -58,7 +55,7 @@ async function Dashboard() {
         <>
           <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard
-              label="Raised all-time"
+              label="Raised all‑time"
               value={formatGhs(dashboard.totalRaisedPesewas)}
             />
             <StatCard

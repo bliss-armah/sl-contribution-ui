@@ -74,6 +74,7 @@ export default async function PublicProfilePage({
           displayName={profile.displayName}
           avatarUrl={profile.avatarUrl}
           size="xl"
+          onDark
         />
         <div className="min-w-0">
           <Eyebrow tone="dark">Contributor</Eyebrow>

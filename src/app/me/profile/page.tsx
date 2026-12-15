@@ -28,29 +28,25 @@ async function Profile() {
 
   const { user } = session;
   return (
-    <>
-      <Link
-        href="/me"
-        className="inline-flex min-h-11 items-center text-sm font-medium text-ink-soft underline underline-offset-4"
-      >
-        Back to my space
-      </Link>
-      <div className="mt-2 flex items-center gap-4">
+    <div className="mx-auto w-full max-w-2xl">
+      <div className="flex items-center gap-4">
         <AvatarEditor user={user} />
         <div className="min-w-0">
           <h1 className="truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
             Edit profile
           </h1>
           <p className="truncate text-[15px] text-ink-soft">@{user.username}</p>
-          <p className="mt-1.5 inline-flex rounded-full bg-paper px-3 py-1 text-[13px] font-semibold text-ink-soft">
-            Member since {formatDateShort(user.createdAt)}
-          </p>
-          <Link
-            href={`/u/${encodeURIComponent(user.username)}`}
-            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
-          >
-            View public profile
-          </Link>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            <p className="inline-flex rounded-full bg-paper px-3 py-1 text-[13px] font-semibold text-ink-soft">
+              Member since {formatDateShort(user.createdAt)}
+            </p>
+            <Link
+              href={`/u/${encodeURIComponent(user.username)}`}
+              className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+            >
+              View public profile
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -77,7 +73,7 @@ async function Profile() {
           <PasswordForm />
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

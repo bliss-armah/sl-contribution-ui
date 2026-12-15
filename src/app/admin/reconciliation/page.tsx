@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
-import { LogoutButton } from "@/components/logout-button";
 import { ReconciliationView } from "@/components/reconciliation-report";
 import { SiteShell } from "@/components/ui";
 import { fetchReconciliation } from "@/lib/admin";
@@ -20,7 +19,6 @@ async function Reconciliation() {
             Local contribution records compared with Paystack transactions.
           </p>
         </div>
-        <LogoutButton />
       </div>
       <AdminNav current="/admin/reconciliation" />
     </>

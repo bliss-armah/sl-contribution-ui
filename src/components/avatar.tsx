@@ -19,11 +19,14 @@ export function Avatar({
   displayName,
   avatarUrl,
   size = "md",
+  onDark = false,
 }: {
   displayName: string;
   avatarUrl: string | null;
   size?: keyof typeof SIZES;
+  onDark?: boolean;
 }) {
+  const ring = onDark ? "ring-cream-fixed/40" : "ring-accent-line";
   const src = avatarSrc(avatarUrl);
   if (src) {
     return (
@@ -31,14 +34,14 @@ export function Avatar({
       <img
         src={src}
         alt=""
-        className={`${SIZES[size]} shrink-0 rounded-full object-cover ring-2 ring-accent-line`}
+        className={`${SIZES[size]} shrink-0 rounded-full object-cover ring-2 ${ring}`}
       />
     );
   }
   return (
     <span
       aria-hidden="true"
-      className={`${SIZES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-ink-fixed font-semibold text-cream-fixed ring-2 ring-accent-line`}
+      className={`${SIZES[size]} inline-flex shrink-0 items-center justify-center rounded-full bg-ink-fixed font-semibold text-cream-fixed ring-2 ${ring}`}
     >
       {initials(displayName)}
     </span>

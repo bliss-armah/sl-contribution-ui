@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin-nav";
 import { ContributionsTable } from "@/components/contributions-table";
-import { LogoutButton } from "@/components/logout-button";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { SiteShell, StatusBadge } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
@@ -126,7 +125,6 @@ function Header({ title }: { title: string }) {
         </Link>
         <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]">{title}</h1>
       </div>
-      <LogoutButton />
     </div>
   );
 }
