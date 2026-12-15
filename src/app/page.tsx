@@ -262,26 +262,26 @@ export default function Home() {
             </h2>
           </div>
         </Reveal>
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
+        <ol className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title}>
+            <li key={step.title} className={index === 2 ? "col-span-2 md:col-span-1" : undefined}>
               <Reveal
                 delay={index * 0.08}
-                className="relative h-full rounded-[2rem] bg-paper p-8 shadow-card"
+                className="relative h-full rounded-[1.5rem] bg-paper p-5 shadow-card sm:rounded-[2rem] sm:p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute right-7 top-6 text-[28px] font-semibold tracking-[-0.02em] text-faint"
+                  className="absolute right-5 top-4 text-[22px] sm:right-7 sm:top-6 sm:text-[28px] font-semibold tracking-[-0.02em] text-faint"
                 >
                   {index + 1}
                 </span>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
-                  <step.icon aria-hidden="true" className="h-6 w-6" />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink-fixed sm:h-12 sm:w-12 text-cream-fixed">
+                  <step.icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
                 </span>
-                <h3 className="mt-5 text-[20px] font-semibold tracking-[-0.01em]">
+                <h3 className="mt-4 text-[16px] font-semibold tracking-[-0.01em] sm:mt-5 sm:text-[20px]">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-[15px] leading-[1.55] text-ink-soft">
+                <p className="mt-1.5 text-[13px] leading-[1.5] text-ink-soft sm:text-[15px] sm:leading-[1.55]">
                   {step.body}
                 </p>
               </Reveal>
