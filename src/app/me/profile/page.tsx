@@ -8,6 +8,7 @@ import {
   ProfileForm,
 } from "@/components/profile-forms";
 import { SiteShell } from "@/components/ui";
+import { formatDateShort } from "@/lib/format";
 import { requireUser } from "@/lib/users";
 
 export const metadata: Metadata = {
@@ -49,6 +50,9 @@ async function Profile() {
             Edit profile
           </h1>
           <p className="truncate text-[15px] text-ink-soft">@{user.username}</p>
+          <p className="mt-1.5 inline-flex rounded-full bg-paper px-3 py-1 text-[13px] font-semibold text-ink-soft">
+            Member since {formatDateShort(user.createdAt)}
+          </p>
           <Link
             href={`/u/${encodeURIComponent(user.username)}`}
             className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"

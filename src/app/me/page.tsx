@@ -5,7 +5,7 @@ import { StarMark } from "@/components/brand";
 import { ClaimForm } from "@/components/claim-form";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { ContributionStatusBadge, SiteShell } from "@/components/ui";
-import { formatDateShort, formatDateTime, formatGhs } from "@/lib/format";
+import { formatDateTime, formatGhs } from "@/lib/format";
 import {
   fetchMyContributions,
   fetchMyStats,
@@ -19,9 +19,17 @@ export const metadata: Metadata = {
 
 const PAGE_LIMIT = 20;
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function StatCard({
+  label,
+  value,
+  className = "",
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
   return (
-    <div className="rounded-[2rem] bg-paper p-5 shadow-card sm:p-6">
+    <div className={`rounded-[2rem] bg-paper p-5 shadow-card sm:p-6 ${className}`}>
       <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-accent-deep">{label}</dt>
       <dd className="mt-2 break-words text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
         {value}
@@ -59,31 +67,21 @@ async function MySpace({
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
-          <p className="text-[15px] font-medium text-ink-soft">Welcome back</p>
-          <h1 className="mt-1 break-words text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
-            Hello, {firstName}
-          </h1>
-        </div>
-        <Link
-          href="/me/profile"
-          className="inline-flex min-h-11 items-center rounded-full bg-paper px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-sand"
-        >
-          Edit profile
-        </Link>
-      </header>
+      <h1 className="break-words text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] md:text-[40px]">
+        Hello, {firstName}
+      </h1>
 
-      <section aria-labelledby="my-stats" className="mt-10">
-        <h2 id="my-stats" className="text-3xl font-semibold tracking-tight">
+      <section aria-labelledby="my-stats" className="mt-8">
+        <h2 id="my-stats" className="text-2xl font-semibold tracking-tight">
           Your giving
         </h2>
         {stats ? (
           <>
-            <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               <StatCard
                 label="Total given"
                 value={formatGhs(stats.totalGivenPesewas)}
+                className="col-span-2 sm:col-span-1"
               />
               <StatCard
                 label="Contributions"
@@ -92,14 +90,6 @@ async function MySpace({
               <StatCard
                 label="Causes supported"
                 value={String(stats.campaignsSupported)}
-              />
-              <StatCard
-                label="Member since"
-                value={
-                  stats.memberSince
-                    ? formatDateShort(stats.memberSince)
-                    : formatDateShort(user.createdAt)
-                }
               />
             </dl>
             <h3 className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep">
@@ -134,7 +124,7 @@ async function MySpace({
       <section aria-labelledby="my-contributions" className="mt-12">
         <h2
           id="my-contributions"
-          className="text-3xl font-semibold tracking-tight"
+          className="text-2xl font-semibold tracking-tight"
         >
           My contributions
         </h2>
@@ -213,7 +203,7 @@ async function MySpace({
         aria-labelledby="claim"
         className="mt-14 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2 id="claim" className="text-3xl font-semibold tracking-tight">
+        <h2 id="claim" className="text-2xl font-semibold tracking-tight">
           Claim a guest contribution
         </h2>
         <p className="mt-3 max-w-xl text-base leading-7 text-ink-soft">

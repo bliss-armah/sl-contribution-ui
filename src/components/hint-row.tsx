@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Info } from "lucide-react";
 
@@ -15,18 +15,26 @@ export function HintRow({
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   return (
-    <div>
+    <div ref={rootRef} className="relative">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0 flex-1">{children}</div>
         <button
@@ -45,7 +53,8 @@ export function HintRow({
       {open ? (
         <div
           id={panelId}
-          className="mt-2 rounded-2xl bg-sand px-4 py-3 text-sm leading-6 text-ink-soft"
+          role="note"
+          className="absolute inset-x-0 top-full z-30 mt-1 rounded-2xl bg-ink-fixed px-4 py-3 text-sm leading-6 text-cream-fixed shadow-lift"
         >
           {hint}
         </div>
