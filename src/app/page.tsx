@@ -301,16 +301,16 @@ export default function Home() {
         className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8"
       >
         <Reveal>
-          <ul className="grid gap-x-8 gap-y-8 rounded-[2rem] bg-paper p-8 shadow-card sm:grid-cols-2 sm:p-10 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-7 rounded-[1.5rem] bg-paper p-6 shadow-card sm:gap-x-8 sm:gap-y-8 sm:rounded-[2rem] sm:p-10 lg:grid-cols-4">
             {TRUST_POINTS.map((point) => (
               <li key={point.title}>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream text-accent-deep">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cream sm:h-11 sm:w-11 text-accent-deep">
                   <point.icon aria-hidden="true" className="h-5 w-5" />
                 </span>
-                <span className="mt-4 block text-[15px] font-semibold text-ink">
+                <span className="mt-3 block text-[14px] font-semibold text-ink sm:mt-4 sm:text-[15px]">
                   {point.title}
                 </span>
-                <span className="mt-1 block text-[15px] leading-[1.55] text-ink-soft">
+                <span className="mt-1 block text-[13px] leading-[1.5] text-ink-soft sm:text-[15px] sm:leading-[1.55]">
                   {point.body}
                 </span>
               </li>
