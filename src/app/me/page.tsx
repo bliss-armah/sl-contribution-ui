@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Avatar } from "@/components/avatar";
-import { Eyebrow, StarMark } from "@/components/brand";
+import { StarMark } from "@/components/brand";
 import { ClaimForm } from "@/components/claim-form";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { ContributionStatusBadge, SiteShell } from "@/components/ui";
@@ -55,40 +54,25 @@ async function MySpace({
     fetchMyStats(token),
     fetchMyContributions(token, { limit: PAGE_LIMIT, offset }),
   ]);
+  const firstName = user.displayName.trim().split(/\s+/)[0] || user.displayName;
   const earnedBadges = stats?.badges.filter((badge) => badge.earned) ?? [];
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-5 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
-        <Avatar
-          displayName={user.displayName}
-          avatarUrl={user.avatarUrl}
-          size="xl"
-        />
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="min-w-0">
-          <Eyebrow tone="dark">My space</Eyebrow>
-          <h1 className="mt-2 truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
-            {user.displayName}
+          <p className="text-[15px] font-medium text-ink-soft">Welcome back</p>
+          <h1 className="mt-1 break-words text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
+            Hello, {firstName}
           </h1>
-          <p className="mt-2 text-sm font-medium text-cream-fixed/75">
-            @{user.username}
-          </p>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-            <Link
-              href="/me/profile"
-              className="inline-flex min-h-11 items-center rounded-full bg-cream-fixed px-5 py-2 text-sm font-semibold text-ink-fixed no-underline"
-            >
-              Edit profile
-            </Link>
-            <Link
-              href={`/u/${encodeURIComponent(user.username)}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-cream-fixed/40 px-4 py-2 text-sm font-semibold text-cream-fixed no-underline"
-            >
-              View public profile
-            </Link>
-          </p>
         </div>
-      </div>
+        <Link
+          href="/me/profile"
+          className="inline-flex min-h-11 items-center rounded-full bg-paper px-5 text-[15px] font-semibold text-ink transition-colors hover:bg-sand"
+        >
+          Edit profile
+        </Link>
+      </header>
 
       <section aria-labelledby="my-stats" className="mt-10">
         <h2 id="my-stats" className="text-3xl font-semibold tracking-tight">

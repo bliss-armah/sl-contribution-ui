@@ -90,11 +90,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                       Refund Policy
                     </Link>
                   </li>
-                  <li>
-                    <Link href="/admin" className="inline-flex min-h-11 items-center text-faint transition-colors hover:text-ink">
-                      Admin
-                    </Link>
-                  </li>
                 </ul>
               </nav>
             </div>

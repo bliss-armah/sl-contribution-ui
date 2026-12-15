@@ -7,6 +7,7 @@ import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import type { ApiFieldError } from "@/lib/types";
 import { StarMark } from "./brand";
+import { PasswordInput } from "./password-input";
 import { inputClassName, labelClassName, primaryButtonClassName } from "./ui";
 
 /**
@@ -150,14 +151,12 @@ export function AuthForm({
           <label htmlFor="password" className={labelClassName}>
             Password
           </label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete={isRegister ? "new-password" : "current-password"}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
           />
           {fieldErrorList("password")}
         </div>

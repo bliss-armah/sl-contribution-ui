@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { StarMark } from "@/components/brand";
+import { PasswordInput } from "@/components/password-input";
 import {
   SiteShell,
   inputClassName,
@@ -70,14 +71,12 @@ export default function AdminLoginPage() {
             <label htmlFor="password" className={labelClassName}>
               Password
             </label>
-            <input
+            <PasswordInput
               id="password"
-              type="password"
               autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`${inputClassName} mt-1.5`}
             />
           </div>
           {error ? (

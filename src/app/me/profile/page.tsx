@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Avatar } from "@/components/avatar";
 import {
   AvatarUpload,
   PasswordForm,
@@ -31,24 +32,38 @@ async function Profile() {
   const { user } = session;
   return (
     <>
-      <p className="text-sm font-medium">
-        <Link href="/me" className="underline underline-offset-4">
-          Back to my space
-        </Link>
-      </p>
-      <h1 className="mt-3 text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
-        Profile
-      </h1>
-      <p className="mt-3 text-base leading-7 text-ink-soft">
-        Signed in as {user.email}.
-      </p>
+      <Link
+        href="/me"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-ink-soft underline underline-offset-4"
+      >
+        Back to my space
+      </Link>
+      <div className="mt-2 flex items-center gap-4">
+        <Avatar
+          displayName={user.displayName}
+          avatarUrl={user.avatarUrl}
+          size="lg"
+        />
+        <div className="min-w-0">
+          <h1 className="truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
+            Edit profile
+          </h1>
+          <p className="truncate text-[15px] text-ink-soft">@{user.username}</p>
+          <Link
+            href={`/u/${encodeURIComponent(user.username)}`}
+            className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+          >
+            View public profile
+          </Link>
+        </div>
+      </div>
 
-      <section aria-labelledby="profile-details" className="mt-10 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8">
-        <h2
-          id="profile-details"
-          className="text-2xl font-semibold tracking-tight"
-        >
-          Your details
+      <section
+        aria-labelledby="profile-details"
+        className="mt-6 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
+      >
+        <h2 id="profile-details" className="text-xl font-semibold tracking-tight">
+          Details
         </h2>
         <div className="mt-5">
           <ProfileForm user={user} />
@@ -57,10 +72,10 @@ async function Profile() {
 
       <section
         aria-labelledby="profile-avatar"
-        className="mt-8 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
+        className="mt-6 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2 id="profile-avatar" className="text-2xl font-semibold tracking-tight">
-          Avatar
+        <h2 id="profile-avatar" className="text-xl font-semibold tracking-tight">
+          Photo
         </h2>
         <div className="mt-5">
           <AvatarUpload user={user} />
@@ -69,12 +84,9 @@ async function Profile() {
 
       <section
         aria-labelledby="profile-password"
-        className="mt-8 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
+        className="mt-6 rounded-[2rem] bg-paper p-6 shadow-card sm:p-8"
       >
-        <h2
-          id="profile-password"
-          className="text-2xl font-semibold tracking-tight"
-        >
+        <h2 id="profile-password" className="text-xl font-semibold tracking-tight">
           Password
         </h2>
         <div className="mt-5 max-w-sm">

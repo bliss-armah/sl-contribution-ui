@@ -3,10 +3,12 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { avatarSrc, parseApiError } from "@/lib/api";
-import { initials } from "@/lib/format";
+import { parseApiError } from "@/lib/api";
 import type { ApiFieldError, User } from "@/lib/types";
+import { HintRow } from "./hint-row";
+import { PasswordInput } from "./password-input";
 import {
+  inkButtonClassName,
   inputClassName,
   labelClassName,
   primaryButtonClassName,
@@ -144,9 +146,14 @@ export function ProfileForm({ user }: { user: User }) {
           <FieldErrors errors={fieldErrors} field="displayName" />
         </div>
         <div>
-          <label htmlFor="profile-username" className={labelClassName}>
-            Username
-          </label>
+          <HintRow
+            label="About usernames"
+            hint={`Your public profile lives at /u/${username.trim() || "username"}. Use lowercase letters, numbers and underscores, 3 to 30 characters.`}
+          >
+            <label htmlFor="profile-username" className={labelClassName}>
+              Username
+            </label>
+          </HintRow>
           <input
             id="profile-username"
             type="text"
@@ -157,32 +164,25 @@ export function ProfileForm({ user }: { user: User }) {
             onChange={(e) => setUsername(e.target.value)}
             className={`${inputClassName} mt-1.5`}
           />
-          <p className="mt-1.5 text-sm text-muted">
-            Your public profile lives at /u/{username.trim() || "username"}.
-            Lowercase letters, numbers and underscores, 3 to 30 characters.
-          </p>
           <FieldErrors errors={fieldErrors} field="username" />
         </div>
         <div>
-          <label className="flex items-start gap-3">
-            <input
-              type="checkbox"
-              checked={leaderboardOptOut}
-              onChange={(e) => setLeaderboardOptOut(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-ink"
-            />
-            <span className="text-sm leading-6">
-              <span className="font-medium">Hide me from leaderboards</span>
-              <span className="block text-muted">
-                By default your display name, avatar and total given appear
-                on the global and campaign leaderboards, and your total and
-                badges show on your public profile. Turn this on to hide
-                yourself from leaderboards and hide your total and badges
-                on your profile. Your name and avatar stay visible on your
-                profile page.
+          <HintRow
+            label="About leaderboard visibility"
+            hint="By default your display name, avatar and total given appear on the global and campaign leaderboards, and your total and badges show on your public profile. Turn this on to hide yourself from leaderboards and hide your total and badges on your profile. Your name and avatar stay visible on your profile page."
+          >
+            <label className="flex min-h-11 items-center gap-3">
+              <input
+                type="checkbox"
+                checked={leaderboardOptOut}
+                onChange={(e) => setLeaderboardOptOut(e.target.checked)}
+                className="h-5 w-5 shrink-0 accent-ink"
+              />
+              <span className="text-[15px] font-medium">
+                Hide me from leaderboards
               </span>
-            </span>
-          </label>
+            </label>
+          </HintRow>
           <FieldErrors errors={fieldErrors} field="leaderboardOptOut" />
         </div>
       </div>
@@ -306,32 +306,26 @@ export function AvatarUpload({ user }: { user: User }) {
     }
   }
 
-  const currentSrc = preview ?? avatarSrc(user.avatarUrl);
-
   return (
     <form onSubmit={submit} noValidate>
-      <div className="flex items-center gap-4">
-        {currentSrc ? (
-          // Plain img: preview is a blob URL, saved avatars live on the
-          // API origin; neither fits next/image remote config.
+      <div className="flex flex-col gap-4">
+        {preview ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={currentSrc}
-            alt=""
+            src={preview}
+            alt="Selected photo preview"
             className="h-20 w-20 shrink-0 rounded-full object-cover"
           />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink-fixed text-2xl font-semibold text-cream-fixed ring-2 ring-accent-line"
+        ) : null}
+        <div className="min-w-0">
+          <HintRow
+            label="About profile photos"
+            hint="JPEG, PNG or WebP, up to 2 MB. Shown next to your name on leaderboards."
           >
-            {initials(user.displayName)}
-          </span>
-        )}
-        <div>
-          <label htmlFor="avatar-file" className={labelClassName}>
-            Profile photo
-          </label>
+            <label htmlFor="avatar-file" className={labelClassName}>
+              Profile photo
+            </label>
+          </HintRow>
           <input
             ref={inputRef}
             id="avatar-file"
@@ -340,10 +334,6 @@ export function AvatarUpload({ user }: { user: User }) {
             onChange={(e) => pick(e.target.files?.[0] ?? null)}
             className="mt-1.5 block min-h-11 w-full text-base text-ink-soft file:mr-3 file:min-h-11 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-4 file:py-2.5 file:text-base file:font-medium file:text-ink"
           />
-          <p className="mt-1.5 text-sm text-muted">
-            JPEG, PNG or WebP, up to 2 MB. Shown next to your name on
-            leaderboards.
-          </p>
         </div>
       </div>
       {success ? <Notice kind="success">Avatar updated.</Notice> : null}
@@ -353,7 +343,7 @@ export function AvatarUpload({ user }: { user: User }) {
         <button
           type="submit"
           disabled={busy || deleting || !file}
-          className={secondaryButtonClassName}
+          className={inkButtonClassName}
         >
           {busy ? "Uploading…" : "Upload avatar"}
         </button>
@@ -362,7 +352,7 @@ export function AvatarUpload({ user }: { user: User }) {
             type="button"
             disabled={busy || deleting}
             onClick={removeAvatar}
-            className={secondaryButtonClassName}
+            className={`${secondaryButtonClassName} border border-line-strong`}
           >
             {deleting ? "Removing…" : "Remove avatar"}
           </button>
@@ -448,14 +438,12 @@ export function PasswordForm() {
           <label htmlFor="current-password" className={labelClassName}>
             Current password
           </label>
-          <input
+          <PasswordInput
             id="current-password"
-            type="password"
             autoComplete="current-password"
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
           />
           <FieldErrors errors={fieldErrors} field="currentPassword" />
         </div>
@@ -463,14 +451,12 @@ export function PasswordForm() {
           <label htmlFor="new-password" className={labelClassName}>
             New password
           </label>
-          <input
+          <PasswordInput
             id="new-password"
-            type="password"
             autoComplete="new-password"
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
           />
           <FieldErrors errors={fieldErrors} field="newPassword" />
         </div>
@@ -478,14 +464,12 @@ export function PasswordForm() {
           <label htmlFor="confirm-password" className={labelClassName}>
             Confirm new password
           </label>
-          <input
+          <PasswordInput
             id="confirm-password"
-            type="password"
             autoComplete="new-password"
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
           />
           <FieldErrors errors={fieldErrors} field="confirmPassword" />
         </div>
@@ -495,7 +479,7 @@ export function PasswordForm() {
       <button
         type="submit"
         disabled={busy}
-        className={`${secondaryButtonClassName} mt-6`}
+        className={`${inkButtonClassName} mt-6`}
       >
         {busy ? "Changing…" : "Change password"}
       </button>
