@@ -338,7 +338,7 @@ export function AvatarUpload({ user }: { user: User }) {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => pick(e.target.files?.[0] ?? null)}
-            className="mt-1.5 block w-full text-sm text-ink-soft file:mr-3 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-ink"
+            className="mt-1.5 block min-h-11 w-full text-base text-ink-soft file:mr-3 file:min-h-11 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-4 file:py-2.5 file:text-base file:font-medium file:text-ink"
           />
           <p className="mt-1.5 text-sm text-muted">
             JPEG, PNG or WebP, up to 2 MB. Shown next to your name on

@@ -20,7 +20,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
       >
         <CampaignCover photoUrl={campaign.photoUrl} />
         {campaign.category ? (
-          <span className="absolute left-4 top-4 rounded-full bg-cream-fixed/95 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-fixed">
+          <span className="absolute left-4 top-4 rounded-full bg-cream-fixed/95 px-3 py-1 text-[13px] font-semibold uppercase tracking-wide text-ink-fixed">
             {campaign.category}
           </span>
         ) : null}

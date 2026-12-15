@@ -67,7 +67,7 @@ export function KillSwitch({ enabled }: { enabled: boolean }) {
             setError(null);
             setConfirming(true);
           }}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${
+          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[''] ${
             enabled
               ? "bg-green"
               : "bg-line-strong"

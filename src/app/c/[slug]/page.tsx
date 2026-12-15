@@ -122,7 +122,7 @@ export default async function CampaignPage({
               starClassName="h-24 w-24"
             />
             {campaign.category ? (
-              <span className="absolute left-5 top-5 rounded-full bg-cream-fixed/95 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-fixed">
+              <span className="absolute left-5 top-5 rounded-full bg-cream-fixed/95 px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-wide text-ink-fixed">
                 {campaign.category}
               </span>
             ) : null}

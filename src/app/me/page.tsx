@@ -6,7 +6,7 @@ import { Eyebrow, StarMark } from "@/components/brand";
 import { ClaimForm } from "@/components/claim-form";
 import { Pagination, parseOffset } from "@/components/pagination";
 import { ContributionStatusBadge, SiteShell } from "@/components/ui";
-import { formatDate, formatDateTime, formatGhs } from "@/lib/format";
+import { formatDateShort, formatDateTime, formatGhs } from "@/lib/format";
 import {
   fetchMyContributions,
   fetchMyStats,
@@ -23,8 +23,8 @@ const PAGE_LIMIT = 20;
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[2rem] bg-paper p-5 shadow-card sm:p-6">
-      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">
+      <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-accent-deep">{label}</dt>
+      <dd className="mt-2 break-words text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
         {value}
       </dd>
     </div>
@@ -76,7 +76,7 @@ async function MySpace({
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
             <Link
               href="/me/profile"
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-on-accent no-underline"
+              className="inline-flex min-h-11 items-center rounded-full bg-cream-fixed px-5 py-2 text-sm font-semibold text-ink-fixed no-underline"
             >
               Edit profile
             </Link>
@@ -113,8 +113,8 @@ async function MySpace({
                 label="Member since"
                 value={
                   stats.memberSince
-                    ? formatDate(stats.memberSince)
-                    : formatDate(user.createdAt)
+                    ? formatDateShort(stats.memberSince)
+                    : formatDateShort(user.createdAt)
                 }
               />
             </dl>
@@ -208,7 +208,7 @@ async function MySpace({
                     <ContributionStatusBadge status={contribution.status} />
                     {contribution.anonymous ? <span>Anonymous</span> : null}
                     <span>{formatDateTime(contribution.createdAt)}</span>
-                    <span className="font-mono text-xs">
+                    <span className="font-mono text-[13px]">
                       Ref {contribution.reference}
                     </span>
                   </div>

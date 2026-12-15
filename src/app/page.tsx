@@ -180,7 +180,7 @@ async function LeaderboardTeaser() {
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
       {/* Hero: clean mobbin stage, rotating slot-machine icon. */}
       <section className="mx-auto w-full max-w-6xl overflow-x-clip px-5 pb-16 pt-16 sm:px-8 md:pt-20">
         <div className="flex flex-col items-center gap-7 text-center">

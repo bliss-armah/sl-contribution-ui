@@ -32,6 +32,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full">
         <div className="flex min-h-full flex-1 flex-col bg-cream font-sans text-ink">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-on-accent"
+          >
+            Skip to content
+          </a>
           <MotionProvider>
             <SiteHeader />
             {children}
@@ -48,19 +54,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
               <nav aria-label="Explore">
                 <p className="text-[15px] font-semibold text-ink">Explore</p>
-                <ul className="mt-4 space-y-2.5 text-[15px]">
+                <ul className="mt-3 space-y-0 text-[15px]">
                   <li>
-                    <Link href="/" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       Active contributions
                     </Link>
                   </li>
                   <li>
-                    <Link href="/leaderboard" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/leaderboard" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       Leaderboard
                     </Link>
                   </li>
                   <li>
-                    <Link href="/me" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/me" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       My space
                     </Link>
                   </li>
@@ -68,24 +74,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </nav>
               <nav aria-label="Policies">
                 <p className="text-[15px] font-semibold text-ink">Policies</p>
-                <ul className="mt-4 space-y-2.5 text-[15px]">
+                <ul className="mt-3 space-y-0 text-[15px]">
                   <li>
-                    <Link href="/terms" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/terms" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       Terms
                     </Link>
                   </li>
                   <li>
-                    <Link href="/privacy" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/privacy" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       Privacy
                     </Link>
                   </li>
                   <li>
-                    <Link href="/refund-policy" className="inline-block py-1 text-ink-soft transition-colors hover:text-ink">
+                    <Link href="/refund-policy" className="inline-flex min-h-11 items-center text-ink-soft transition-colors hover:text-ink">
                       Refund Policy
                     </Link>
                   </li>
                   <li>
-                    <Link href="/admin" className="inline-block py-1 text-faint transition-colors hover:text-ink">
+                    <Link href="/admin" className="inline-flex min-h-11 items-center text-faint transition-colors hover:text-ink">
                       Admin
                     </Link>
                   </li>

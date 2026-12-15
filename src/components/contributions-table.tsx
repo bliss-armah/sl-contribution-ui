@@ -192,7 +192,7 @@ function ContributionRow({
       <td className="px-4 py-3">
         <span className="font-medium">{contribution.name}</span>
         {contribution.anonymous ? (
-          <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-xs text-ink-soft">
+          <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-[13px] text-ink-soft">
             Anonymous publicly
           </span>
         ) : null}
@@ -210,7 +210,7 @@ function ContributionRow({
           {(revealed ? revealed.email : contribution.email) || "—"}
         </span>
         {revealed ? (
-          <span className="mt-1 block text-xs text-muted">
+          <span className="mt-1 block text-[13px] text-muted">
             Reveal recorded in the audit log.
           </span>
         ) : contribution.id ? (
@@ -241,7 +241,7 @@ function ContributionRow({
       <td className="px-4 py-3 text-right">
         {fee !== null ? formatGhs(fee) : "—"}
         {contribution.feeDrift ? (
-          <span className="mt-1 block rounded-full bg-accent-bg px-2 py-0.5 text-center text-xs font-medium text-accent-deep">
+          <span className="mt-1 block rounded-full bg-accent-bg px-2 py-0.5 text-center text-[13px] font-medium text-accent-deep">
             Fee drift
           </span>
         ) : null}

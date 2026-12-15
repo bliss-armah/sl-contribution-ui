@@ -82,7 +82,7 @@ async function CampaignContributions({
           {campaign.status === "active" ? (
             <Link
               href={`/c/${campaign.slug}`}
-              className="font-medium text-ink underline underline-offset-4"
+              className="inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4"
             >
               View public page
             </Link>
@@ -120,7 +120,7 @@ function Header({ title }: { title: string }) {
       <div>
         <Link
           href="/admin"
-          className="text-sm font-medium underline underline-offset-4"
+          className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
         >
           Back to contributions
         </Link>

@@ -26,9 +26,9 @@
   --card: #f4f4f4;
   --bg-soft: #ededed;
   --ink: #141414;
-  --ink-soft: #707070;
-  --muted: #707070;
-  --faint: #878787;
+  --ink-soft: #626262;
+  --muted: #626262;
+  --faint: #767676;
   --line: rgba(0, 0, 0, 0.07);
   --line-strong: rgba(0, 0, 0, 0.16);
   --glass: rgba(255, 255, 255, 0.9);
@@ -156,7 +156,7 @@
   table thead th {
     background: var(--bg-soft);
     color: var(--ink-soft);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;

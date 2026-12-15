@@ -2,7 +2,7 @@ import { avatarSrc } from "@/lib/api";
 import { initials } from "@/lib/format";
 
 const SIZES = {
-  sm: "h-9 w-9 text-xs",
+  sm: "h-9 w-9 text-[13px]",
   md: "h-11 w-11 text-sm",
   lg: "h-20 w-20 text-2xl",
   xl: "h-24 w-24 text-3xl",

@@ -241,11 +241,19 @@ export function ContributeForm({
     }
   }
 
+  function fieldProps(field: string) {
+    const invalid = fieldErrors.some((e) => e.field === field);
+    return {
+      "aria-invalid": invalid || undefined,
+      "aria-describedby": invalid ? `error-${field}` : undefined,
+    };
+  }
+
   function fieldErrorList(field: string) {
     const errors = fieldErrors.filter((e) => e.field === field);
     if (errors.length === 0) return null;
     return (
-      <ul className="mt-1.5 text-sm font-medium text-red">
+      <ul id={`error-${field}`} role="alert" className="mt-1.5 text-sm font-medium text-red">
         {errors.map((e, i) => (
           <li key={i}>{e.message}</li>
         ))}
@@ -349,6 +357,7 @@ export function ContributeForm({
           </label>
           <input
             id="custom-amount"
+{...fieldProps("amount")}
             type="text"
             inputMode="decimal"
             enterKeyHint="next"
@@ -398,6 +407,7 @@ export function ContributeForm({
           </label>
           <input
             id="contributor-name"
+{...fieldProps("name")}
             type="text"
             autoComplete="name"
             autoCapitalize="words"
@@ -418,6 +428,7 @@ export function ContributeForm({
             </label>
             <input
               id="contributor-phone"
+{...fieldProps("phone")}
               type="tel"
               autoComplete="tel"
               enterKeyHint="next"
@@ -435,6 +446,7 @@ export function ContributeForm({
             </label>
             <input
               id="contributor-email"
+{...fieldProps("email")}
               type="email"
               autoComplete="email"
               autoCapitalize="none"
@@ -463,6 +475,7 @@ export function ContributeForm({
           </label>
           <textarea
             id="contributor-message"
+{...fieldProps("message")}
             rows={2}
             maxLength={500}
             placeholder="A few words of encouragement"

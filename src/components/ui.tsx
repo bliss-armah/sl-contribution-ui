@@ -18,6 +18,8 @@ export function SiteShell({
 }) {
   return (
     <main
+      id="main-content"
+      tabIndex={-1}
       className={`mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 py-10 sm:px-8 sm:py-14 ${className}`}
     >
       {children}
@@ -67,7 +69,7 @@ export function ProgressBar({
 }
 
 const badgeBase =
-  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize";
+  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold capitalize";
 
 const STATUS_STYLES: Record<CampaignStatus, string> = {
   draft: "bg-sand text-ink-soft",
