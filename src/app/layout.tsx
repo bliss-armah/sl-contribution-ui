@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
+import { Suspense } from "react";
 import { MotionProvider } from "@/components/motion";
 import { SiteHeader } from "@/components/site-header";
 import { SiteStarField } from "@/components/site-star-field";
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full">
         <div className="flex min-h-full flex-1 flex-col font-sans text-ink">
-          <SiteStarField />
+          <Suspense fallback={null}>
+            <SiteStarField />
+          </Suspense>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-on-accent"
