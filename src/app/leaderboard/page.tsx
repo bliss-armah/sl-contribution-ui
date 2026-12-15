@@ -30,16 +30,16 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
   const [first, second, third] = entries;
   const places = [
     { entry: second, label: "2nd", height: "order-2 sm:order-none sm:mt-10", ring: "ring-line" },
-    { entry: first, label: "1st", height: "order-1 sm:order-none", ring: "ring-cream-fixed/70" },
+    { entry: first, label: "1st", height: "order-1 col-span-2 sm:col-span-1 sm:order-none", ring: "ring-cream-fixed/70" },
     { entry: third, label: "3rd", height: "order-3 sm:order-none sm:mt-14", ring: "ring-line-strong" },
   ].filter((place) => place.entry);
 
   return (
-    <ol className="grid items-start gap-4 sm:grid-cols-3">
+    <ol className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4">
       {places.map(({ entry, label, height, ring }) => (
         <li
           key={`${entry.rank}-${entry.username ?? entry.displayName}`}
-          className={`${height} rounded-[2rem] border px-5 py-7 text-center shadow-card ${
+          className={`${height} rounded-[1.75rem] border px-3 py-5 text-center sm:rounded-[2rem] sm:px-5 sm:py-7 shadow-card ${
             entry.rank === 1
               ? "border-ink-fixed bg-ink-fixed text-cream-fixed"
               : "border-line bg-paper text-ink"
@@ -70,17 +70,17 @@ function Podium({ entries }: { entries: LeaderboardEntry[] }) {
           {entry.username ? (
             <Link
               href={`/u/${encodeURIComponent(entry.username)}`}
-              className="mt-1.5 block truncate text-2xl font-semibold tracking-[-0.02em] hover:underline"
+              className="mt-1.5 block truncate text-xl font-semibold sm:text-2xl tracking-[-0.02em] hover:underline"
             >
               {entry.displayName}
             </Link>
           ) : (
-            <p className="mt-1.5 truncate text-2xl font-semibold tracking-[-0.02em]">
+            <p className="mt-1.5 truncate text-xl font-semibold sm:text-2xl tracking-[-0.02em]">
               {entry.displayName}
             </p>
           )}
           <p
-            className={`mt-1 text-xl font-semibold tracking-[-0.02em] ${
+            className={`mt-1 text-lg font-semibold tracking-[-0.02em] sm:text-xl ${
               entry.rank === 1 ? "text-cream-fixed" : "text-accent-deep"
             }`}
           >
@@ -112,7 +112,7 @@ async function Board({
   return (
     <>
       <div
-        className="mt-8 inline-flex flex-wrap gap-1 self-start rounded-full bg-paper p-1.5 shadow-card"
+        className="mt-6 flex w-full gap-1 self-start sm:mt-8 sm:inline-flex sm:w-auto sm:flex-wrap rounded-full bg-paper p-1.5 shadow-card"
         role="tablist"
         aria-label="Leaderboard period"
       >
@@ -125,7 +125,7 @@ async function Board({
               role="tab"
               aria-selected={active}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+              className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2.5 sm:flex-none sm:px-5 text-sm font-semibold transition ${
                 active
                   ? "bg-ink text-cream"
                   : "text-ink-soft hover:bg-sand hover:text-ink"
@@ -137,7 +137,7 @@ async function Board({
         })}
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8 sm:mt-10">
         {entries === null ? (
           <EmptyState title="The leaderboard could not be loaded">
             <p>Please try again shortly.</p>
@@ -190,10 +190,10 @@ export default function LeaderboardPage({
   return (
     <SiteShell>
       <Eyebrow>Star Legends</Eyebrow>
-      <h1 className="mt-3 text-[40px] md:text-[64px]">
+      <h1 className="mt-3 text-[34px] sm:text-[40px] md:text-[64px]">
         Leaderboard
       </h1>
-      <p className="mt-4 max-w-xl text-lg leading-8 text-ink-soft">
+      <p className="mt-3 max-w-xl text-base leading-7 sm:mt-4 sm:text-lg sm:leading-8 text-ink-soft">
         The people giving the most across Star Legends causes. Every cedi
         counts, and every name here earned its place.
       </p>

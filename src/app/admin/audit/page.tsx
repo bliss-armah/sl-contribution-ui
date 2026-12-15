@@ -22,7 +22,7 @@ async function Audit({
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Audit log</h1>
+          <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">Audit log</h1>
           <p className="mt-1 text-sm text-muted">
             Who did what, newest first. Includes contact reveals, refund
             decisions and the contributions switch.
@@ -63,23 +63,23 @@ async function Audit({
         </p>
       ) : (
         <>
-          <div className="mt-8 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
-            <table className="w-full min-w-[40rem] text-left text-sm">
+          <div className="mt-8 overflow-x-auto rounded-[1.5rem] sm:rounded-[2rem] bg-paper shadow-card">
+            <table className="w-full min-w-[34rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-sand text-muted">
-                  <th scope="col" className="px-4 py-3 font-medium">Actor</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Action</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Target</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Time</th>
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Actor</th>
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Action</th>
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Target</th>
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Time</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {page.entries.map((entry) => (
                   <tr key={entry.id} className="align-top">
-                    <td className="break-all px-4 py-3">
+                    <td className="break-all px-3 py-2.5 sm:px-4 sm:py-3">
                       {entry.actorEmail ?? "—"}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-2.5 sm:px-4 sm:py-3">
                       <span className="font-medium">
                         {entry.action.replace(/[._]/g, " ")}
                       </span>
@@ -87,7 +87,7 @@ async function Audit({
                         {entry.action}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-2.5 sm:px-4 sm:py-3">
                       {entry.targetType ? (
                         <>
                           <span>{entry.targetType.replace(/_/g, " ")}</span>
@@ -101,7 +101,7 @@ async function Audit({
                         "—"
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">
+                    <td className="whitespace-nowrap px-3 py-2.5 sm:px-4 sm:py-3 text-muted">
                       {formatDateTime(entry.createdAt)}
                     </td>
                   </tr>

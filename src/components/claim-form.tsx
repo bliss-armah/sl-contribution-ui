@@ -92,7 +92,7 @@ export function ClaimForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor="claim-reference" className={labelClassName}>
             Contribution reference
@@ -101,6 +101,10 @@ export function ClaimForm() {
             id="claim-reference"
             type="text"
             autoComplete="off"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             placeholder="e.g. SL-123456"
             value={reference}
@@ -117,6 +121,8 @@ export function ClaimForm() {
             id="claim-phone"
             type="tel"
             autoComplete="tel"
+            inputMode="tel"
+            enterKeyHint="go"
             required
             placeholder="024 123 4567"
             value={phone}
@@ -145,7 +151,7 @@ export function ClaimForm() {
       <button
         type="submit"
         disabled={busy}
-        className={`${inkButtonClassName} mt-5`}
+        className={`${inkButtonClassName} mt-5 min-h-[52px] w-full text-base sm:h-12 sm:w-auto sm:text-[15px]`}
       >
         {busy ? "Claiming…" : "Claim contribution"}
       </button>

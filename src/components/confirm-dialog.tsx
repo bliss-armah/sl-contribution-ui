@@ -34,7 +34,7 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-md rounded-[2rem] bg-paper p-7 text-ink shadow-lift"
+        className="w-full max-w-md rounded-[1.75rem] bg-paper p-6 text-ink shadow-lift sm:rounded-[2rem] sm:p-7"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
@@ -49,12 +49,12 @@ export function ConfirmDialog({
             {error}
           </div>
         ) : null}
-        <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <div className="mt-6 flex gap-2.5 sm:flex-wrap sm:justify-end sm:gap-3">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className={secondaryButtonClassName}
+            className={`${secondaryButtonClassName} flex-1 sm:flex-none`}
           >
             Cancel
           </button>
@@ -62,7 +62,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={primaryButtonClassName}
+            className={`${primaryButtonClassName} flex-1 sm:flex-none`}
           >
             {busy ? "Working…" : confirmLabel}
           </button>

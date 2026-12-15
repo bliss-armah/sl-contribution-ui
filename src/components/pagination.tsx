@@ -24,9 +24,9 @@ export function Pagination({
     return query ? `${basePath}?${query}` : basePath;
   };
   const linkClass =
-    "inline-block rounded-xl border border-line-strong px-3.5 py-2 text-sm font-medium";
+    "inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 py-2 text-sm font-medium";
   const disabledClass =
-    "inline-block rounded-xl border border-line px-3.5 py-2 text-sm font-medium text-faint";
+    "inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2 text-sm font-medium text-faint";
   return (
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-muted">

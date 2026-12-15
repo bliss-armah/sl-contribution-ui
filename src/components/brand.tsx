@@ -99,7 +99,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-[2rem] bg-paper px-6 py-12 text-center shadow-card">
+    <div className="rounded-[1.75rem] bg-paper px-5 py-9 text-center shadow-card sm:rounded-[2rem] sm:px-6 sm:py-12">
       <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent-bg text-accent-deep">
         <StarMark className="h-7 w-7" />
       </span>

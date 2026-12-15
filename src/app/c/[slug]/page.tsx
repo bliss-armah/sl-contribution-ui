@@ -129,11 +129,11 @@ export default async function CampaignPage({
             ) : null}
           </div>
 
-          <h1 className="order-2 mt-8 text-[40px] leading-[1.05] md:text-[56px]">
+          <h1 className="order-2 mt-6 text-[34px] leading-[1.08] sm:mt-8 sm:text-[40px] sm:leading-[1.05] md:text-[56px]">
             {campaign.title}
           </h1>
 
-          <Reveal className="order-3 mt-10">
+          <Reveal className="order-3 mt-8 sm:mt-10">
           <section aria-labelledby="story">
             <Eyebrow>The story</Eyebrow>
             <h2 id="story" className="sr-only">
@@ -148,7 +148,7 @@ export default async function CampaignPage({
                   key={i}
                   className={`whitespace-pre-line leading-8 text-ink-soft ${
                     i === 0
-                      ? "mt-4 text-lg leading-9 text-ink"
+                      ? "mt-4 text-base leading-8 text-ink sm:text-lg sm:leading-9"
                       : "mt-5 text-base"
                   }`}
                 >
@@ -160,25 +160,25 @@ export default async function CampaignPage({
 
           {campaign.recentContributors &&
           campaign.recentContributors.length > 0 ? (
-            <section aria-labelledby="recent-contributors" className="order-5 mt-12">
+            <section aria-labelledby="recent-contributors" className="order-5 mt-10 sm:mt-12">
               <Eyebrow>Latest gifts</Eyebrow>
               <h2
                 id="recent-contributors"
-                className="mt-3 text-3xl font-semibold tracking-tight"
+                className="mt-2.5 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl"
               >
                 Recent contributors
               </h2>
-              <ul className="mt-6 flex flex-col gap-3">
+              <ul className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:gap-3">
                 {campaign.recentContributors.map((contributor, i) => (
                   <li
                     key={`${contributor.createdAt}-${i}`}
-                    className="rounded-2xl bg-paper px-5 py-4 shadow-card"
+                    className="rounded-2xl bg-paper px-4 py-3.5 shadow-card sm:px-5 sm:py-4"
                   >
                     <div className="flex items-baseline justify-between gap-4">
                       <p className="font-semibold text-ink">
                         {contributor.name}
                       </p>
-                      <p className="shrink-0 text-lg font-semibold tracking-[-0.02em] text-accent-deep">
+                      <p className="shrink-0 text-base font-semibold sm:text-lg tracking-[-0.02em] text-accent-deep">
                         {formatGhs(contributor.amountPesewas)}
                       </p>
                     </div>
@@ -197,11 +197,11 @@ export default async function CampaignPage({
           ) : null}
 
           {topContributors && topContributors.length > 0 ? (
-            <section aria-labelledby="top-contributors" className="order-6 mt-12">
+            <section aria-labelledby="top-contributors" className="order-6 mt-10 sm:mt-12">
               <Eyebrow>Leading the way</Eyebrow>
               <h2
                 id="top-contributors"
-                className="mt-3 text-3xl font-semibold tracking-tight"
+                className="mt-2.5 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl"
               >
                 Top contributors
               </h2>
@@ -217,9 +217,9 @@ export default async function CampaignPage({
 
           <section
             aria-labelledby="share"
-            className="order-7 mt-12 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed sm:px-8"
+            className="order-7 mt-10 rounded-[1.75rem] bg-ink-fixed px-5 py-6 sm:mt-12 sm:rounded-[2rem] sm:px-6 sm:py-8 text-cream-fixed sm:px-8"
           >
-            <h2 id="share" className="text-3xl font-semibold tracking-tight">
+            <h2 id="share" className="text-2xl font-semibold tracking-tight sm:text-3xl">
               Share this contribution
             </h2>
             <p className="mt-2 max-w-lg text-base leading-7 text-cream-fixed/80">
@@ -235,10 +235,10 @@ export default async function CampaignPage({
         {/* Sticky contribute card */}
         <aside
           id="contribute"
-          className={`${cardClassName} order-4 mt-8 scroll-mt-20 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}
+          className={`${cardClassName} order-4 mt-7 scroll-mt-20 p-5 sm:mt-8 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}
         >
           <p className="text-base text-muted">
-            <span className="text-4xl font-semibold tracking-[-0.02em] text-ink">
+            <span className="text-[32px] font-semibold sm:text-4xl tracking-[-0.02em] text-ink">
               {formatGhs(campaign.raisedAmountPesewas)}
             </span>
             <span className="mt-1 block">
@@ -251,13 +251,13 @@ export default async function CampaignPage({
               targetPesewas={campaign.targetAmountPesewas}
             />
           </div>
-          <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-line py-4 text-sm">
+          <dl className="mt-4 grid grid-cols-3 gap-2 border-y border-line py-3.5 text-[13px] sm:mt-5 sm:gap-3 sm:py-4 sm:text-sm">
             <div>
               <dt className="flex items-center gap-1 font-medium text-muted">
                 <Users aria-hidden="true" className="h-4 w-4 text-accent-deep" />
                 Givers
               </dt>
-              <dd className="mt-1 text-xl font-semibold tracking-[-0.02em] text-ink">
+              <dd className="mt-1 text-lg font-semibold sm:text-xl tracking-[-0.02em] text-ink">
                 {campaign.contributorCount}
               </dd>
             </div>
@@ -269,13 +269,13 @@ export default async function CampaignPage({
                 />
                 Time left
               </dt>
-              <dd className="mt-1 text-xl font-semibold tracking-[-0.02em] text-ink">
+              <dd className="mt-1 text-lg font-semibold sm:text-xl tracking-[-0.02em] text-ink">
                 {daysLeftLabel(campaign.deadline)}
               </dd>
             </div>
             <div>
               <dt className="font-medium text-muted">Deadline</dt>
-              <dd className="mt-1 text-base font-semibold leading-7 text-ink">
+              <dd className="mt-1 text-sm font-semibold leading-6 sm:text-base sm:leading-7 text-ink">
                 {formatDate(campaign.deadline)}
               </dd>
             </div>

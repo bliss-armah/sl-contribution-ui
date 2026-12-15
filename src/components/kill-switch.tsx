@@ -48,7 +48,7 @@ export function KillSwitch({ enabled }: { enabled: boolean }) {
   }
 
   return (
-    <div className="rounded-[2rem] bg-paper p-6 shadow-card">
+    <div className="rounded-[1.75rem] bg-paper p-5 shadow-card sm:rounded-[2rem] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold">Contributions</h2>

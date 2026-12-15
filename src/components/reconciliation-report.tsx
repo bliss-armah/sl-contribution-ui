@@ -119,15 +119,15 @@ export function ReconciliationView({
             </div>
           ) : null}
 
-          <div className="mt-6 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
+          <div className="mt-6 overflow-x-auto rounded-[1.5rem] sm:rounded-[2rem] bg-paper shadow-card">
             <table className="w-full min-w-[28rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-line bg-sand text-muted">
-                  <th scope="col" className="px-4 py-3 font-medium" />
-                  <th scope="col" className="px-4 py-3 text-right font-medium">
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium" />
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 text-right font-medium">
                     Local
                   </th>
-                  <th scope="col" className="px-4 py-3 text-right font-medium">
+                  <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 text-right font-medium">
                     Paystack
                   </th>
                 </tr>
@@ -171,23 +171,23 @@ export function ReconciliationView({
             Mismatches ({report.summary.mismatchCount})
           </h2>
           {report.mismatches.length === 0 ? (
-            <p className="mt-4 rounded-xl bg-green-bg px-4 py-3 text-sm leading-6 text-green">
+            <p className="mt-4 rounded-xl bg-green-bg px-3 py-2.5 sm:px-4 sm:py-3 text-sm leading-6 text-green">
               No mismatches. Local records and Paystack agree.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
-              <table className="w-full min-w-[44rem] text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-[1.5rem] sm:rounded-[2rem] bg-paper shadow-card">
+              <table className="w-full min-w-[38rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line bg-sand text-muted">
-                    <th scope="col" className="px-4 py-3 font-medium">Type</th>
-                    <th scope="col" className="px-4 py-3 font-medium">
+                    <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Type</th>
+                    <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">
                       Reference
                     </th>
-                    <th scope="col" className="px-4 py-3 font-medium">Status</th>
-                    <th scope="col" className="px-4 py-3 text-right font-medium">
+                    <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">Status</th>
+                    <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 text-right font-medium">
                       Charged (local / Paystack)
                     </th>
-                    <th scope="col" className="px-4 py-3 text-right font-medium">
+                    <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3 text-right font-medium">
                       Fee (local / Paystack)
                     </th>
                   </tr>
@@ -198,23 +198,23 @@ export function ReconciliationView({
                       key={`${mismatch.reference}-${mismatch.type}-${index}`}
                       className="align-top"
                     >
-                      <td className="px-4 py-3 font-medium">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">
                         {humanizeType(mismatch.type)}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
                         <code className="break-all font-mono text-[13px] text-ink-soft">
                           {mismatch.reference}
                         </code>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
                         {mismatch.localStatus ?? "—"} /{" "}
                         {mismatch.paystackStatus ?? "—"}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
                         {amount(mismatch.localChargedPesewas)} /{" "}
                         {amount(mismatch.paystackAmountPesewas)}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
                         {amount(mismatch.localFeePesewas)} /{" "}
                         {amount(mismatch.paystackFeePesewas)}
                       </td>
@@ -241,11 +241,11 @@ function SummaryRow({
 }) {
   return (
     <tr>
-      <th scope="row" className="px-4 py-3 font-medium">
+      <th scope="row" className="px-3 py-2.5 sm:px-4 sm:py-3 font-medium">
         {label}
       </th>
-      <td className="px-4 py-3 text-right">{local}</td>
-      <td className="px-4 py-3 text-right">{paystack}</td>
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">{local}</td>
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">{paystack}</td>
     </tr>
   );
 }

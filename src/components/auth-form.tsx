@@ -202,7 +202,7 @@ export function AuthForm({
             ))}
           </div>
         ) : null}
-        <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
+        <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 min-h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
           {busy
             ? isRegister
               ? "Creating account…"

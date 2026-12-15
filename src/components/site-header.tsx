@@ -26,7 +26,7 @@ async function AuthNav() {
       <>
         <Link
           href="/admin"
-          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
+          className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
         >
           Admin
         </Link>
@@ -42,7 +42,7 @@ async function AuthNav() {
         </Link>
         <Link
           href="/register"
-          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
+          className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
         >
           Register
         </Link>

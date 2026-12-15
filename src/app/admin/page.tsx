@@ -20,7 +20,7 @@ async function Dashboard() {
     return (
       <>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
+          <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">Contributions</h1>
           <LogoutButton />
         </div>
         <p className="mt-8 text-base leading-7 text-ink-soft">
@@ -39,7 +39,7 @@ async function Dashboard() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Contributions</h1>
+          <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">Contributions</h1>
           <p className="mt-1 text-sm text-muted">
             Logged in as {session.admin.displayName} ({session.admin.email})
           </p>
@@ -56,7 +56,7 @@ async function Dashboard() {
 
       {dashboard ? (
         <>
-          <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
             <StatCard
               label="Raised all-time"
               value={formatGhs(dashboard.totalRaisedPesewas)}
@@ -85,7 +85,7 @@ async function Dashboard() {
         </p>
       )}
 
-      <h2 className="mt-10 text-2xl font-semibold tracking-tight">Campaigns</h2>
+      <h2 className="mt-8 text-xl font-semibold sm:mt-10 sm:text-2xl tracking-tight">Campaigns</h2>
       {campaigns === null ? (
         <p className="mt-8 text-base leading-7 text-ink-soft">
           Could not load contributions right now. Please try again shortly.
@@ -100,9 +100,9 @@ async function Dashboard() {
           </Link>
         </div>
       ) : (
-        <ul className="mt-6 flex flex-col gap-4">
+        <ul className="mt-5 flex flex-col gap-3 sm:mt-6 sm:gap-4">
           {campaigns.map((campaign) => (
-            <li key={campaign.id} className="rounded-[2rem] bg-paper px-6 py-5 shadow-card">
+            <li key={campaign.id} className="rounded-[1.75rem] bg-paper px-5 py-4 shadow-card sm:rounded-[2rem] sm:px-6 sm:py-5">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-base font-semibold">
                   <Link
@@ -115,14 +115,14 @@ async function Dashboard() {
                 <StatusBadge status={campaign.status} />
                 <Link
                   href={`/admin/campaigns/${campaign.id}`}
-                  className="text-sm font-medium underline underline-offset-4"
+                  className="inline-block py-1 text-sm font-medium underline underline-offset-4"
                 >
                   View contributions
                 </Link>
                 {campaign.status === "active" ? (
                   <Link
                     href={`/c/${campaign.slug}`}
-                    className="text-sm font-medium underline underline-offset-4"
+                    className="inline-block py-1 text-sm font-medium underline underline-offset-4"
                   >
                     View public page
                   </Link>
@@ -172,11 +172,11 @@ function StatCard({
   const inner = (
     <>
       <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-deep">{label}</dt>
-      <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-ink">{value}</dd>
+      <dd className="mt-1.5 text-2xl font-semibold sm:mt-2 sm:text-3xl tracking-[-0.02em] text-ink">{value}</dd>
     </>
   );
   const className =
-    "block rounded-[2rem] bg-paper p-6 shadow-card";
+    "block rounded-[1.5rem] bg-paper p-4 shadow-card sm:rounded-[2rem] sm:p-6";
   return href ? (
     <Link href={href} className={`${className} hover:border-accent`}>
       {inner}

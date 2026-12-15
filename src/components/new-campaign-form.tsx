@@ -174,7 +174,7 @@ export function NewCampaignForm() {
   const otherErrors = fieldErrors.filter((e) => !(e.field in FIELD_LABELS));
 
   return (
-    <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>
+    <form onSubmit={submit} className="mt-6 flex flex-col gap-4 sm:mt-8 sm:gap-5" noValidate>
       <div>
         <label htmlFor="title" className={labelClassName}>
           Title
@@ -182,6 +182,9 @@ export function NewCampaignForm() {
         <input
           id="title"
           type="text"
+          autoCapitalize="sentences"
+          enterKeyHint="next"
+          placeholder="e.g. Old School Library Renovation"
           required
           minLength={3}
           maxLength={120}
@@ -200,7 +203,7 @@ export function NewCampaignForm() {
           id="story"
           required
           minLength={20}
-          rows={6}
+          rows={5}
           value={story}
           onChange={(e) => setStory(e.target.value)}
           className={`${inputClassName} mt-1.5`}
@@ -211,7 +214,7 @@ export function NewCampaignForm() {
         {fieldErrorList("story")}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor="target" className={labelClassName}>
             Target amount (GH₵)
@@ -220,6 +223,7 @@ export function NewCampaignForm() {
             id="target"
             type="text"
             inputMode="decimal"
+            enterKeyHint="next"
             required
             placeholder="5000.00"
             value={target}
@@ -244,7 +248,7 @@ export function NewCampaignForm() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5">
         <div>
           <label htmlFor="category" className={labelClassName}>
             Category <span className="font-normal text-muted">(optional)</span>
@@ -252,6 +256,9 @@ export function NewCampaignForm() {
           <input
             id="category"
             type="text"
+            autoCapitalize="words"
+            enterKeyHint="next"
+            placeholder="Education"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className={`${inputClassName} mt-1.5`}
@@ -300,7 +307,7 @@ export function NewCampaignForm() {
               <button
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
-                className="inline-flex h-10 items-center rounded-full bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-sand"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-paper px-4 sm:flex-none sm:px-5 text-sm font-semibold text-ink transition-colors hover:bg-sand"
               >
                 Replace photo
               </button>
@@ -310,7 +317,7 @@ export function NewCampaignForm() {
                   choosePhoto(null);
                   if (photoInputRef.current) photoInputRef.current.value = "";
                 }}
-                className="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold text-red transition-colors hover:bg-red-bg"
+                className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 sm:flex-none sm:px-5 text-sm font-semibold text-red transition-colors hover:bg-red-bg"
               >
                 Remove
               </button>
@@ -347,7 +354,7 @@ export function NewCampaignForm() {
       ) : null}
 
       <div>
-        <button type="submit" disabled={busy} className={primaryButtonClassName}>
+        <button type="submit" disabled={busy} className={`${primaryButtonClassName} min-h-[52px] w-full text-base sm:min-h-12 sm:w-auto sm:text-[15px]`}>
           {busy ? "Creating…" : "Create contribution"}
         </button>
       </div>

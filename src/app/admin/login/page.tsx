@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
         <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
           <StarMark className="h-5 w-5 sm:h-6 sm:w-6" />
         </span>
-        <h1 className="mt-4 text-[28px] sm:mt-5 sm:text-[32px] font-semibold tracking-[-0.02em]">Admin login</h1>
+        <h1 className="mt-4 text-[28px] sm:mt-5 font-semibold sm:text-[32px] tracking-[-0.02em]">Admin login</h1>
         <p className="mt-2 text-[15px] leading-6 sm:mt-3 sm:text-base sm:leading-7 text-ink-soft">For the Star Legends team only.</p>
         <form onSubmit={submit} className="mt-6 flex flex-col gap-4 sm:mt-8 sm:gap-5">
           <div>
@@ -99,7 +99,7 @@ export default function AdminLoginPage() {
               {error}
             </p>
           ) : null}
-          <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
+          <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 min-h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
             {busy ? "Logging in…" : "Log in"}
           </button>
         </form>

@@ -34,8 +34,8 @@ export function ContributionsTable({
   };
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-[2rem] bg-paper shadow-card">
-      <table className="w-full min-w-[64rem] text-left text-sm">
+    <div className="mt-4 overflow-x-auto rounded-[1.5rem] sm:rounded-[2rem] bg-paper shadow-card">
+      <table className="w-full min-w-[56rem] text-left text-sm">
         <thead>
           <tr className="border-b border-line bg-sand text-muted">
             <Th>Contributor</Th>
@@ -59,17 +59,17 @@ export function ContributionsTable({
         </tbody>
         <tfoot>
           <tr className="border-t border-line bg-sand font-medium">
-            <td className="px-4 py-3" colSpan={2}>
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3" colSpan={2}>
               Successful total on this page ({successful.length})
             </td>
-            <td className="px-4 py-3 text-right">
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
               {formatGhs(totals.intended)}
             </td>
-            <td className="px-4 py-3 text-right">
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
               {formatGhs(totals.charged)}
             </td>
-            <td className="px-4 py-3 text-right">{formatGhs(totals.fee)}</td>
-            <td className="px-4 py-3" colSpan={4} />
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">{formatGhs(totals.fee)}</td>
+            <td className="px-3 py-2.5 sm:px-4 sm:py-3" colSpan={4} />
           </tr>
         </tfoot>
       </table>
@@ -87,7 +87,7 @@ function Th({
   return (
     <th
       scope="col"
-      className={`px-4 py-3 font-medium ${numeric ? "text-right" : ""}`}
+      className={`px-3 py-2.5 sm:px-4 sm:py-3 font-medium ${numeric ? "text-right" : ""}`}
     >
       {children}
     </th>
@@ -189,7 +189,7 @@ function ContributionRow({
 
   return (
     <tr className="align-top">
-      <td className="px-4 py-3">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
         <span className="font-medium">{contribution.name}</span>
         {contribution.anonymous ? (
           <span className="ml-2 rounded-full bg-sand px-2 py-0.5 text-xs text-ink-soft">
@@ -202,7 +202,7 @@ function ContributionRow({
           </span>
         ) : null}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
         <span className="block">
           {(revealed ? revealed.phone : contribution.phone) || "—"}
         </span>
@@ -230,15 +230,15 @@ function ContributionRow({
           </span>
         ) : null}
       </td>
-      <td className="px-4 py-3 text-right font-medium">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right font-medium">
         {formatGhs(contribution.amountPesewas)}
       </td>
-      <td className="px-4 py-3 text-right">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
         {typeof contribution.chargedPesewas === "number"
           ? formatGhs(contribution.chargedPesewas)
           : "—"}
       </td>
-      <td className="px-4 py-3 text-right">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3 text-right">
         {fee !== null ? formatGhs(fee) : "—"}
         {contribution.feeDrift ? (
           <span className="mt-1 block rounded-full bg-accent-bg px-2 py-0.5 text-center text-xs font-medium text-accent-deep">
@@ -246,10 +246,10 @@ function ContributionRow({
           </span>
         ) : null}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
         <ContributionStatusBadge status={contribution.status} />
       </td>
-      <td className="px-4 py-3">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
         <code
           title={contribution.reference}
           className="break-all font-mono text-[13px] text-ink-soft"
@@ -257,10 +257,10 @@ function ContributionRow({
           {contribution.reference}
         </code>
       </td>
-      <td className="whitespace-nowrap px-4 py-3 text-muted">
+      <td className="whitespace-nowrap px-3 py-2.5 sm:px-4 sm:py-3 text-muted">
         {formatDateTime(contribution.createdAt)}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-3 py-2.5 sm:px-4 sm:py-3">
         {contribution.status.toLowerCase() === "success" &&
         contribution.id ? (
           <button

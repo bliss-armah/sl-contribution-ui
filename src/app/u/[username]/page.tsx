@@ -64,12 +64,12 @@ export default async function PublicProfilePage({
   return (
     <SiteShell>
       <p className="text-sm font-medium">
-        <Link href="/leaderboard" className="underline underline-offset-4">
+        <Link href="/leaderboard" className="inline-block py-1.5 underline underline-offset-4">
           Back to the leaderboard
         </Link>
       </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-5 rounded-[2rem] bg-ink-fixed px-6 py-8 text-cream-fixed shadow-lift sm:px-8">
+      <div className="mt-6 flex flex-wrap items-center gap-4 rounded-[1.75rem] bg-ink-fixed px-5 py-6 sm:mt-8 sm:gap-5 sm:rounded-[2rem] sm:px-6 sm:py-8 text-cream-fixed shadow-lift sm:px-8">
         <Avatar
           displayName={profile.displayName}
           avatarUrl={profile.avatarUrl}
@@ -77,7 +77,7 @@ export default async function PublicProfilePage({
         />
         <div className="min-w-0">
           <Eyebrow tone="dark">Contributor</Eyebrow>
-          <h1 className="mt-2 truncate text-[32px] font-semibold tracking-[-0.02em] md:text-[40px]">
+          <h1 className="mt-2 truncate text-[28px] font-semibold tracking-[-0.02em] sm:text-[32px] md:text-[40px]">
             {profile.displayName}
           </h1>
           <p className="mt-2 text-sm font-medium text-cream-fixed/75">
@@ -89,13 +89,13 @@ export default async function PublicProfilePage({
         </div>
       </div>
 
-      <section aria-labelledby="profile-total" className="mt-10">
+      <section aria-labelledby="profile-total" className="mt-8 sm:mt-10">
         <h2 id="profile-total" className="sr-only">
           Total given
         </h2>
         {profile.totalGivenPesewas !== null ? (
-          <p className="rounded-[2rem] bg-paper px-6 py-6 text-base text-ink-soft shadow-card">
-            <span className="text-4xl font-semibold tracking-[-0.02em] text-ink">
+          <p className="rounded-[1.75rem] bg-paper px-5 py-5 sm:rounded-[2rem] sm:px-6 sm:py-6 text-base text-ink-soft shadow-card">
+            <span className="text-[32px] font-semibold sm:text-4xl tracking-[-0.02em] text-ink">
               {formatGhs(profile.totalGivenPesewas)}
             </span>{" "}
             given across Star Legends causes
@@ -107,7 +107,7 @@ export default async function PublicProfilePage({
         )}
       </section>
 
-      <section aria-labelledby="profile-badges" className="mt-10">
+      <section aria-labelledby="profile-badges" className="mt-8 sm:mt-10">
         <h2
           id="profile-badges"
           className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent-deep"

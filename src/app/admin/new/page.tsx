@@ -11,7 +11,7 @@ async function NewCampaign() {
   if (session.apiDown) {
     return (
       <>
-        <h1 className="text-[32px] font-semibold tracking-[-0.02em]">
+        <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
           New contribution
         </h1>
         <p className="mt-8 text-base leading-7 text-ink-soft">
@@ -29,7 +29,7 @@ async function NewCampaign() {
       >
         Back to contributions
       </Link>
-      <h1 className="mt-3 text-[32px] font-semibold tracking-[-0.02em]">
+      <h1 className="mt-3 text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
         New contribution
       </h1>
       <AdminNav current="/admin/new" />

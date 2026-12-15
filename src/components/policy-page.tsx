@@ -21,28 +21,28 @@ export function PolicyPage({
     <SiteShell>
       <div className="mx-auto w-full max-w-2xl">
         <Eyebrow>Star Legends</Eyebrow>
-        <h1 className="mt-3 text-5xl font-semibold leading-tight tracking-tight">
+        <h1 className="mt-3 text-4xl font-semibold sm:text-5xl leading-tight tracking-tight">
           {title}
         </h1>
-        <p className="mt-5 text-lg leading-8 text-ink-soft">{intro}</p>
+        <p className="mt-4 text-base leading-7 sm:mt-5 sm:text-lg sm:leading-8 text-ink-soft">{intro}</p>
         {sections.map((section) => (
-          <section key={section.heading} className="mt-12">
-            <h2 className="text-2xl font-semibold tracking-tight">
+          <section key={section.heading} className="mt-9 sm:mt-12">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
               {section.heading}
             </h2>
             {section.paragraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="mt-3 text-base leading-8 text-ink-soft"
+                className="mt-2.5 text-[15px] leading-7 text-ink-soft sm:mt-3 sm:text-base sm:leading-8"
               >
                 {paragraph}
               </p>
             ))}
           </section>
         ))}
-        <section className="mt-14 rounded-[2rem] bg-paper p-7 shadow-card">
-          <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
-          <p className="mt-3 text-base leading-8 text-ink-soft">
+        <section className="mt-10 rounded-[1.75rem] bg-paper p-5 shadow-card sm:mt-14 sm:rounded-[2rem] sm:p-7">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Contact</h2>
+          <p className="mt-2.5 text-[15px] leading-7 text-ink-soft sm:mt-3 sm:text-base sm:leading-8">
             Questions about this page? Contact the Star Legends team and we
             will help.
           </p>

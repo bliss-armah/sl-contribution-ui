@@ -34,11 +34,11 @@ export function ShareLink({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <code className="inline-flex min-h-11 items-center rounded-full border border-line bg-sand px-4 py-2 text-sm font-medium text-ink-soft">
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <code className="inline-flex min-h-11 min-w-0 flex-1 items-center break-all rounded-2xl border border-line bg-sand px-4 py-2 text-[13px] sm:flex-none sm:rounded-full sm:text-sm font-medium text-ink-soft">
         /c/{slug}
       </code>
-      <button type="button" onClick={copy} className={secondaryButtonClassName}>
+      <button type="button" onClick={copy} className={`${secondaryButtonClassName} flex-1 sm:flex-none`}>
         {copied ? (
           <Check aria-hidden="true" className="h-4 w-4 text-green" />
         ) : (
@@ -49,7 +49,7 @@ export function ShareLink({
       <button
         type="button"
         onClick={shareOnWhatsApp}
-        className={secondaryButtonClassName}
+        className={`${secondaryButtonClassName} flex-1 sm:flex-none`}
       >
         <MessageCircle aria-hidden="true" className="h-4 w-4 text-green" />
         Share on WhatsApp

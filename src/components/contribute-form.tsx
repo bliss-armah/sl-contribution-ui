@@ -323,7 +323,7 @@ export function ContributeForm({
       <fieldset disabled={isPaused} className="min-w-0">
       <fieldset>
         <legend className={labelClassName}>Choose an amount</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {PRESET_PESEWAS.map((pesewas) => {
             const selected = customAmount.trim() === "" && preset === pesewas;
             return (
@@ -332,7 +332,7 @@ export function ContributeForm({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => pickPreset(pesewas)}
-                className={`min-h-12 flex-1 rounded-full border px-4 py-2.5 text-base font-semibold transition sm:flex-none ${
+                className={`min-h-12 rounded-full border px-2 py-2.5 text-[15px] sm:flex-1 sm:px-4 sm:text-base font-semibold transition sm:flex-none ${
                   selected
                     ? "border-accent bg-accent text-on-accent shadow-card"
                     : "border-line-strong bg-paper text-ink hover:border-accent hover:bg-accent-bg"
@@ -362,7 +362,7 @@ export function ContributeForm({
       </fieldset>
 
       {amountInRange && amountPesewas !== null ? (
-        <dl className="mt-5 rounded-2xl border border-accent-line bg-accent-bg/70 px-5 py-4 text-sm">
+        <dl className="mt-4 rounded-2xl border border-accent-line bg-accent-bg/70 px-4 py-3.5 sm:mt-5 sm:px-5 sm:py-4 text-sm">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-ink-soft">
               Your contribution
@@ -391,7 +391,7 @@ export function ContributeForm({
         </dl>
       ) : null}
 
-      <div className="mt-5 flex flex-col gap-5">
+      <div className="mt-5 flex flex-col gap-4 sm:gap-5">
         <div>
           <label htmlFor="contributor-name" className={labelClassName}>
             Your name
@@ -411,7 +411,7 @@ export function ContributeForm({
           {fieldErrorList("name")}
         </div>
 
-        <div className="grid gap-5">
+        <div className="grid gap-4 sm:gap-5">
           <div>
             <label htmlFor="contributor-phone" className={labelClassName}>
               Phone number
@@ -420,6 +420,7 @@ export function ContributeForm({
               id="contributor-phone"
               type="tel"
               autoComplete="tel"
+              inputMode="tel"
               enterKeyHint="next"
               required
               placeholder="024 123 4567"
@@ -438,7 +439,9 @@ export function ContributeForm({
               type="email"
               autoComplete="email"
               autoCapitalize="none"
+              autoCorrect="off"
               spellCheck={false}
+              inputMode="email"
               enterKeyHint="done"
               required
               placeholder="you@example.com"
@@ -479,7 +482,7 @@ export function ContributeForm({
               type="checkbox"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
+              className="mt-0.5 h-6 w-6 shrink-0 accent-ink sm:h-5 sm:w-5"
             />
             <span className="text-sm leading-6">
               <span className="font-medium">Contribute anonymously</span>
@@ -532,7 +535,7 @@ export function ContributeForm({
       <button
         type="submit"
         disabled={busy || isPaused || !paymentsOpen}
-        className={`${primaryButtonClassName} mt-6 w-full`}
+        className={`${primaryButtonClassName} mt-5 min-h-[52px] w-full text-base sm:mt-6 sm:h-12 sm:text-[15px]`}
       >
         {isPaused
           ? "Contributions paused"

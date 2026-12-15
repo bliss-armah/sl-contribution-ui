@@ -96,8 +96,8 @@ export function ContributionCallback() {
 
   if (state.kind === "missing") {
     return (
-      <div className="mx-auto w-full max-w-2xl rounded-[2rem] bg-paper p-7 shadow-lift sm:p-10">
-        <h1 className="text-[32px] font-semibold tracking-[-0.02em]">
+      <div className="mx-auto w-full max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-10">
+        <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
           We could not find your payment reference
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
@@ -116,9 +116,9 @@ export function ContributionCallback() {
 
   if (state.kind === "checking") {
     return (
-      <div aria-live="polite" className="mx-auto w-full max-w-2xl rounded-[2rem] bg-paper p-7 shadow-lift sm:p-10">
+      <div aria-live="polite" className="mx-auto w-full max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-10">
         <Spinner />
-        <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">
+        <h1 className="mt-5 text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
           Confirming your payment
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
@@ -133,8 +133,8 @@ export function ContributionCallback() {
   if (state.kind === "success") {
     const { result } = state;
     return (
-      <div className="mx-auto w-full max-w-2xl rounded-[2rem] bg-paper p-7 shadow-lift sm:p-10">
-        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-bg text-green ring-4 ring-green-bg/60">
+      <div className="mx-auto w-full max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-10">
+        <span className="inline-flex h-14 w-14 items-center sm:h-16 sm:w-16 justify-center rounded-full bg-green-bg text-green ring-4 ring-green-bg/60">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -148,7 +148,7 @@ export function ContributionCallback() {
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </span>
-        <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">
+        <h1 className="mt-5 text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
           Thank you, your contribution is confirmed
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
@@ -160,7 +160,7 @@ export function ContributionCallback() {
           below for your records.
         </p>
         <ReferenceLine reference={state.reference} />
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
           <Link
             href={`/c/${result.campaign.slug}`}
             className={primaryButtonClassName}
@@ -178,8 +178,8 @@ export function ContributionCallback() {
   if (state.kind === "failed") {
     const slug = state.result?.campaign?.slug;
     return (
-      <div className="mx-auto w-full max-w-2xl rounded-[2rem] bg-paper p-7 shadow-lift sm:p-10">
-        <h1 className="text-[32px] font-semibold tracking-[-0.02em]">
+      <div className="mx-auto w-full max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-10">
+        <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
           This payment did not go through
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
@@ -195,7 +195,7 @@ export function ContributionCallback() {
           welcome to try again.
         </p>
         <ReferenceLine reference={state.reference} />
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
           {slug ? (
             <Link href={`/c/${slug}`} className={primaryButtonClassName}>
               Try again
@@ -216,8 +216,8 @@ export function ContributionCallback() {
   // failure; mobile money confirmations can land late.
   const slug = state.result?.campaign?.slug;
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-[2rem] bg-paper p-7 shadow-lift sm:p-10">
-      <h1 className="text-[32px] font-semibold tracking-[-0.02em]">
+    <div className="mx-auto w-full max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-10">
+      <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">
         Your payment is still being confirmed
       </h1>
       <p className="mt-4 max-w-xl text-base leading-7 text-ink-soft">
@@ -227,7 +227,7 @@ export function ContributionCallback() {
         for your contribution on the campaign page in a few minutes.
       </p>
       <ReferenceLine reference={state.reference} />
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
         {slug ? (
           <Link href={`/c/${slug}`} className={primaryButtonClassName}>
             Check the contribution page

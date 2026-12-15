@@ -116,7 +116,7 @@ export function RefundActions({
               setError(null);
               setDialog("approve");
             }}
-            className={`${secondaryButtonClassName} disabled:cursor-not-allowed disabled:opacity-50`}
+            className={`${secondaryButtonClassName} flex-1 disabled:cursor-not-allowed disabled:opacity-50`}
           >
             {refund.status === "failed" ? "Retry approval" : "Approve refund"}
           </button>
@@ -128,7 +128,7 @@ export function RefundActions({
               setError(null);
               setDialog("reject");
             }}
-            className={secondaryButtonClassName}
+            className={`${secondaryButtonClassName} flex-1 sm:flex-none`}
           >
             Reject
           </button>

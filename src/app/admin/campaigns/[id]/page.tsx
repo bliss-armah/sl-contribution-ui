@@ -124,7 +124,7 @@ function Header({ title }: { title: string }) {
         >
           Back to contributions
         </Link>
-        <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.02em]">{title}</h1>
+        <h1 className="mt-2 text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">{title}</h1>
       </div>
       <LogoutButton />
     </div>

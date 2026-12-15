@@ -38,7 +38,7 @@ async function Refunds({
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-[32px] font-semibold tracking-[-0.02em]">Refunds</h1>
+          <h1 className="text-[28px] font-semibold sm:text-[32px] tracking-[-0.02em]">Refunds</h1>
           <p className="mt-1 text-sm text-muted">
             Refund requests need a second admin account to approve: the
             admin who requests a refund cannot approve it. Approval
@@ -101,7 +101,7 @@ async function Refunds({
         </p>
       ) : (
         <>
-          <ul className="mt-6 flex flex-col gap-4">
+          <ul className="mt-5 flex flex-col gap-3 sm:mt-6 sm:gap-4">
             {page.refundRequests.map((refund) => (
               <RefundCard
                 key={refund.id}
@@ -159,7 +159,7 @@ function RefundCard({
   const pending = refund.status === "pending";
   return (
     <li
-      className={`rounded-[2rem] border p-6 shadow-card ${
+      className={`rounded-[1.75rem] border p-5 shadow-card sm:rounded-[2rem] sm:p-6 ${
         pending
           ? "border-accent-line bg-accent-bg/70"
           : "border-line bg-paper"

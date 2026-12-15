@@ -126,7 +126,7 @@ export function ProfileForm({ user }: { user: User }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 sm:gap-5">
         <div>
           <label htmlFor="profile-display-name" className={labelClassName}>
             Display name
@@ -135,6 +135,8 @@ export function ProfileForm({ user }: { user: User }) {
             id="profile-display-name"
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
             required
             maxLength={100}
             value={displayName}
@@ -151,6 +153,10 @@ export function ProfileForm({ user }: { user: User }) {
             id="profile-username"
             type="text"
             autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
             required
             maxLength={30}
             value={username}
@@ -169,7 +175,7 @@ export function ProfileForm({ user }: { user: User }) {
               type="checkbox"
               checked={leaderboardOptOut}
               onChange={(e) => setLeaderboardOptOut(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-ink"
+              className="mt-0.5 h-6 w-6 shrink-0 accent-ink sm:mt-1 sm:h-4 sm:w-4"
             />
             <span className="text-sm leading-6">
               <span className="font-medium">Hide me from leaderboards</span>
@@ -191,7 +197,7 @@ export function ProfileForm({ user }: { user: User }) {
       <button
         type="submit"
         disabled={busy}
-        className={`${primaryButtonClassName} mt-6`}
+        className={`${primaryButtonClassName} mt-5 min-h-[52px] w-full text-base sm:mt-6 sm:min-h-12 sm:w-auto sm:text-[15px]`}
       >
         {busy ? "Saving…" : "Save profile"}
       </button>
@@ -310,7 +316,7 @@ export function AvatarUpload({ user }: { user: User }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         {currentSrc ? (
           // Plain img: preview is a blob URL, saved avatars live on the
           // API origin; neither fits next/image remote config.
@@ -318,12 +324,12 @@ export function AvatarUpload({ user }: { user: User }) {
           <img
             src={currentSrc}
             alt=""
-            className="h-20 w-20 shrink-0 rounded-full object-cover"
+            className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20"
           />
         ) : (
           <span
             aria-hidden="true"
-            className="inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-ink-fixed text-2xl font-semibold text-cream-fixed ring-2 ring-accent-line"
+            className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink-fixed text-xl sm:h-20 sm:w-20 sm:text-2xl font-semibold text-cream-fixed ring-2 ring-accent-line"
           >
             {initials(user.displayName)}
           </span>
@@ -338,7 +344,7 @@ export function AvatarUpload({ user }: { user: User }) {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => pick(e.target.files?.[0] ?? null)}
-            className="mt-1.5 block w-full text-sm text-ink-soft file:mr-3 file:rounded-xl file:border file:border-line-strong file:bg-paper file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-ink"
+            className="mt-1.5 block w-full min-w-0 text-sm text-ink-soft file:mr-3 file:min-h-11 file:rounded-full file:border file:border-line-strong file:bg-paper file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-ink"
           />
           <p className="mt-1.5 text-sm text-muted">
             JPEG, PNG or WebP, up to 2 MB. Shown next to your name on
@@ -349,11 +355,11 @@ export function AvatarUpload({ user }: { user: User }) {
       {success ? <Notice kind="success">Avatar updated.</Notice> : null}
       {removed ? <Notice kind="success">Avatar removed.</Notice> : null}
       {error ? <Notice kind="error">{error}</Notice> : null}
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
         <button
           type="submit"
           disabled={busy || deleting || !file}
-          className={secondaryButtonClassName}
+          className={`${secondaryButtonClassName} flex-1 sm:flex-none`}
         >
           {busy ? "Uploading…" : "Upload avatar"}
         </button>
@@ -362,7 +368,7 @@ export function AvatarUpload({ user }: { user: User }) {
             type="button"
             disabled={busy || deleting}
             onClick={removeAvatar}
-            className={secondaryButtonClassName}
+            className={`${secondaryButtonClassName} flex-1 sm:flex-none`}
           >
             {deleting ? "Removing…" : "Remove avatar"}
           </button>
@@ -443,7 +449,7 @@ export function PasswordForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 sm:gap-5">
         <div>
           <label htmlFor="current-password" className={labelClassName}>
             Current password
@@ -452,6 +458,10 @@ export function PasswordForm() {
             id="current-password"
             type="password"
             autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
@@ -467,6 +477,10 @@ export function PasswordForm() {
             id="new-password"
             type="password"
             autoComplete="new-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
@@ -482,6 +496,10 @@ export function PasswordForm() {
             id="confirm-password"
             type="password"
             autoComplete="new-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -495,7 +513,7 @@ export function PasswordForm() {
       <button
         type="submit"
         disabled={busy}
-        className={`${secondaryButtonClassName} mt-6`}
+        className={`${secondaryButtonClassName} mt-5 min-h-[52px] w-full text-base sm:mt-6 sm:min-h-12 sm:w-auto sm:text-[15px]`}
       >
         {busy ? "Changing…" : "Change password"}
       </button>
