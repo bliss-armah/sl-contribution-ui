@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import type { ApiFieldError } from "@/lib/types";
+import { Eye, EyeOff } from "lucide-react";
 import { StarMark } from "./brand";
 import { inputClassName, labelClassName, primaryButtonClassName } from "./ui";
 
@@ -28,6 +29,7 @@ export function AuthForm({
   const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const isRegister = mode === "register";
 
@@ -96,19 +98,19 @@ export function AuthForm({
   );
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-[2rem] bg-paper p-7 shadow-lift sm:p-9">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
-        <StarMark className="h-6 w-6" />
+    <div className="mx-auto w-full max-w-md rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-9">
+      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink-fixed sm:h-12 sm:w-12 text-cream-fixed">
+        <StarMark className="h-5 w-5 sm:h-6 sm:w-6" />
       </span>
-      <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">
+      <h1 className="mt-4 text-[28px] font-semibold sm:mt-5 sm:text-[32px] tracking-[-0.02em]">
         {isRegister ? "Create your account" : "Log in"}
       </h1>
-      <p className="mt-3 text-base leading-7 text-ink-soft">
+      <p className="mt-2 text-[15px] leading-6 text-ink-soft sm:mt-3 sm:text-base sm:leading-7">
         {isRegister
           ? "Track your contributions, collect badges and appear on the leaderboard. Contributing never needs an account."
           : "Welcome back. Log in to see your contributions and badges."}
       </p>
-      <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>
+      <form onSubmit={submit} className="mt-6 flex flex-col gap-4 sm:mt-8 sm:gap-5" noValidate>
         {isRegister ? (
           <div>
             <label htmlFor="display-name" className={labelClassName}>
@@ -118,6 +120,9 @@ export function AuthForm({
               id="display-name"
               type="text"
               autoComplete="name"
+              autoCapitalize="words"
+              enterKeyHint="next"
+              placeholder="Your name"
               required
               maxLength={100}
               value={displayName}
@@ -139,6 +144,12 @@ export function AuthForm({
             id="email"
             type="email"
             autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder="you@example.com"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -150,15 +161,34 @@ export function AuthForm({
           <label htmlFor="password" className={labelClassName}>
             Password
           </label>
-          <input
-            id="password"
-            type="password"
-            autoComplete={isRegister ? "new-password" : "current-password"}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={`${inputClassName} mt-1.5`}
-          />
+          <div className="relative mt-1.5">
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete={isRegister ? "new-password" : "current-password"}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="go"
+              placeholder={isRegister ? "At least 8 characters" : "Your password"}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={`${inputClassName} pr-12`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-1.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-ink-soft transition-colors hover:text-ink"
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" className="h-5 w-5" />
+              ) : (
+                <Eye aria-hidden="true" className="h-5 w-5" />
+              )}
+            </button>
+          </div>
           {fieldErrorList("password")}
         </div>
         {error || otherErrors.length > 0 ? (
@@ -172,7 +202,7 @@ export function AuthForm({
             ))}
           </div>
         ) : null}
-        <button type="submit" disabled={busy} className={`${primaryButtonClassName} w-full`}>
+        <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
           {busy
             ? isRegister
               ? "Creating account…"
@@ -182,11 +212,11 @@ export function AuthForm({
               : "Log in"}
         </button>
       </form>
-      <p className="mt-6 text-sm text-ink-soft">
+      <p className="mt-5 text-center text-sm text-ink-soft sm:mt-6 sm:text-left">
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-accent-deep underline underline-offset-4">
+            <Link href="/login" className="inline-block py-1 font-semibold text-accent-deep underline underline-offset-4">
               Log in
             </Link>
           </>
@@ -195,7 +225,7 @@ export function AuthForm({
             New to Star Legends?{" "}
             <Link
               href="/register"
-              className="font-semibold text-accent-deep underline underline-offset-4"
+              className="inline-block py-1 font-semibold text-accent-deep underline underline-offset-4"
             >
               Create an account
             </Link>

@@ -45,13 +45,13 @@ export default function AdminLoginPage() {
 
   return (
     <SiteShell>
-      <div className="mx-auto w-full max-w-md rounded-[2rem] bg-paper p-7 shadow-lift sm:p-9">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
-          <StarMark className="h-6 w-6" />
+      <div className="mx-auto w-full max-w-md rounded-[1.75rem] bg-paper p-6 shadow-lift sm:rounded-[2rem] sm:p-9">
+        <span className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-ink-fixed text-cream-fixed">
+          <StarMark className="h-5 w-5 sm:h-6 sm:w-6" />
         </span>
-        <h1 className="mt-5 text-[32px] font-semibold tracking-[-0.02em]">Admin login</h1>
-        <p className="mt-3 text-base leading-7 text-ink-soft">For the Star Legends team only.</p>
-        <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
+        <h1 className="mt-4 text-[28px] sm:mt-5 sm:text-[32px] font-semibold tracking-[-0.02em]">Admin login</h1>
+        <p className="mt-2 text-[15px] leading-6 sm:mt-3 sm:text-base sm:leading-7 text-ink-soft">For the Star Legends team only.</p>
+        <form onSubmit={submit} className="mt-6 flex flex-col gap-4 sm:mt-8 sm:gap-5">
           <div>
             <label htmlFor="email" className={labelClassName}>
               Email
@@ -60,6 +60,12 @@ export default function AdminLoginPage() {
               id="email"
               type="email"
               autoComplete="email"
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
+              placeholder="you@example.com"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -74,6 +80,11 @@ export default function AdminLoginPage() {
               id="password"
               type="password"
               autoComplete="current-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="go"
+              placeholder="Your password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -88,7 +99,7 @@ export default function AdminLoginPage() {
               {error}
             </p>
           ) : null}
-          <button type="submit" disabled={busy} className={`${primaryButtonClassName} w-full`}>
+          <button type="submit" disabled={busy} className={`${primaryButtonClassName} mt-1 h-[52px] w-full text-base sm:mt-0 sm:h-12 sm:text-[15px]`}>
             {busy ? "Logging in…" : "Log in"}
           </button>
         </form>
