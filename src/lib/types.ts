@@ -99,6 +99,7 @@ export interface ApiErrorBody {
 /** GET /settings and GET/PATCH /admin/settings. */
 export interface PlatformSettings {
   contributionsEnabled: boolean;
+  paymentsConfigured?: boolean;
 }
 
 /** GET /admin/dashboard. */

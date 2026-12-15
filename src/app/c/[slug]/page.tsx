@@ -6,6 +6,7 @@ import { ArrowLeft, CalendarClock, ShieldCheck, Users } from "lucide-react";
 import { CampaignCover, EmptyState, Eyebrow } from "@/components/brand";
 import { ContributeForm } from "@/components/contribute-form";
 import { LeaderboardList } from "@/components/leaderboard-list";
+import { MobileContributeBar } from "@/components/mobile-contribute-bar";
 import { Reveal } from "@/components/motion";
 import { ShareLink } from "@/components/share-link";
 import {
@@ -70,6 +71,7 @@ export default async function CampaignPage({
     fetchCampaignLeaderboard(slug),
   ]);
   const paused = settings?.contributionsEnabled === false;
+  const paymentsOpen = settings?.paymentsConfigured !== false;
 
   if (result.state === "not-found") notFound();
 
@@ -130,7 +132,7 @@ export default async function CampaignPage({
             {campaign.title}
           </h1>
 
-          <Reveal className="order-4 mt-10">
+          <Reveal className="order-3 mt-10">
           <section aria-labelledby="story">
             <Eyebrow>The story</Eyebrow>
             <h2 id="story" className="sr-only">
@@ -230,7 +232,10 @@ export default async function CampaignPage({
         </div>
 
         {/* Sticky contribute card */}
-        <aside className={`${cardClassName} order-3 mt-8 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}>
+        <aside
+          id="contribute"
+          className={`${cardClassName} order-4 mt-8 scroll-mt-20 p-6 sm:p-7 lg:sticky lg:top-24 lg:mt-0`}
+        >
           <p className="text-base text-muted">
             <span className="text-4xl font-semibold tracking-[-0.02em] text-ink">
               {formatGhs(campaign.raisedAmountPesewas)}
@@ -286,6 +291,7 @@ export default async function CampaignPage({
             <ContributeForm
               slug={campaign.slug}
               paused={paused}
+              paymentsOpen={paymentsOpen}
               contributor={
                 user
                   ? { displayName: user.displayName, email: user.email }
@@ -318,6 +324,9 @@ export default async function CampaignPage({
           </p>
         </aside>
       </div>
+      {ended || paused || !paymentsOpen ? null : (
+        <MobileContributeBar targetId="contribute" label="Contribute to this cause" />
+      )}
     </SiteShell>
   );
 }

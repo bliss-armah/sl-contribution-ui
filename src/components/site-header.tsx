@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { getAdminToken } from "@/lib/auth";
 import { getOptionalUser } from "@/lib/users";
 import { Logo } from "./brand";
 import { HeaderShell } from "./header-shell";
@@ -9,16 +10,32 @@ import { UserMenu } from "./user-menu";
 const navLinkClassName =
   "inline-flex min-h-11 items-center whitespace-nowrap px-2 text-[15px] font-medium text-ink-soft transition-colors hover:text-ink sm:px-3";
 
-/**
- * Auth slot of the header. Reads the user cookie and verifies it
- * against GET /users/me server-side; streams in behind Suspense so the
- * rest of the shell prerenders (Cache Components). If the API is down
- * or the cookie is rejected, the signed-out links show.
- */
 async function AuthNav() {
   const user = await getOptionalUser();
-  if (!user) {
+  if (user) {
     return (
+      <>
+        <UserMenu displayName={user.displayName} avatarUrl={user.avatarUrl} />
+        <MobileNav mode="user" />
+      </>
+    );
+  }
+  const adminToken = await getAdminToken();
+  if (adminToken) {
+    return (
+      <>
+        <Link
+          href="/admin"
+          className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-accent px-5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:px-6"
+        >
+          Admin
+        </Link>
+        <MobileNav mode="admin" />
+      </>
+    );
+  }
+  return (
+    <>
       <div className="flex items-center gap-1.5 sm:gap-2">
         <Link href="/login" className={`${navLinkClassName} max-[419px]:hidden`}>
           Log in
@@ -30,9 +47,9 @@ async function AuthNav() {
           Register
         </Link>
       </div>
-    );
-  }
-  return <UserMenu displayName={user.displayName} avatarUrl={user.avatarUrl} />;
+      <MobileNav mode="guest" />
+    </>
+  );
 }
 
 export function SiteHeader() {
@@ -58,7 +75,6 @@ export function SiteHeader() {
         >
           <AuthNav />
         </Suspense>
-        <MobileNav />
       </div>
     </HeaderShell>
   );

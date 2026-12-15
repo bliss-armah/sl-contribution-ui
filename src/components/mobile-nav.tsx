@@ -6,21 +6,47 @@
  * an ink pill at the bottom. Auth links stay reachable here.
  */
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./brand";
 import { EASE } from "./motion";
 
-const LINKS = [
+type NavMode = "guest" | "user" | "admin";
+
+const BASE_LINKS = [
   { href: "/", label: "Contributions" },
   { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/me", label: "My space" },
-  { href: "/login", label: "Log in" },
 ] as const;
 
-export function MobileNav() {
+const MODE_CONFIG = {
+  guest: {
+    links: [...BASE_LINKS, { href: "/me", label: "My space" }, { href: "/login", label: "Log in" }],
+    cta: { href: "/register", label: "Create your account" },
+  },
+  user: {
+    links: [...BASE_LINKS, { href: "/me", label: "My space" }],
+    cta: { href: "/me/profile", label: "Edit profile" },
+  },
+  admin: {
+    links: [...BASE_LINKS],
+    cta: { href: "/admin", label: "Admin dashboard" },
+  },
+} as const;
+
+function subscribeNoop() {
+  return () => {};
+}
+
+export function MobileNav({ mode = "guest" }: { mode?: NavMode }) {
+  const { links, cta } = MODE_CONFIG[mode];
   const [open, setOpen] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -45,6 +71,7 @@ export function MobileNav() {
           <Menu aria-hidden="true" className="h-5 w-5" />
         )}
       </button>
+      {mounted ? createPortal(
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -73,7 +100,7 @@ export function MobileNav() {
               </button>
             </div>
             <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pt-4">
-              {LINKS.map((link) => (
+              {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -84,18 +111,20 @@ export function MobileNav() {
                 </Link>
               ))}
             </nav>
-            <div className="mt-auto px-5 pb-10">
+            <div className="mt-auto px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
               <Link
-                href="/register"
+                href={cta.href}
                 onClick={() => setOpen(false)}
                 className="flex h-14 items-center justify-center rounded-full bg-accent text-[16px] font-semibold text-on-accent transition-colors hover:bg-accent-hover"
               >
-                Create your account
+                {cta.label}
               </Link>
             </div>
           </motion.div>
         ) : null}
-      </AnimatePresence>
+      </AnimatePresence>,
+        document.body,
+      ) : null}
     </div>
   );
 }
