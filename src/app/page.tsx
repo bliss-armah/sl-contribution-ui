@@ -123,7 +123,7 @@ async function ActiveCampaigns() {
             raised so far across {result.campaigns.length}{" "}
             {result.campaigns.length === 1 ? "active contribution" : "active contributions"}.
           </p>
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
             {result.campaigns.map((campaign, i) => (
               <li key={campaign.id}>
                 <Reveal delay={i * 0.08} className="h-full">
