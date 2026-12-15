@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { avatarSrc } from "@/lib/api";
 
 /** The Star Legends mark: a single ink star, drawn once, used everywhere. */
 export function StarMark({ className = "h-6 w-6" }: { className?: string }) {
@@ -71,7 +72,7 @@ export function CampaignCover({
       // img instead of next/image (which needs configured domains).
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={photoUrl}
+        src={avatarSrc(photoUrl) ?? photoUrl}
         alt=""
         className={`${className} w-full object-cover`}
       />

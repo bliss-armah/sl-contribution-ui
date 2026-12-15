@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
   inputClassName,
@@ -18,7 +18,7 @@ const FIELD_LABELS: Record<string, string> = {
   targetAmountPesewas: "Target amount",
   deadline: "Deadline",
   category: "Category",
-  photoUrl: "Photo URL",
+  photoUrl: "Photo",
   status: "Status",
 };
 
@@ -29,7 +29,26 @@ export function NewCampaignForm() {
   const [target, setTarget] = useState("");
   const [deadline, setDeadline] = useState("");
   const [category, setCategory] = useState("");
-  const [photoUrl, setPhotoUrl] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  // Set once the image is uploaded; reused if campaign creation then
+  // fails, so a retry never uploads (or orphans) a second copy.
+  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(
+    null,
+  );
+  const photoInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (photoPreview) URL.revokeObjectURL(photoPreview);
+    };
+  }, [photoPreview]);
+
+  function choosePhoto(file: File | null) {
+    setUploadedPhotoUrl(null);
+    setPhotoFile(file);
+    setPhotoPreview(file ? URL.createObjectURL(file) : null);
+  }
   const [status, setStatus] = useState<"draft" | "active">("draft");
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
@@ -76,6 +95,30 @@ export function NewCampaignForm() {
 
     setBusy(true);
     try {
+      let photoUrl = uploadedPhotoUrl;
+      if (photoFile && !photoUrl) {
+        const formData = new FormData();
+        formData.append("file", photoFile);
+        const upload = await fetch("/api/admin/campaigns/image", {
+          method: "POST",
+          body: formData,
+        });
+        if (upload.status === 401) {
+          router.push("/admin/login");
+          return;
+        }
+        const uploadBody = await upload.json().catch(() => null);
+        if (!upload.ok || typeof uploadBody?.photoUrl !== "string") {
+          const parsed = parseApiError(
+            uploadBody,
+            "Could not upload the photo. Please try again.",
+          );
+          setError(parsed.message);
+          return;
+        }
+        photoUrl = uploadBody.photoUrl;
+        setUploadedPhotoUrl(photoUrl);
+      }
       const response = await fetch("/api/admin/campaigns", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -86,7 +129,7 @@ export function NewCampaignForm() {
           deadline: deadlineDate!.toISOString(),
           status,
           ...(category.trim() ? { category: category.trim() } : {}),
-          ...(photoUrl.trim() ? { photoUrl: photoUrl.trim() } : {}),
+          ...(photoUrl ? { photoUrl } : {}),
         }),
       });
       if (response.status === 401) {
@@ -233,17 +276,59 @@ export function NewCampaignForm() {
       </div>
 
       <div>
-        <label htmlFor="photoUrl" className={labelClassName}>
-          Photo URL <span className="font-normal text-muted">(optional)</span>
+        <label htmlFor="photo" className={labelClassName}>
+          Photo <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
-          id="photoUrl"
-          type="url"
-          placeholder="https://…"
-          value={photoUrl}
-          onChange={(e) => setPhotoUrl(e.target.value)}
-          className={`${inputClassName} mt-1.5`}
+          ref={photoInputRef}
+          id="photo"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="sr-only"
+          onChange={(e) => choosePhoto(e.target.files?.[0] ?? null)}
         />
+        {photoPreview ? (
+          <div className="mt-1.5 overflow-hidden rounded-2xl border border-line">
+            {/* Local object-URL preview of the chosen file. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photoPreview}
+              alt="Chosen contribution photo"
+              className="aspect-[16/9] w-full object-cover"
+            />
+            <div className="flex flex-wrap items-center gap-3 bg-cream px-4 py-3">
+              <button
+                type="button"
+                onClick={() => photoInputRef.current?.click()}
+                className="inline-flex h-10 items-center rounded-full bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-sand"
+              >
+                Replace photo
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  choosePhoto(null);
+                  if (photoInputRef.current) photoInputRef.current.value = "";
+                }}
+                className="inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold text-red transition-colors hover:bg-red-bg"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => photoInputRef.current?.click()}
+            className="mt-1.5 flex min-h-12 w-full items-center justify-center rounded-2xl border border-dashed border-line-strong bg-cream px-4 py-3 text-base font-semibold text-ink transition-colors hover:bg-paper"
+          >
+            Upload a photo from your device
+          </button>
+        )}
+        <p className="mt-1.5 text-sm text-muted">
+          JPEG, PNG or WebP, up to 2 MB. Shown on the contribution card
+          and page.
+        </p>
         {fieldErrorList("photoUrl")}
       </div>
 

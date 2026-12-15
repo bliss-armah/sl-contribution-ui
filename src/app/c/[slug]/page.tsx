@@ -17,6 +17,7 @@ import {
   primaryButtonClassName,
 } from "@/components/ui";
 import { fetchPublicSettings } from "@/lib/admin";
+import { avatarSrc } from "@/lib/api";
 import { fetchCampaign } from "@/lib/campaigns";
 import { fetchCampaignLeaderboard, getOptionalUser } from "@/lib/users";
 import {
@@ -50,7 +51,7 @@ export async function generateMetadata({
       title: campaign.title,
       description,
       type: "website",
-      ...(campaign.photoUrl ? { images: [{ url: campaign.photoUrl }] } : {}),
+      ...(campaign.photoUrl ? { images: [{ url: avatarSrc(campaign.photoUrl) ?? campaign.photoUrl }] } : {}),
     },
   };
 }
