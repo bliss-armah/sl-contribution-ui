@@ -14,17 +14,7 @@ interface Star {
   spin: number;
 }
 
-interface Ripple {
-  x: number;
-  y: number;
-  startedAt: number;
-  strength: number;
-}
-
 const REPEL_RADIUS = 140;
-const RIPPLE_SPEED = 360;
-const RIPPLE_WIDTH = 90;
-const RIPPLE_LIFETIME = 2600;
 const SPRING = 0.055;
 const DAMPING = 0.84;
 
@@ -116,10 +106,7 @@ export function StarField({
     let height = 0;
     let dpr = 1;
     let stars: Star[] = [];
-    let ripples: Ripple[] = [];
     let pointer: { x: number; y: number } | null = null;
-    let lastRippleAt = { x: -9999, y: -9999, time: 0 };
-    let nextAutoRipple = performance.now() + 1400;
     let frame = 0;
     let running = false;
     let inView = true;
@@ -147,24 +134,7 @@ export function StarField({
       render(performance.now());
     }
 
-    function addRipple(x: number, y: number, strength: number, now: number) {
-      ripples.push({ x, y, startedAt: now, strength });
-      if (ripples.length > 6) ripples.shift();
-    }
-
-    function step(now: number) {
-      ripples = ripples.filter((ripple) => now - ripple.startedAt < RIPPLE_LIFETIME);
-
-      if (now > nextAutoRipple && !pointer) {
-        addRipple(
-          width * (0.15 + Math.random() * 0.7),
-          height * (0.2 + Math.random() * 0.6),
-          0.55,
-          now,
-        );
-        nextAutoRipple = now + 4200 + Math.random() * 2600;
-      }
-
+    function step() {
       for (const star of stars) {
         star.vx += (star.homeX - star.x) * SPRING;
         star.vy += (star.homeY - star.y) * SPRING;
@@ -176,22 +146,6 @@ export function StarField({
           if (distance < REPEL_RADIUS && distance > 0.01) {
             const falloff = 1 - distance / REPEL_RADIUS;
             const push = falloff * falloff * 5.2;
-            star.vx += (dx / distance) * push;
-            star.vy += (dy / distance) * push;
-          }
-        }
-
-        for (const ripple of ripples) {
-          const age = now - ripple.startedAt;
-          const radius = (age / 1000) * RIPPLE_SPEED;
-          const dx = star.homeX - ripple.x;
-          const dy = star.homeY - ripple.y;
-          const distance = Math.hypot(dx, dy);
-          const delta = distance - radius;
-          if (Math.abs(delta) < RIPPLE_WIDTH && distance > 0.01) {
-            const profile = Math.cos((delta / RIPPLE_WIDTH) * (Math.PI / 2));
-            const decay = 1 - age / RIPPLE_LIFETIME;
-            const push = profile * profile * decay * ripple.strength * 3.4;
             star.vx += (dx / distance) * push;
             star.vy += (dy / distance) * push;
           }
@@ -226,7 +180,7 @@ export function StarField({
 
     function loop(now: number) {
       if (!running) return;
-      step(now);
+      step();
       render(now);
       frame = requestAnimationFrame(loop);
     }
@@ -257,15 +211,6 @@ export function StarField({
         return;
       }
       pointer = point;
-      const now = performance.now();
-      const travelled = Math.hypot(
-        pointer.x - lastRippleAt.x,
-        pointer.y - lastRippleAt.y,
-      );
-      if (travelled > 130 && now - lastRippleAt.time > 260) {
-        addRipple(pointer.x, pointer.y, 0.7, now);
-        lastRippleAt = { x: pointer.x, y: pointer.y, time: now };
-      }
     }
 
     function onPointerDown(event: PointerEvent) {
@@ -274,7 +219,6 @@ export function StarField({
       const point = localPoint(event);
       if (!point) return;
       pointer = event.pointerType === "mouse" ? point : null;
-      addRipple(point.x, point.y, 1.5, performance.now());
     }
 
     function onPointerLeave() {

@@ -171,7 +171,7 @@ async function LeaderboardTeaser() {
               </p>
               <h2
                 id="leaderboard-teaser"
-                className="mt-3 font-serif text-[36px] font-normal md:text-[48px]"
+                className="mt-3 text-[32px] md:text-[44px]"
               >
                 Members leading the way
               </h2>
@@ -200,7 +200,7 @@ async function ClosingCall() {
     <section className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 md:pb-28">
       <Reveal>
         <div className="rounded-[2rem] bg-ink-fixed px-6 py-14 text-center text-cream-fixed sm:px-12 md:py-20">
-          <h2 className="mx-auto max-w-2xl font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]">
+          <h2 className="mx-auto max-w-2xl text-[40px] leading-[1.05] tracking-[-0.01em] md:text-[60px]">
             Ready when <em>you</em> are.
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-[17px] leading-[1.6] text-cream-fixed/75">
@@ -236,7 +236,7 @@ function HomeFooter() {
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <Logo />
-          <p className="mt-5 max-w-xs font-serif text-[22px] leading-[1.3] text-ink">
+          <p className="mt-5 max-w-xs text-[22px] leading-[1.3] text-ink">
             Our private contribution space for old school members.
           </p>
           <p className="mt-3 max-w-xs text-[15px] leading-[1.6] text-ink-soft">
@@ -302,7 +302,7 @@ export default function Home() {
         <section>
           <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-20 sm:px-8 md:pb-36 md:pt-32">
             <Eyebrow>Star Legends Contributions</Eyebrow>
-            <h1 className="mt-6 max-w-4xl font-serif text-[52px] font-normal leading-[1] tracking-[-0.02em] md:text-[96px]">
+            <h1 className="mt-6 max-w-4xl text-[52px] leading-[1] tracking-[-0.02em] md:text-[96px]">
               For the old school, by the <em>old school.</em>
             </h1>
             <p className="mt-8 max-w-xl text-[17px] leading-[1.65] text-ink-soft md:text-[19px]">
@@ -329,7 +329,7 @@ export default function Home() {
           <Reveal>
             <h2
               id="how-it-works"
-              className="max-w-2xl font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
+              className="max-w-2xl text-[40px] leading-[1.05] tracking-[-0.01em] md:text-[60px]"
             >
               Three steps. No paperwork.
             </h2>
@@ -341,7 +341,7 @@ export default function Home() {
                   <div className="border-t border-line-strong pt-6">
                     <span
                       aria-hidden="true"
-                      className="font-serif text-[44px] leading-none text-faint"
+                      className="text-[44px] leading-none text-faint"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -367,7 +367,7 @@ export default function Home() {
             <Eyebrow>Open for members</Eyebrow>
             <h2
               id="open-contributions"
-              className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
+              className="mt-4 text-[40px] leading-[1.05] tracking-[-0.01em] md:text-[60px]"
             >
               Open right now
             </h2>
@@ -399,7 +399,7 @@ export default function Home() {
                 <Eyebrow>Our promise</Eyebrow>
                 <h2
                   id="promise"
-                  className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[56px]"
+                  className="mt-4 text-[40px] leading-[1.05] tracking-[-0.01em] md:text-[56px]"
                 >
                   Every cedi, accounted for.
                 </h2>

@@ -105,7 +105,6 @@
   --shadow-lift: var(--shadow-lift);
   --font-sans: var(--font-inter), ui-sans-system, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-system, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 }
 
 @layer base {

@@ -52,7 +52,7 @@ function LoginGate({ slug }: { slug: string }) {
   const next = encodeURIComponent(`/c/${slug}`);
   return (
     <div className="text-center">
-      <h2 className="font-serif text-[34px] font-normal leading-[1.05] tracking-[-0.01em]">
+      <h2 className="text-[34px] leading-[1.05] tracking-[-0.01em]">
         Log in to contribute
       </h2>
       <p className="mx-auto mt-3 max-w-xs text-[15px] leading-[1.6] text-ink-soft">
@@ -183,7 +183,7 @@ export default async function CampaignPage({
                 >
                   <span className="min-w-0 truncate text-[15px] font-medium">
                     {contributor.name}
-                    <span className="ml-2 text-sm font-normal text-muted">
+                    <span className="ml-2 text-sm text-muted">
                       {relativeTimeLabel(contributor.createdAt)}
                     </span>
                   </span>
