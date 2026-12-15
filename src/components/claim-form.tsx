@@ -6,7 +6,7 @@ import type { FormEvent } from "react";
 import { parseApiError } from "@/lib/api";
 import { isValidGhanaPhone, normalizeGhanaPhone } from "@/lib/format";
 import type { ApiFieldError } from "@/lib/types";
-import { inputClassName, labelClassName, secondaryButtonClassName } from "./ui";
+import { inputClassName, labelClassName, inkButtonClassName } from "./ui";
 
 /**
  * Claim a guest contribution into this account by matching the payment
@@ -145,7 +145,7 @@ export function ClaimForm() {
       <button
         type="submit"
         disabled={busy}
-        className={`${secondaryButtonClassName} mt-5`}
+        className={`${inkButtonClassName} mt-5`}
       >
         {busy ? "Claiming…" : "Claim contribution"}
       </button>

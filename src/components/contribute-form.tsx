@@ -42,10 +42,12 @@ function isValidEmail(email: string): boolean {
 export function ContributeForm({
   slug,
   paused = false,
+  paymentsOpen = true,
   contributor = null,
 }: {
   slug: string;
   paused?: boolean;
+  paymentsOpen?: boolean;
   /** Signed-in contributor, when there is one: prefills name/email and
    * the contribution is attached to their account server-side. */
   contributor?: { displayName: string; email: string } | null;
@@ -59,7 +61,7 @@ export function ContributeForm({
   const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<ApiFieldError[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [notOpenYet, setNotOpenYet] = useState(false);
+  const [notOpenYet, setNotOpenYet] = useState(!paymentsOpen);
   const [pausedNow, setPausedNow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
@@ -349,6 +351,7 @@ export function ContributeForm({
             id="custom-amount"
             type="text"
             inputMode="decimal"
+            enterKeyHint="next"
             placeholder="e.g. 37.50"
             value={customAmount}
             onChange={(e) => setCustomAmount(e.target.value)}
@@ -397,6 +400,8 @@ export function ContributeForm({
             id="contributor-name"
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
             required
             maxLength={100}
             value={name}
@@ -406,7 +411,7 @@ export function ContributeForm({
           {fieldErrorList("name")}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5">
           <div>
             <label htmlFor="contributor-phone" className={labelClassName}>
               Phone number
@@ -415,6 +420,7 @@ export function ContributeForm({
               id="contributor-phone"
               type="tel"
               autoComplete="tel"
+              enterKeyHint="next"
               required
               placeholder="024 123 4567"
               value={phone}
@@ -431,6 +437,9 @@ export function ContributeForm({
               id="contributor-email"
               type="email"
               autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="done"
               required
               placeholder="you@example.com"
               value={email}
@@ -522,7 +531,7 @@ export function ContributeForm({
       </p>
       <button
         type="submit"
-        disabled={busy || isPaused}
+        disabled={busy || isPaused || !paymentsOpen}
         className={`${primaryButtonClassName} mt-6 w-full`}
       >
         {isPaused

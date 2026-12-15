@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { Logo } from "@/components/brand";
@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   title: "Star Legends Contributions",
   description:
     "The private contribution space for Star Legends old school members. Support projects and fellow members by mobile money or card.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
