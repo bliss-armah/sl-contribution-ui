@@ -14,7 +14,7 @@ interface Star {
   spin: number;
 }
 
-const REPEL_RADIUS = 140;
+const REPEL_RADIUS = 60;
 const SPRING = 0.055;
 const DAMPING = 0.84;
 
@@ -38,8 +38,8 @@ function buildStars(width: number, height: number): Star[] {
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
       const offset = row % 2 === 0 ? 0 : spacing / 2;
-      const homeX = col * spacing + offset + (random() - 0.5) * spacing * 0.35;
-      const homeY = row * spacing * 0.86 + (random() - 0.5) * spacing * 0.35;
+      const homeX = col * spacing + offset + (random() - 0.5) * spacing * 0.18;
+      const homeY = row * spacing * 0.86 + (random() - 0.5) * spacing * 0.18;
       stars.push({
         homeX,
         homeY,
@@ -145,7 +145,7 @@ export function StarField({
           const distance = Math.hypot(dx, dy);
           if (distance < REPEL_RADIUS && distance > 0.01) {
             const falloff = 1 - distance / REPEL_RADIUS;
-            const push = falloff * falloff * 5.2;
+            const push = falloff * falloff * 2.8;
             star.vx += (dx / distance) * push;
             star.vy += (dy / distance) * push;
           }
@@ -163,16 +163,16 @@ export function StarField({
       context.clearRect(0, 0, width, height);
       for (const star of stars) {
         const displacement = Math.hypot(star.x - star.homeX, star.y - star.homeY);
-        let boost = Math.min(displacement / 26, 1) * 0.5;
+        let boost = Math.min(displacement / 26, 1) * 0.25;
         if (pointer) {
           const distance = Math.hypot(star.x - pointer.x, star.y - pointer.y);
           if (distance < REPEL_RADIUS * 1.4) {
-            boost += (1 - distance / (REPEL_RADIUS * 1.4)) * 0.35;
+            boost += (1 - distance / (REPEL_RADIUS * 1.4)) * 0.18;
           }
         }
-        const twinkle = reducedMotion ? 0 : Math.sin(now / 1300 + star.spin * 6) * 0.04;
+        const twinkle = reducedMotion ? 0 : Math.sin(now / 1300 + star.spin * 6) * 0.015;
         const alpha = Math.min(star.alpha + boost + twinkle, 0.85) * intensityRef.current;
-        const radius = star.size * (1 + Math.min(displacement / 60, 0.45));
+        const radius = star.size * (1 + Math.min(displacement / 60, 0.2));
         context.fillStyle = `rgba(${color}, ${Math.max(alpha, 0.04)})`;
         drawStar(context, star.x, star.y, radius, star.spin + displacement * 0.03);
       }
