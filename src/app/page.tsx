@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Trophy } from "lucide-react";
 import { CampaignCard } from "@/components/campaign-card";
-import { EmptyState, Eyebrow } from "@/components/brand";
+import { EmptyState, Eyebrow, Logo } from "@/components/brand";
 import { LeaderboardList } from "@/components/leaderboard-list";
 import { Reveal } from "@/components/motion";
-import { StarField } from "@/components/star-field";
 import {
   PausedBanner,
   primaryButtonClassName,
@@ -228,143 +227,211 @@ async function ClosingCall() {
   );
 }
 
+const FOOTER_LINK =
+  "inline-flex min-h-11 items-center text-[15px] text-ink-soft transition-colors hover:text-ink";
+
+function HomeFooter() {
+  return (
+    <footer className="mt-auto border-t border-line bg-cream/85 backdrop-blur-sm">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-xs font-serif text-[22px] leading-[1.3] text-ink">
+            Our private contribution space for old school members.
+          </p>
+          <p className="mt-3 max-w-xs text-[15px] leading-[1.6] text-ink-soft">
+            Support projects and fellow members, and watch each goal move
+            closer, together.
+          </p>
+        </div>
+        <nav aria-label="Explore">
+          <p className="text-[15px] font-semibold text-ink">Explore</p>
+          <ul className="mt-3">
+            <li>
+              <Link href="/#open" className={FOOTER_LINK}>
+                Open contributions
+              </Link>
+            </li>
+            <li>
+              <Link href="/leaderboard" className={FOOTER_LINK}>
+                Leaderboard
+              </Link>
+            </li>
+            <li>
+              <Link href="/me" className={FOOTER_LINK}>
+                My space
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Policies">
+          <p className="text-[15px] font-semibold text-ink">Policies</p>
+          <ul className="mt-3">
+            <li>
+              <Link href="/terms" className={FOOTER_LINK}>
+                Terms
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className={FOOTER_LINK}>
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className={FOOTER_LINK}>
+                Refund Policy
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div className="border-t border-line">
+        <p className="mx-auto w-full max-w-6xl px-5 py-6 text-sm leading-6 text-muted sm:px-8">
+          © 2026 Star Legends Contributions. Money raised goes to the cause
+          even if the target is not reached.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
 export default function Home() {
   return (
-    <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
-          <StarField />
-        </div>
-        <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-20 sm:px-8 md:pb-36 md:pt-32">
-          <Eyebrow>Star Legends Contributions</Eyebrow>
-          <h1 className="mt-6 max-w-4xl font-serif text-[52px] font-normal leading-[1] tracking-[-0.02em] md:text-[96px]">
-            For the old school, by the <em>old school.</em>
-          </h1>
-          <p className="mt-8 max-w-xl text-[17px] leading-[1.65] text-ink-soft md:text-[19px]">
-            When one of us needs a hand, or the place we grew up in needs
-            rebuilding, a contribution opens here. Give what you can by
-            mobile money or card, see exactly where it stands, and know every
-            cedi is accounted for.
-          </p>
+    <>
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
+        <section>
+          <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-20 sm:px-8 md:pb-36 md:pt-32">
+            <Eyebrow>Star Legends Contributions</Eyebrow>
+            <h1 className="mt-6 max-w-4xl font-serif text-[52px] font-normal leading-[1] tracking-[-0.02em] md:text-[96px]">
+              For the old school, by the <em>old school.</em>
+            </h1>
+            <p className="mt-8 max-w-xl text-[17px] leading-[1.65] text-ink-soft md:text-[19px]">
+              When one of us needs a hand, or the place we grew up in needs
+              rebuilding, a contribution opens here. Give what you can by
+              mobile money or card, see exactly where it stands, and know every
+              cedi is accounted for.
+            </p>
+            <div className="mt-10">
+              <Suspense fallback={<div className="h-12" />}>
+                <HeroActions />
+              </Suspense>
+            </div>
+            <p className="mt-6 text-sm text-muted">
+              MTN MoMo · Telecel Cash · AT Money · Cards
+            </p>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="how-it-works"
+          className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 md:pb-28"
+        >
+          <Reveal>
+            <h2
+              id="how-it-works"
+              className="max-w-2xl font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
+            >
+              Three steps. No paperwork.
+            </h2>
+          </Reveal>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((step, index) => (
+              <li key={step.title}>
+                <Reveal delay={index * 0.08}>
+                  <div className="border-t border-line-strong pt-6">
+                    <span
+                      aria-hidden="true"
+                      className="font-serif text-[44px] leading-none text-faint"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.01em]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[16px] leading-[1.65] text-ink-soft">
+                      {step.body}
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section
+          id="open"
+          aria-labelledby="open-contributions"
+          className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 md:pb-28"
+        >
+          <Reveal>
+            <Eyebrow>Open for members</Eyebrow>
+            <h2
+              id="open-contributions"
+              className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
+            >
+              Open right now
+            </h2>
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.65] text-ink-soft">
+              Log in to open a contribution and give. It takes a few seconds,
+              and your gifts stay on your account.
+            </p>
+          </Reveal>
           <div className="mt-10">
-            <Suspense fallback={<div className="h-12" />}>
-              <HeroActions />
+            <Suspense
+              fallback={
+                <p className="text-[15px] leading-7 text-ink-soft">
+                  Loading contributions…
+                </p>
+              }
+            >
+              <ActiveCampaigns />
             </Suspense>
           </div>
-          <p className="mt-6 text-sm text-muted">
-            MTN MoMo · Telecel Cash · AT Money · Cards
-          </p>
-        </div>
-      </section>
+        </section>
 
-      <section
-        aria-labelledby="how-it-works"
-        className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 md:pb-28"
-      >
-        <Reveal>
-          <h2
-            id="how-it-works"
-            className="max-w-2xl font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
-          >
-            Three steps. No paperwork.
-          </h2>
-        </Reveal>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {STEPS.map((step, index) => (
-            <li key={step.title}>
-              <Reveal delay={index * 0.08}>
-                <div className="border-t border-line-strong pt-6">
-                  <span
-                    aria-hidden="true"
-                    className="font-serif text-[44px] leading-none text-faint"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 text-[20px] font-semibold tracking-[-0.01em]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.65] text-ink-soft">
-                    {step.body}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
-        id="open"
-        aria-labelledby="open-contributions"
-        className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 md:pb-28"
-      >
-        <Reveal>
-          <Eyebrow>Open for members</Eyebrow>
-          <h2
-            id="open-contributions"
-            className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[60px]"
-          >
-            Open right now
-          </h2>
-          <p className="mt-4 max-w-xl text-[16px] leading-[1.65] text-ink-soft">
-            Log in to open a contribution and give. It takes a few seconds,
-            and your gifts stay on your account.
-          </p>
-        </Reveal>
-        <div className="mt-10">
-          <Suspense
-            fallback={
-              <p className="text-[15px] leading-7 text-ink-soft">
-                Loading contributions…
-              </p>
-            }
-          >
-            <ActiveCampaigns />
-          </Suspense>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="promise"
-        className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 md:pb-28"
-      >
-        <Reveal>
-          <div className="grid gap-12 rounded-[2rem] bg-paper px-6 py-12 shadow-card sm:px-10 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-16">
-            <div>
-              <Eyebrow>Our promise</Eyebrow>
-              <h2
-                id="promise"
-                className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[56px]"
-              >
-                Every cedi, accounted for.
-              </h2>
-            </div>
-            <ul className="flex flex-col gap-8">
-              {PROMISES.map((promise) => (
-                <li
-                  key={promise.title}
-                  className="border-t border-line-strong pt-5"
+        <section
+          aria-labelledby="promise"
+          className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 md:pb-28"
+        >
+          <Reveal>
+            <div className="grid gap-12 rounded-[2rem] bg-paper px-6 py-12 shadow-card sm:px-10 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-16">
+              <div>
+                <Eyebrow>Our promise</Eyebrow>
+                <h2
+                  id="promise"
+                  className="mt-4 font-serif text-[40px] font-normal leading-[1.05] tracking-[-0.01em] md:text-[56px]"
                 >
-                  <h3 className="text-[18px] font-semibold tracking-[-0.01em]">
-                    {promise.title}
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.65] text-ink-soft">
-                    {promise.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </section>
+                  Every cedi, accounted for.
+                </h2>
+              </div>
+              <ul className="flex flex-col gap-8">
+                {PROMISES.map((promise) => (
+                  <li
+                    key={promise.title}
+                    className="border-t border-line-strong pt-5"
+                  >
+                    <h3 className="text-[18px] font-semibold tracking-[-0.01em]">
+                      {promise.title}
+                    </h3>
+                    <p className="mt-2 text-[16px] leading-[1.65] text-ink-soft">
+                      {promise.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </section>
 
-      <Suspense fallback={null}>
-        <LeaderboardTeaser />
-      </Suspense>
+        <Suspense fallback={null}>
+          <LeaderboardTeaser />
+        </Suspense>
 
-      <Suspense fallback={null}>
-        <ClosingCall />
-      </Suspense>
-    </main>
+        <Suspense fallback={null}>
+          <ClosingCall />
+        </Suspense>
+      </main>
+      <HomeFooter />
+    </>
   );
 }

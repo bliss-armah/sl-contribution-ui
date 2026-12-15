@@ -87,8 +87,19 @@ function drawStar(
   ctx.fill();
 }
 
-export function StarField({ className = "" }: { className?: string }) {
+export function StarField({
+  className = "",
+  intensity = 1,
+}: {
+  className?: string;
+  intensity?: number;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const intensityRef = useRef(intensity);
+
+  useEffect(() => {
+    intensityRef.current = intensity;
+  }, [intensity]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -206,9 +217,9 @@ export function StarField({ className = "" }: { className?: string }) {
           }
         }
         const twinkle = reducedMotion ? 0 : Math.sin(now / 1300 + star.spin * 6) * 0.04;
-        const alpha = Math.min(star.alpha + boost + twinkle, 0.85);
+        const alpha = Math.min(star.alpha + boost + twinkle, 0.85) * intensityRef.current;
         const radius = star.size * (1 + Math.min(displacement / 60, 0.45));
-        context.fillStyle = `rgba(${color}, ${Math.max(alpha, 0.05)})`;
+        context.fillStyle = `rgba(${color}, ${Math.max(alpha, 0.04)})`;
         drawStar(context, star.x, star.y, radius, star.spin + displacement * 0.03);
       }
     }
@@ -258,6 +269,8 @@ export function StarField({ className = "" }: { className?: string }) {
     }
 
     function onPointerDown(event: PointerEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable]")) return;
       const point = localPoint(event);
       if (!point) return;
       pointer = event.pointerType === "mouse" ? point : null;

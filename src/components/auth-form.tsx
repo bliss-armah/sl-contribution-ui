@@ -106,7 +106,7 @@ export function AuthForm({
       </h1>
       <p className="mt-3 text-base leading-7 text-ink-soft">
         {isRegister
-          ? "Track your contributions, collect badges and appear on the leaderboard. Contributing never needs an account."
+          ? "Create an account to contribute, track your giving, collect badges and appear on the leaderboard."
           : "Welcome back. Log in to see your contributions and badges."}
       </p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>

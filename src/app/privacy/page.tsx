@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         {
           heading: "Accounts and leaderboards",
           paragraphs: [
-            "Contributing never needs an account. If you create one, we store your email address, display name, username and, if you upload one, your avatar, so you can see your contribution history, totals and badges in your personal space. You can also claim a past guest contribution into your account with its payment reference and the phone number you used.",
+            "You need an account to contribute. When you create one, we store your email address, display name, username and, if you upload one, your avatar, so you can see your contribution history, totals and badges in your personal space. You can also claim a contribution made before accounts were required into your account with its payment reference and the phone number you used.",
             "By default, account holders appear on the global and campaign leaderboards with their display name, avatar and total given, and each account has a public profile page showing that name, avatar, total given and badges. Your avatar is public wherever it is shown. Your email address and phone number are never shown on a leaderboard or profile.",
             "You can opt out of leaderboards in your profile settings at any time. Opting out removes you from the leaderboards and hides your total given and badges on your public profile; your display name and avatar remain visible on that profile page. You can also remove your avatar in your profile settings.",
           ],
