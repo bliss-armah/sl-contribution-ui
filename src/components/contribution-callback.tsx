@@ -161,14 +161,40 @@ export function ContributionCallback() {
         </p>
         <ReferenceLine reference={state.reference} />
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `I just gave ${formatGhs(result.amountPesewas)} to ${result.campaign.title} on Star Legends. Join me: https://starlegends.org/c/${result.campaign.slug}`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={primaryButtonClassName}
+          >
+            Share on WhatsApp
+          </a>
           <Link
             href={`/c/${result.campaign.slug}`}
-            className={primaryButtonClassName}
+            className={secondaryButtonClassName}
           >
             Back to the contribution page
           </Link>
           <Link href="/" className={secondaryButtonClassName}>
             All contributions
+          </Link>
+        </div>
+        <div className="mt-6 rounded-2xl border border-line bg-sand px-4 py-4 sm:px-5">
+          <p className="text-[15px] font-semibold text-ink">
+            Keep track of your giving
+          </p>
+          <p className="mt-1 text-sm leading-6 text-ink-soft">
+            Create a free account to claim this contribution, collect
+            badges and appear on the leaderboard. Contributing never
+            needs an account.
+          </p>
+          <Link
+            href="/register"
+            className="mt-2 inline-block py-1 text-sm font-semibold text-accent-deep underline underline-offset-4"
+          >
+            Create your account
           </Link>
         </div>
       </div>

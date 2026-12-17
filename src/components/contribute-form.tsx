@@ -20,7 +20,7 @@ import {
 } from "@/lib/format";
 import type { ApiFieldError, CreateContributionResponse } from "@/lib/types";
 
-const PRESET_PESEWAS = [1_000, 2_000, 5_000, 10_000, 20_000];
+const PRESET_PESEWAS = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000];
 const MIN_PESEWAS = 100; // GH₵1
 const MAX_PESEWAS = 10_000_000; // GH₵100,000
 

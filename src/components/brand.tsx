@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { avatarSrc } from "@/lib/api";
 
 /** The Star Legends mark: a single ink star, drawn once, used everywhere. */
@@ -67,13 +68,31 @@ export function CampaignCover({
   starClassName?: string;
 }) {
   if (photoUrl) {
+    const src = avatarSrc(photoUrl) ?? photoUrl;
+    // Uploads served from our Supabase host go through next/image
+    // resizing (phones on metered data get a small variant); external
+    // admin-supplied https covers stay plain img with lazy loading,
+    // since the optimizer only allows configured hosts.
+    if (src.includes(".supabase.co/")) {
+      return (
+        <Image
+          src={src}
+          alt=""
+          width={1600}
+          height={900}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 400px"
+          loading="lazy"
+          className={`${className} w-full object-cover`}
+        />
+      );
+    }
     return (
-      // Photo URLs are admin-supplied and may be any host, so plain
-      // img instead of next/image (which needs configured domains).
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={avatarSrc(photoUrl) ?? photoUrl}
+        src={src}
         alt=""
+        loading="lazy"
+        decoding="async"
         className={`${className} w-full object-cover`}
       />
     );

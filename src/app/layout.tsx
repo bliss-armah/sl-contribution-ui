@@ -13,9 +13,35 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://starlegends.org"),
   title: "Star Legends Contributions",
   description:
     "The private contribution space for Star Legends old school members. Support projects and fellow members by mobile money or card.",
+  openGraph: {
+    title: "Star Legends Contributions",
+    description:
+      "For the old school, by the old school. Support a project or a fellow member with any amount by mobile money or card.",
+    url: "https://starlegends.org",
+    siteName: "Star Legends",
+    type: "website",
+    images: [
+      {
+        url: "https://iyoigzaozvtdvdrqdicb.supabase.co/functions/v1/api/uploads/campaigns/d44d0a0e7722e8ab48795a15e895ea76.webp",
+        width: 2048,
+        height: 1152,
+        alt: "Star Legends old school members together",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Star Legends Contributions",
+    description:
+      "For the old school, by the old school. Support a project or a fellow member with any amount by mobile money or card.",
+    images: [
+      "https://iyoigzaozvtdvdrqdicb.supabase.co/functions/v1/api/uploads/campaigns/d44d0a0e7722e8ab48795a15e895ea76.webp",
+    ],
+  },
 };
 
 export const viewport: Viewport = {
